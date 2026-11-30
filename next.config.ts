@@ -44,9 +44,9 @@ const nextConfig: NextConfig = {
   */
   async rewrites() {
     return [
-      { source: "/favicon.ico", destination: "/icons/favicon-v2.ico" },
-      { source: "/icon.png", destination: "/icons/icon-v2.png" },
-      { source: "/apple-icon.png", destination: "/icons/apple-icon-v2.png" },
+      { source: "/favicon.ico", destination: "/icons/favicon-v3.ico" },
+      { source: "/icon.png", destination: "/icons/icon-v3.png" },
+      { source: "/apple-icon.png", destination: "/icons/apple-icon-v3.png" },
     ];
   },
   env: {

@@ -62,13 +62,38 @@ export const metadata: Metadata = {
     paths here AND the /favicon.ico rewrite in next.config.ts, then request
     indexing on / in Search Console. Google refetches on its own schedule.
   */
+  /*
+    v3, 2026-12-01: the logo is now white on a filled brand-gradient disc.
+
+    🔴 WHY THE DISC. v2 was the logo on transparency, so in a Google result it
+    floated on their white chip with no boundary and read as a pink smudge. A
+    filled disc gives the icon its own edge on a light chip and a dark one.
+    Nothing was removed: the L, the bubble with its three dots and all four
+    speed lines are in there, they are just white on colour instead of colour
+    on nothing.
+
+    🔴 WHY THE .ico IS HAND-ASSEMBLED. v2 held 16, 32 and 48 bitmaps that were
+    all blind downscales of one 256px master, which is what turned four small
+    elements into mush. Each v3 bitmap is rendered at its own size, and the
+    16px one draws the logo slightly larger in the frame so the speed lines and
+    the bubble keep a whole pixel each. Pillow's ICO writer cannot do this, it
+    resizes from a single image, so the file is built by hand. If you
+    regenerate it, do not reach for `img.save(..., sizes=[...])`.
+
+    🔴 WHY v3 AND NOT OVERWRITING v2. Google caches a favicon per URL and
+    refreshes on its own schedule. Versioning is what finally cleared the
+    purple icon in 019e86e, and the same applies here. v2 files stay in
+    public/icons/ so anything holding the old URL keeps resolving.
+
+    Bump next.config.ts `rewrites` alongside these filenames.
+  */
   icons: {
     icon: [
-      { url: "/icons/favicon-v2.ico", sizes: "48x48", type: "image/x-icon" },
-      { url: "/icons/icon-v2.png", sizes: "256x256", type: "image/png" },
+      { url: "/icons/favicon-v3.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icons/icon-v3.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-icon-v2.png", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/icons/favicon-v2.ico"],
+    apple: [{ url: "/icons/apple-icon-v3.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icons/favicon-v3.ico"],
   },
 };
 
