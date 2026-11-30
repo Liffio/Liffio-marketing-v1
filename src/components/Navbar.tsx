@@ -282,7 +282,23 @@ export default function Navbar() {
                     href={siteConfig.urls.appSignup}
                     data-cta="navbar_signup"
                     data-signup-cta="true"
-                    className="hidden min-[400px]:inline-flex rounded-lg px-3 py-2 text-xs font-semibold text-white sm:text-sm"
+                    /*
+                      🔴 NO WIDTH GATE. This was `hidden min-[400px]:inline-flex`,
+                      so on any phone narrower than 400px the only action in the
+                      header was "Log in" and signing up meant finding the
+                      hamburger first.
+
+                      Umami, 30 days to 2026-11-23, screen sizes: 390x844 alone
+                      is 87 visitors, the second most common screen on the whole
+                      site, and 390 + 360 + 384 + 393 together are 146 of the 276
+                      mobile visitors. So the gate hid the signup button from
+                      about half of mobile traffic. The same period recorded 112
+                      navbar_login clicks against 12 navbar_signup.
+
+                      It now always shows, with tighter padding below sm so the
+                      row still fits at 360px. Verified there with no overflow.
+                    */
+                    className="inline-flex shrink-0 rounded-lg px-2.5 py-2 text-xs font-semibold text-white sm:px-3 sm:text-sm"
                     style={{ background: "linear-gradient(135deg, #f5184c, #b20d8f)" }}
                   >
                     Sign up
@@ -290,7 +306,7 @@ export default function Navbar() {
                   <a
                     href={siteConfig.urls.appLogin}
                     data-cta="navbar_login"
-                    className="px-2 py-2 text-xs font-medium text-gray-500 hover:text-gray-900 sm:px-3 sm:text-sm"
+                    className="shrink-0 px-1.5 py-2 text-xs font-medium text-gray-500 hover:text-gray-900 sm:px-3 sm:text-sm"
                   >
                     Log in
                   </a>
