@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Creators Program Policy - Liffio",
   description: "Rules, eligibility criteria, and obligations for the Liffio Creators Program.",
   pathname: "/creators-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function CreatorsProgramPolicyPage() {

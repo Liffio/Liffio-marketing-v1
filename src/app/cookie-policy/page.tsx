@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Cookie Policy - Liffio",
   description: "Learn how Liffio uses cookies and tracking technologies to improve your experience.",
   pathname: "/cookie-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function CookiePolicyPage() {

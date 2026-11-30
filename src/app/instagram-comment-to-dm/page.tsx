@@ -72,9 +72,38 @@ export const metadata: Metadata = buildPageMetadata({
   // 58 chars / ~530px at Arial 20px, inside the ~580px house target. The old
   // title led with "Free to Start", which reads as an ad in a SERP of how-to
   // guides; "Setup Guide" matches what the page now is and what wins the click.
-  title: "Instagram Comment to DM Automation: Setup Guide | Liffio",
+  /*
+    🔴 "SETUP GUIDE" CAME OUT OF THIS TITLE ON 2026-12-01, AND THE REASON IS THE
+    SERP, NOT TASTE.
+
+    On 2026-11-27 GSC had this page at position 52.5 for "instagram comment to
+    dm" while /blog/how-to-turn-instagram-comments-into-dms sat at 22.5 for the
+    same intent. Two of our own pages were competing and Google preferred the
+    blog post.
+
+    Page one for that query is entirely PRODUCT pages: ManyChat's comment-to-DM
+    use case, CreatorFlow's home page, Komently's /instagram-comment-to-dm, and
+    ReplyRush's home page. Not one setup guide among them. The page body here
+    has always been product-led (hero, free-plan CTA, pricing, trust), so the
+    title was the only thing announcing "tutorial", and it was doing it to the
+    one ranked SERP that rewards the opposite.
+
+    "Free Plan" follows Komently at #4, which titles its page "Free Instagram
+    Comment to DM Automation". The free plan is real, so the claim is ours to
+    make. The exact-match phrase stays at the front.
+
+    Width: 53 characters, roughly 495px in Arial 20px, inside the ~580px budget
+    documented on seo.config.ts `affiliate` (60 chars, 559px).
+
+    STILL OPEN, deliberately not done in the same change: the blog post is the
+    other half of the cannibalisation and wants a narrower title so it owns the
+    tactics sub-intent instead of the product term. It currently ranks 22.5 and
+    retitling could cost that, so it waits until this page is measured. One
+    variable at a time.
+  */
+  title: "Instagram Comment to DM Automation, Free Plan | Liffio",
   description:
-    "How Instagram comment to DM works, step by step: keyword triggers on posts and Reels, the one reply per comment rule, and unlimited DMs on every plan.",
+    "Automate Instagram DMs from post and Reel comments with keyword triggers. Free plan, unlimited DMs on every tier, on the official Instagram API.",
   pathname: "/instagram-comment-to-dm",
   ogImagePath: siteConfig.meta.ogImagePath,
   ogImageAlt: siteConfig.meta.ogImageAlt,

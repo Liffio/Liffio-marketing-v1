@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Read how Liffio collects, uses, and protects your personal information when you use our Instagram DM automation platform.",
   pathname: "/privacy-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function PrivacyPolicyPage() {

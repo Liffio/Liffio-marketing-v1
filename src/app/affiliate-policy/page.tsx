@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Affiliate Program Policy - Liffio",
   description: "Commission rates, payout rules, and prohibited activity for the Liffio Affiliate Program.",
   pathname: "/affiliate-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 const CONTENT = `

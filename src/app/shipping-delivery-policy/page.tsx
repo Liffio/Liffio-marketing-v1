@@ -19,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "How Liffio delivers its service. Liffio is software delivered electronically - there is no physical shipment.",
   pathname: "/shipping-delivery-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function ShippingDeliveryPolicyPage() {

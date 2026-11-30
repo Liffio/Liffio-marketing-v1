@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Refund Policy - Liffio",
   description: "Understand Liffio's refund and cancellation policies for paid plans.",
   pathname: "/refund-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function RefundPolicyPage() {

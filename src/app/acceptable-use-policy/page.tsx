@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Acceptable Use Policy - Liffio",
   description: "Guidelines for acceptable and prohibited use of Liffio's Instagram DM automation platform.",
   pathname: "/acceptable-use-policy",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function AcceptableUsePolicyPage() {

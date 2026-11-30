@@ -72,8 +72,35 @@ export const siteConfig = {
     ogTitle: "Liffio - Instagram Auto DM & Comment Automation",
     ogDescription:
       "Automate Instagram DMs from comments, stories, and messages - auto DM tool for creators and brands.",
-    /** 1200×630 social share card */
-    ogImagePath: "/og/homepage.png",
+    /*
+      The 1200x630 social share card.
+
+      🔴 THE FILENAME IS VERSIONED AND THE REASON IS CACHING. Telegram, like
+      Google's favicon fetcher, caches a preview per URL and re-fetches on its
+      own schedule, not on yours. `/og/homepage.png` had carried the correct
+      card since commit 568580a on 2026-10-07, and on 2026-12-01 Telegram was
+      still rendering the purple pre-October version while WhatsApp and
+      Instagram showed the current one. A new path is the only server-side
+      lever: nothing has `/og/homepage-v2.jpg` cached.
+
+      Two other things were wrong and are fixed here, both of which this comment
+      exists to stop coming back:
+
+      - The file was 1733x907 while every page declared width 1200 height 630.
+        A scraper that trusts the declared size renders the wrong box. It is now
+        actually 1200x630.
+      - It was 1.5MB as PNG, now 130KB as JPEG at quality 92, checked at 2x for
+        artefacts around the headline. WhatsApp commonly drops preview images
+        over roughly 300KB, so the old file was one size bump from breaking
+        there too.
+
+      `/og/homepage.png` stays in public/ on purpose: links shared before today
+      still point at it.
+
+      If you replace the card again, bump to -v3 rather than overwriting, keep
+      it 1200x630, and keep it well under 300KB.
+    */
+    ogImagePath: "/og/homepage-v2.jpg",
     ogImageAlt: "Liffio - Turn Instagram Comments Into Automated DMs",
   },
 

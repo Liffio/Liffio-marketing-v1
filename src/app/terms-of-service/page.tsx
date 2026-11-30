@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service - Liffio",
   description: "Read the terms and conditions for using Liffio's Instagram DM automation platform.",
   pathname: "/terms-of-service",
-  ogImagePath: "/og/homepage.png",
+  ogImagePath: "/og/homepage-v2.jpg",
 });
 
 export default function TermsOfServicePage() {
