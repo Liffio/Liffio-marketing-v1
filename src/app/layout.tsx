@@ -63,37 +63,38 @@ export const metadata: Metadata = {
     indexing on / in Search Console. Google refetches on its own schedule.
   */
   /*
-    v3, 2026-12-01: the logo is now white on a filled brand-gradient disc.
+    🔴 BACK ON v2, AND v3 IS DELIBERATELY NOT WIRED UP.
 
-    🔴 WHY THE DISC. v2 was the logo on transparency, so in a Google result it
-    floated on their white chip with no boundary and read as a pink smudge. A
-    filled disc gives the icon its own edge on a light chip and a dark one.
-    Nothing was removed: the L, the bubble with its three dots and all four
-    speed lines are in there, they are just white on colour instead of colour
-    on nothing.
+    v3 (a white logo on a filled brand disc) shipped on 2026-12-01 and was
+    reverted the next day. It is more legible at 16px, but the owner only ever
+    wanted the GOOGLE SEARCH icon improved and the browser tab left alone, and
+    that split cannot be built:
 
-    🔴 WHY THE .ico IS HAND-ASSEMBLED. v2 held 16, 32 and 48 bitmaps that were
-    all blind downscales of one 256px master, which is what turned four small
-    elements into mush. Each v3 bitmap is rendered at its own size, and the
-    16px one draws the logo slightly larger in the frame so the speed lines and
-    the bubble keep a whole pixel each. Pillow's ICO writer cannot do this, it
-    resizes from a single image, so the file is built by hand. If you
-    regenerate it, do not reach for `img.save(..., sizes=[...])`.
+      "Google Search only supports one favicon per site"
+      developers.google.com/search/docs/appearance/favicon-in-search
 
-    🔴 WHY v3 AND NOT OVERWRITING v2. Google caches a favicon per URL and
-    refreshes on its own schedule. Versioning is what finally cleared the
-    purple icon in 019e86e, and the same applies here. v2 files stay in
-    public/icons/ so anything holding the old URL keeps resolving.
+    Google reads the same <link rel="icon"> the browser reads, so whatever the
+    tab shows is what Search eventually shows. The one hack, declaring the old
+    mark as rel="icon" and the new one as apple-touch-icon (which Google also
+    accepts and tabs ignore), is a coin flip: Google documents no priority
+    between them, and apple-touch-icon is what iOS puts on the home screen.
 
-    Bump next.config.ts `rewrites` alongside these filenames.
+    The same page also says the favicon URL "must be stable (don't change the
+    URL frequently)". Versioning was right in 019e86e, which broke a two-month
+    cache of a genuinely wrong purple icon. A second change a fortnight later
+    was churn, and Google had already picked up the correct crimson v2.
+
+    The v3 files stay in public/icons/ unused: built, verified and one edit away
+    if the tab icon ever becomes negotiable. Changing the icon again means
+    bumping next.config.ts `rewrites` in step.
   */
   icons: {
     icon: [
-      { url: "/icons/favicon-v3.ico", sizes: "48x48", type: "image/x-icon" },
-      { url: "/icons/icon-v3.png", sizes: "512x512", type: "image/png" },
+      { url: "/icons/favicon-v2.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icons/icon-v2.png", sizes: "256x256", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-icon-v3.png", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/icons/favicon-v3.ico"],
+    apple: [{ url: "/icons/apple-icon-v2.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icons/favicon-v2.ico"],
   },
 };
 
