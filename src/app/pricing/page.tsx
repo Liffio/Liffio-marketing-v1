@@ -66,13 +66,36 @@ const PLATFORM_PILLARS = [
   },
 ];
 
+/**
+ * Shown INSTEAD of every price-bearing section when src/data/pricing.json is
+ * missing or invalid. No guessed prices: a fallback figure is exactly the
+ * drift the published file exists to remove.
+ */
+function PricingUnavailable() {
+  return (
+    <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
+      <div
+        role="status"
+        className="mx-auto max-w-[60ch] rounded-2xl border border-[#EAE4DC] bg-white px-6 py-10 text-center text-[15px] leading-relaxed text-[#4A4350]"
+      >
+        Pricing information is being updated. Visit{" "}
+        <a href="https://app.liffio.com" className="font-semibold text-[#f5184c] hover:underline">
+          app.liffio.com
+        </a>{" "}
+        for current plans.
+      </div>
+    </div>
+  );
+}
+
 export default async function PricingPage() {
   const { region, countryCode } = await getPricingContext();
-  const { plans, businessPlanValue } = await fetchMarketingPlansContext(region);
+  const { plans } = await fetchMarketingPlansContext(region);
+  const hasPricing = plans.length > 0;
   const faqCategories = getPricingDetailedFaqCategories(region, {
-    freePlanFaqAnswer: buildFreePlanFaqAnswer(region, plans),
-    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region, plans),
-    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(businessPlanValue),
+    freePlanFaqAnswer: buildFreePlanFaqAnswer(region),
+    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region),
+    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(region),
   });
 
   return (
@@ -149,13 +172,19 @@ export default async function PricingPage() {
           </div>
 
           {/* Plans */}
-          <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
-            <EditorialPlansGrid plans={plans} region={region} countryCode={countryCode} />
-          </div>
+          {hasPricing ? (
+            <>
+              <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
+                <EditorialPlansGrid plans={plans} region={region} countryCode={countryCode} />
+              </div>
 
-          <Section>
-            <PricingLadder plans={plans} />
-          </Section>
+              <Section>
+                <PricingLadder plans={plans} />
+              </Section>
+            </>
+          ) : (
+            <PricingUnavailable />
+          )}
 
           <Section>
             <SectionHead eyebrow="Full platform" title="More than DM automation.">
@@ -178,21 +207,25 @@ export default async function PricingPage() {
             </div>
           </Section>
 
-          <Section id="agency-break-even">
-            <AgencyBreakEven plans={plans} />
-          </Section>
+          {hasPricing ? (
+            <>
+              <Section id="agency-break-even">
+                <AgencyBreakEven plans={plans} />
+              </Section>
 
-          <Section>
-            <SectionHead eyebrow="Every capability, every plan" title="What is actually in each plan.">
-              Limits are per workspace and never pooled. Unlimited automations from Growth up.
-              Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
-            </SectionHead>
-            <PricingComparisonSection />
-          </Section>
+              <Section>
+                <SectionHead eyebrow="Every capability, every plan" title="What is actually in each plan.">
+                  Limits are per workspace and never pooled. Unlimited automations from Growth up.
+                  Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
+                </SectionHead>
+                <PricingComparisonSection />
+              </Section>
 
-          <Section>
-            <PositioningStrip plans={plans} />
-          </Section>
+              <Section>
+                <PositioningStrip plans={plans} />
+              </Section>
+            </>
+          ) : null}
 
           {/*
             /pricing had ZERO outbound internal body links. Google infers which

@@ -7,7 +7,6 @@ import {
   formatMoney,
   isZeroPrice,
   parseDisplayAmount,
-  planWorkspacesIncluded,
   type PricingPlan,
 } from "@/config/pricing.config";
 import { INR_TAX_NOTE, USD_TAX_NOTE } from "@/config/tax-copy";
@@ -23,7 +22,7 @@ import { INR_TAX_NOTE, USD_TAX_NOTE } from "@/config/tax-copy";
  * numeric that the foot line does not compute.
  *
  * One line per tier on what the step buys, each one taken from that tier's
- * bullets in pricing-v4.config.ts (the live plan table, docs/decisions/0006).
+ * published bullets (src/data/pricing.json, the live plan table).
  * No step past Free says "unlimited DMs": DMs are unlimited on every plan, so it
  * is not something any step buys.
  */
@@ -35,8 +34,8 @@ const STEP_NOTES: Record<string, string> = {
   Business: "Chatbot lead capture, approvals, team permissions",
 };
 
-function agencyNote(): string {
-  return `${planWorkspacesIncluded.Agency} Business workspaces on one bill`;
+function agencyNote(agency: PricingPlan): string {
+  return `${agency.workspacesIncluded} Business workspaces on one bill`;
 }
 
 /** The figure this tier is billed on the interval currently selected. */
@@ -54,7 +53,7 @@ export default function PricingLadder({ plans }: { plans: PricingPlan[] }) {
       name: plan.name,
       amount: billedAmount(plan, annual),
       display: annual && plan.annualTotal ? plan.annualTotal : plan.monthly,
-      note: plan.name === "Agency" ? agencyNote() : STEP_NOTES[plan.name],
+      note: plan.name === "Agency" ? agencyNote(plan) : STEP_NOTES[plan.name],
       highlight: plan.highlight,
       symbol: currencySymbolOf(plan.monthly),
     }))

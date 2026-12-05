@@ -29,7 +29,7 @@ import {
   trackSignupStep,
 } from '@/lib/analytics/analytics';
 import type { PricingRegion } from '@/lib/pricing-region';
-import { getPricingPlans } from '@/config/pricing.config';
+import { getPricingPlans } from '@/lib/pricing-data';
 import { AuthShell } from '@/components/auth-v2/AuthShell';
 
 function GiftIcon() {

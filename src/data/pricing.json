@@ -1,0 +1,1517 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T10:59:54.020Z",
+  "generatedBy": "seed",
+  "perks": [
+    "No contracts",
+    "Cancel anytime",
+    "No credit card required",
+    "Instant setup",
+    "Razorpay billing"
+  ],
+  "regions": {
+    "global": {
+      "plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "monthly": "$0",
+          "annual": "$0",
+          "annualTotal": null,
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "Test whether comment to DM converts on your own audience before paying anything.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 10,
+          "cta": {
+            "text": "Start for Free",
+            "url": "https://app.liffio.com/register?plan=STARTER&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "starter",
+          "name": "Starter",
+          "monthly": "$9",
+          "annual": "$7.50",
+          "annualTotal": "$90",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "One creator running a single account as a real acquisition channel.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 20,
+          "cta": {
+            "text": "Get Starter",
+            "url": "https://app.liffio.com/register?plan=STARTER&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "monthly": "$29",
+          "annual": "$24.17",
+          "annualTotal": "$290",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "A serious creator posting consistently and deciding from data, still working alone.",
+          "badge": "Most Popular",
+          "highlight": true,
+          "popular": true,
+          "provisional": false,
+          "sortOrder": 30,
+          "cta": {
+            "text": "Get Growth",
+            "url": "https://app.liffio.com/register?plan=GROWTH&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "monthly": "$59",
+          "annual": "$49.17",
+          "annualTotal": "$590",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "More than one person touches the account, and someone must answer for results.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 40,
+          "cta": {
+            "text": "Get Business",
+            "url": "https://app.liffio.com/register?plan=BUSINESS&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "agency",
+          "name": "Agency",
+          "monthly": "$549",
+          "annual": "$457.50",
+          "annualTotal": "$5,490",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "Studios and multi brand operators running 10 to 20 Instagram accounts.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 50,
+          "cta": {
+            "text": "Get Agency",
+            "url": "https://app.liffio.com/register?plan=AGENCY&source=liffio"
+          },
+          "workspacesIncluded": 20
+        }
+      ]
+    },
+    "india": {
+      "plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "monthly": "₹0",
+          "annual": "₹0",
+          "annualTotal": null,
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "Test whether comment to DM converts on your own audience before paying anything.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 10,
+          "cta": {
+            "text": "Start for Free",
+            "url": "https://app.liffio.com/register?plan=STARTER&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "starter",
+          "name": "Starter",
+          "monthly": "₹499",
+          "annual": "₹417",
+          "annualTotal": "₹4,999",
+          "introPrice": "₹49",
+          "introPriceLabel": "first month",
+          "description": "One creator running a single account as a real acquisition channel.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 20,
+          "cta": {
+            "text": "Get Starter",
+            "url": "https://app.liffio.com/register?plan=STARTER&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "monthly": "₹1,499",
+          "annual": "₹1,250",
+          "annualTotal": "₹14,999",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "A serious creator posting consistently and deciding from data, still working alone.",
+          "badge": "Most Popular",
+          "highlight": true,
+          "popular": true,
+          "provisional": false,
+          "sortOrder": 30,
+          "cta": {
+            "text": "Get Growth",
+            "url": "https://app.liffio.com/register?plan=GROWTH&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "monthly": "₹2,499",
+          "annual": "₹2,084",
+          "annualTotal": "₹24,999",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "More than one person touches the account, and someone must answer for results.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 40,
+          "cta": {
+            "text": "Get Business",
+            "url": "https://app.liffio.com/register?plan=BUSINESS&source=liffio"
+          },
+          "workspacesIncluded": 1
+        },
+        {
+          "id": "agency",
+          "name": "Agency",
+          "monthly": "₹22,999",
+          "annual": "₹19,167",
+          "annualTotal": "₹2,29,999",
+          "introPrice": null,
+          "introPriceLabel": null,
+          "description": "Studios and multi brand operators running 10 to 20 Instagram accounts.",
+          "badge": null,
+          "highlight": false,
+          "popular": false,
+          "provisional": false,
+          "sortOrder": 50,
+          "cta": {
+            "text": "Get Agency",
+            "url": "https://app.liffio.com/register?plan=AGENCY&source=liffio"
+          },
+          "workspacesIncluded": 20
+        }
+      ]
+    }
+  },
+  "comparisonMatrix": [
+    {
+      "name": "DMs",
+      "description": "No cap on any plan, Free included.",
+      "features": [
+        {
+          "name": "Automated DMs",
+          "values": {
+            "free": "Unlimited",
+            "starter": "Unlimited",
+            "growth": "Unlimited",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comment to DM automation",
+      "features": [
+        {
+          "name": "Keyword triggers",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Excluded keywords",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Any comment trigger",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Public replies",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Reply variants",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "DM button",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Trigger blocks: the multi-keyword builder",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Follow before DM",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Turn off Liffio branding",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chatbots",
+      "description": "Full DM conversations, a separate module from comment to DM automation.",
+      "features": [
+        {
+          "name": "Build and publish a chatbot",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Manage contacts",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Link buttons",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Chat analytics",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Questions",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Conditions",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Media messages",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Personalization",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Follow-ups inside a chat",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Follow gate before the bot replies",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Turn off Liffio chatbot branding",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Ice breakers",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Story reply and story mention triggers",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Default reply for unmatched DMs",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Chain bots",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Chatbot templates",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Tags",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Start a chatbot from a comment",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Lead capture into the leads list",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Webhook step",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "A/B testing on a step",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Handover routing",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Business hours",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Notify step",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Live chatbots",
+          "values": {
+            "free": "2",
+            "starter": "5",
+            "growth": "15",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "Steps per bot",
+          "values": {
+            "free": "15",
+            "starter": "40",
+            "growth": "100",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "Keywords per bot",
+          "values": {
+            "free": "5",
+            "starter": "15",
+            "growth": "40",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "Condition rules",
+          "values": {
+            "free": "0",
+            "starter": "5",
+            "growth": "15",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "Follow-ups per step",
+          "values": {
+            "free": "0",
+            "starter": "1",
+            "growth": "2",
+            "business": "3",
+            "agency": "3"
+          }
+        },
+        {
+          "name": "Chatbot conversations a month",
+          "values": {
+            "free": "500",
+            "starter": "Unlimited",
+            "growth": "Unlimited",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "Buttons per step, Instagram's own cap",
+          "values": {
+            "free": "13",
+            "starter": "13",
+            "growth": "13",
+            "business": "13",
+            "agency": "13"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Post scheduler",
+      "features": [
+        {
+          "name": "Feed posts, reels, stories, carousels",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Media library",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "First comment, music, alt text",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Cover selection, timezone scheduling",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Bulk upload",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Caption templates",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Schedule templates",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Hashtag groups",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Approval workflow and approve posts",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Activity log",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bio link & short links",
+      "features": [
+        {
+          "name": "Bio link",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Bio link custom slug",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Hide the bio link badge",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Bio link styling",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Bio link click tracking",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Short links",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Short link custom slugs",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "features": [
+        {
+          "name": "Leads list and timeline",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Lead export",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "features": [
+        {
+          "name": "Overview analytics",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Conversion rate",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Analytics history",
+          "values": {
+            "free": false,
+            "starter": "30 days",
+            "growth": "90 days",
+            "business": "90 days",
+            "agency": "90 days"
+          }
+        },
+        {
+          "name": "Post metrics",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Video metrics",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Profile outcomes",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "AI insights",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Analytics export",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Per automation attribution",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team & account",
+      "features": [
+        {
+          "name": "Team invites and roles",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Per person permissions",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Audit log",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Two factor authentication",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "Affiliate programme",
+          "values": {
+            "free": true,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agency",
+      "features": [
+        {
+          "name": "One bill and one billing date for all 20 workspaces",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": false,
+            "agency": true
+          }
+        },
+        {
+          "name": "Agency branding and hide Liffio branding",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": false,
+            "agency": true
+          }
+        },
+        {
+          "name": "Client workspaces",
+          "values": {
+            "free": false,
+            "starter": false,
+            "growth": false,
+            "business": false,
+            "agency": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limits: per workspace, never pooled",
+      "features": [
+        {
+          "name": "Workspaces",
+          "values": {
+            "free": "1",
+            "starter": "1",
+            "growth": "1",
+            "business": "1",
+            "agency": "20"
+          }
+        },
+        {
+          "name": "Automation workflows",
+          "values": {
+            "free": "3",
+            "starter": "50",
+            "growth": "Unlimited",
+            "business": "Unlimited",
+            "agency": "Unlimited"
+          }
+        },
+        {
+          "name": "DM follow-ups per automation",
+          "values": {
+            "free": "0",
+            "starter": "2",
+            "growth": "5",
+            "business": "10",
+            "agency": "10"
+          }
+        },
+        {
+          "name": "Team members",
+          "values": {
+            "free": "1",
+            "starter": "3",
+            "growth": "5",
+            "business": "15",
+            "agency": "15"
+          }
+        },
+        {
+          "name": "AI tokens per month",
+          "values": {
+            "free": "1,000",
+            "starter": "10,000",
+            "growth": "30,000",
+            "business": "75,000",
+            "agency": "75,000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "API limits",
+      "description": "Calls through the Liffio API, per workspace. Scheduling, automations and chatbots in the app are not limited by these.",
+      "features": [
+        {
+          "name": "API access",
+          "values": {
+            "free": false,
+            "starter": true,
+            "growth": true,
+            "business": true,
+            "agency": true
+          }
+        },
+        {
+          "name": "API requests per day",
+          "values": {
+            "free": "0",
+            "starter": "200",
+            "growth": "500",
+            "business": "1,000",
+            "agency": "1,000"
+          }
+        },
+        {
+          "name": "API keys",
+          "values": {
+            "free": "0",
+            "starter": "5",
+            "growth": "10",
+            "business": "15",
+            "agency": "15"
+          }
+        },
+        {
+          "name": "Scheduled posts per day via API",
+          "values": {
+            "free": "0",
+            "starter": "50",
+            "growth": "150",
+            "business": "400",
+            "agency": "400"
+          }
+        }
+      ]
+    }
+  ],
+  "planContent": {
+    "free": {
+      "audience": "Test whether comment to DM converts on your own audience before paying anything.",
+      "flag": null,
+      "cta": "Start free",
+      "includedLabel": "Included",
+      "features": [
+        "**Comment to DM that works**: keyword and any comment triggers, public auto reply",
+        "**2 live chatbots** with link buttons and chat analytics",
+        "**Bio link page and short links**, Liffio badge shown",
+        "**Leads list** with the full interaction timeline",
+        "**Overview analytics**",
+        "**Unlimited DMs**, no quota, no contact caps"
+      ],
+      "limitsLabel": "Limits",
+      "limits": [
+        {
+          "label": "Automations",
+          "value": "3"
+        },
+        {
+          "label": "DMs",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DM follow-ups",
+          "value": "0"
+        },
+        {
+          "label": "Live chatbots",
+          "value": "2"
+        },
+        {
+          "label": "Steps per bot",
+          "value": "15"
+        },
+        {
+          "label": "Keywords per bot",
+          "value": "5"
+        },
+        {
+          "label": "Follow-ups per step",
+          "value": "0"
+        },
+        {
+          "label": "Team members",
+          "value": "1"
+        },
+        {
+          "label": "AI tokens / month",
+          "value": "1,000"
+        }
+      ],
+      "apiLimitsLabel": "API limits",
+      "apiLimits": [
+        {
+          "label": "API requests / day",
+          "value": "0"
+        },
+        {
+          "label": "API keys",
+          "value": "0"
+        }
+      ]
+    },
+    "starter": {
+      "audience": "One creator running a single account as a real acquisition channel.",
+      "flag": null,
+      "cta": "Choose Starter",
+      "includedLabel": "Everything in Free, plus",
+      "features": [
+        "**50 automations**",
+        "**Liffio branding off**, on DMs, chatbots and your bio link",
+        "**Trigger blocks**: a different reply for every keyword on one post",
+        "**Follow before DM**, on automations and chatbots",
+        "**5 live chatbots** with questions, conditions, media and personalization",
+        "**Follow-up sequences**, 2 per automation, plus 1 follow-up per chatbot step",
+        "**Lead export**, conversion rate and 30 day history",
+        "**Custom slugs and bio link styling** with click tracking",
+        "**API access**: 200 requests a day, 5 keys"
+      ],
+      "limitsLabel": "Limits",
+      "limits": [
+        {
+          "label": "Automations",
+          "value": "50"
+        },
+        {
+          "label": "DMs",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DM follow-ups",
+          "value": "2"
+        },
+        {
+          "label": "Live chatbots",
+          "value": "5"
+        },
+        {
+          "label": "Steps per bot",
+          "value": "40"
+        },
+        {
+          "label": "Keywords per bot",
+          "value": "15"
+        },
+        {
+          "label": "Follow-ups per step",
+          "value": "1"
+        },
+        {
+          "label": "Team members",
+          "value": "3"
+        },
+        {
+          "label": "AI tokens / month",
+          "value": "10,000"
+        }
+      ],
+      "apiLimitsLabel": "API limits",
+      "apiLimits": [
+        {
+          "label": "API requests / day",
+          "value": "200"
+        },
+        {
+          "label": "API keys",
+          "value": "5"
+        }
+      ]
+    },
+    "growth": {
+      "audience": "A serious creator posting consistently and deciding from data, still working alone.",
+      "flag": {
+        "text": "The new step",
+        "tone": "brand"
+      },
+      "cta": "Choose Growth",
+      "includedLabel": "Everything in Starter, plus",
+      "features": [
+        "**Unlimited automations**",
+        "**Ice breakers**: 4 tappable questions above every empty DM thread",
+        "**Story reply and story mention triggers**",
+        "**Default reply** answers any DM that matches nothing",
+        "**15 live chatbots** with chain bots, templates and tags",
+        "**Start a chatbot from a comment**",
+        "**Post, video and profile metrics** with 90 day history",
+        "**Caption and schedule templates**, hashtag groups, bulk upload",
+        "**5 follow-ups per automation**, 2 per chatbot step, and 30,000 AI tokens"
+      ],
+      "limitsLabel": "Limits",
+      "limits": [
+        {
+          "label": "Automations",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DMs",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DM follow-ups",
+          "value": "5"
+        },
+        {
+          "label": "Live chatbots",
+          "value": "15"
+        },
+        {
+          "label": "Steps per bot",
+          "value": "100"
+        },
+        {
+          "label": "Keywords per bot",
+          "value": "40"
+        },
+        {
+          "label": "Follow-ups per step",
+          "value": "2"
+        },
+        {
+          "label": "Team members",
+          "value": "5"
+        },
+        {
+          "label": "AI tokens / month",
+          "value": "30,000"
+        }
+      ],
+      "apiLimitsLabel": "API limits",
+      "apiLimits": [
+        {
+          "label": "API requests / day",
+          "value": "500"
+        },
+        {
+          "label": "API keys",
+          "value": "10"
+        }
+      ]
+    },
+    "business": {
+      "audience": "More than one person touches the account, and someone must answer for results.",
+      "flag": {
+        "text": "For teams",
+        "tone": "ink"
+      },
+      "cta": "Choose Business",
+      "includedLabel": "Everything in Growth, plus",
+      "features": [
+        "**Chatbot lead capture**: answers land straight in your leads list",
+        "**Webhook step**: send answers to your own system mid chat",
+        "**A/B testing on chatbot steps**",
+        "**Handover routing and business hours**",
+        "**Unlimited live chatbots**",
+        "**Post approvals and activity log**",
+        "**Per person permissions** for up to 15 team members",
+        "**Analytics export** and per automation attribution"
+      ],
+      "limitsLabel": "Limits",
+      "limits": [
+        {
+          "label": "Automations",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DMs",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DM follow-ups",
+          "value": "10"
+        },
+        {
+          "label": "Live chatbots",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Steps per bot",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Keywords per bot",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Follow-ups per step",
+          "value": "3"
+        },
+        {
+          "label": "Team members",
+          "value": "15"
+        },
+        {
+          "label": "AI tokens / month",
+          "value": "75,000"
+        }
+      ],
+      "apiLimitsLabel": "API limits",
+      "apiLimits": [
+        {
+          "label": "API requests / day",
+          "value": "1,000"
+        },
+        {
+          "label": "API keys",
+          "value": "15"
+        }
+      ]
+    },
+    "agency": {
+      "audience": "Studios and multi brand operators running 10 to 20 Instagram accounts.",
+      "flag": {
+        "text": "20 workspaces",
+        "tone": "ink"
+      },
+      "cta": "Choose Agency",
+      "includedLabel": "Twenty complete Business workspaces",
+      "features": [
+        "**Every workspace is a full Business workspace**: same features, same limits",
+        "**One subscription, one invoice**, one renewal date for all 20",
+        "**Agency branding** and hide Liffio branding",
+        "**Client workspaces**, created as you win clients",
+        "**Switch workspaces** from one login",
+        "**Cheaper per workspace** than a single Growth plan"
+      ],
+      "limitsLabel": "Per workspace, across 20",
+      "limits": [
+        {
+          "label": "Automations",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DMs",
+          "value": "Unlimited"
+        },
+        {
+          "label": "DM follow-ups",
+          "value": "10"
+        },
+        {
+          "label": "Live chatbots",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Steps per bot",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Keywords per bot",
+          "value": "Unlimited"
+        },
+        {
+          "label": "Follow-ups per step",
+          "value": "3"
+        },
+        {
+          "label": "Team members",
+          "value": "15"
+        },
+        {
+          "label": "AI tokens / month",
+          "value": "75,000"
+        }
+      ],
+      "apiLimitsLabel": "API limits, per workspace",
+      "apiLimits": [
+        {
+          "label": "API requests / day",
+          "value": "1,000"
+        },
+        {
+          "label": "API keys",
+          "value": "15"
+        }
+      ]
+    }
+  },
+  "faqs": {
+    "global": [
+      {
+        "id": "starter-free",
+        "q": "Is the Free plan really free?",
+        "a": "Yes. The Free plan is $0/month. No credit card required. You get unlimited DMs, three automation workflows, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
+      },
+      {
+        "id": "plans-offered",
+        "q": "What plans does Liffio offer?",
+        "a": "Five tiers: Free ($0/mo), Starter ($9/mo or $7.50/mo billed annually), Growth ($29/mo or $24.17/mo billed annually), Business ($59/mo or $49.17/mo billed annually), Agency ($549/mo or $457.50/mo billed annually). Billed as an export. No Indian GST applies. Every plan, Free included, sends unlimited automated DMs and includes chatbots, and every plan connects one Instagram account per workspace."
+      },
+      {
+        "id": "creators-program",
+        "q": "Do you offer a Creators Program?",
+        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan ($59/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: automations stop at 250, and Liffio branding stays on. No credit card required."
+      }
+    ],
+    "india": [
+      {
+        "id": "starter-free",
+        "q": "Is the Free plan really free?",
+        "a": "Yes. The Free plan is ₹0/month. No credit card required. You get unlimited DMs, three automation workflows, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
+      },
+      {
+        "id": "plans-offered",
+        "q": "What plans does Liffio offer?",
+        "a": "Five tiers: Free (₹0/mo), Starter (₹499/mo - ₹49 first month, then ₹499/mo or ₹417/mo billed annually), Growth (₹1,499/mo or ₹1,250/mo billed annually), Business (₹2,499/mo or ₹2,084/mo billed annually), Agency (₹22,999/mo or ₹19,167/mo billed annually). Rupee prices include GST, so the amount you see is the amount you pay. Every plan, Free included, sends unlimited automated DMs and includes chatbots, and every plan connects one Instagram account per workspace."
+      },
+      {
+        "id": "creators-program",
+        "q": "Do you offer a Creators Program?",
+        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan (₹2,499/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: automations stop at 250, and Liffio branding stays on. No credit card required."
+      }
+    ]
+  }
+}

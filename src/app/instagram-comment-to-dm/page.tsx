@@ -30,7 +30,7 @@ import type { FaqCategory } from "@/config/faq.config";
  * the feature set is what it is, and these pages exist to be found, not to
  * extend the offer. Sources, so a reviewer can check rather than trust:
  *   - trigger and reply features: the "Comment to DM automation" group in
- *     src/config/pricing-v4.config.ts
+ *     src/data/pricing.json (planContent, comparisonMatrix)
  *   - "Unlimited" automated DMs on every plan: the "DMs" group, same file
  *   - automation workflow counts (3 / 50 / unlimited from Growth up): the
  *     "Limits: per workspace, never pooled" group, same file
@@ -44,7 +44,7 @@ import type { FaqCategory } from "@/config/faq.config";
  *     tracking: see FEATURE_SALE_TRACKING in src/config/feature-flags.ts.
  *
  * 🚩 DO NOT restate the Free plan's "500 DMs / month" figure here or anywhere
- * outside pricing-v4.config.ts. There is no enforced DM cap; that number ships
+ * outside src/data/pricing.json. There is no enforced DM cap; that number ships
  * because ADR 0004 prints the V4 sheet verbatim, and a 2026-09-11 pass had to
  * undo eight places that had copied it outward. Describe Free by the limit that
  * is actually enforced: 3 automation workflows.

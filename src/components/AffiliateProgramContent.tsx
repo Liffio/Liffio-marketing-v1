@@ -409,34 +409,36 @@ export default function AffiliateProgramContent({ plans }: { plans: PricingPlan[
         </div>
       </section>
 
-      {/* Eligible plans */}
-      <section className="section-py bg-white px-4 sm:px-6">
-        <div className="mx-auto max-w-3xl">
-          <h2
-            className="mb-8 text-center text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
-            style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
-          >
-            Which plans earn commission?
-          </h2>
-          <div className="space-y-2">
-            {eligiblePlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`flex items-center justify-between rounded-xl border px-4 py-3.5 sm:px-5 ${
-                  plan.earns ? "border-brand-200 bg-brand-50/30" : "border-gray-100 bg-gray-50/50"
-                }`}
-              >
-                <span className="font-semibold text-[#0a0a0a]">{plan.name}</span>
-                <span
-                  className={`text-sm font-semibold ${plan.earns ? "text-brand-600" : "text-gray-400"}`}
+      {/* Eligible plans. Hidden when src/data/pricing.json has no plans. */}
+      {plans.length > 0 ? (
+        <section className="section-py bg-white px-4 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <h2
+              className="mb-8 text-center text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
+              style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
+            >
+              Which plans earn commission?
+            </h2>
+            <div className="space-y-2">
+              {eligiblePlans.map((plan) => (
+                <div
+                  key={plan.name}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3.5 sm:px-5 ${
+                    plan.earns ? "border-brand-200 bg-brand-50/30" : "border-gray-100 bg-gray-50/50"
+                  }`}
                 >
-                  {plan.earns ? "Commission eligible" : plan.note ?? "No commission"}
-                </span>
-              </div>
-            ))}
+                  <span className="font-semibold text-[#0a0a0a]">{plan.name}</span>
+                  <span
+                    className={`text-sm font-semibold ${plan.earns ? "text-brand-600" : "text-gray-400"}`}
+                  >
+                    {plan.earns ? "Commission eligible" : plan.note ?? "No commission"}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* Rules */}
       <section className="bg-[#faf9ff] px-4 py-14 sm:px-6 sm:py-16">

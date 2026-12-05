@@ -2,6 +2,8 @@ import type { FaqCategory } from "@/config/faq.config";
 import { SITE_URL, siteConfig } from "@/config/site.config";
 import { FEATURE_WELCOME_DM } from "@/config/feature-flags";
 import { USD_TAX_NOTE } from "@/config/tax-copy";
+import { isZeroPrice, parseDisplayAmount } from "@/config/pricing.config";
+import { getPricingPlans } from "@/lib/pricing-data";
 
 function JsonLdScript({ data }: { data: object | object[] }) {
   const payload = Array.isArray(data) ? data : [data];
@@ -161,73 +163,25 @@ export function WebSiteJsonLd() {
  * this component into a dynamic render. Emitting both is the honest, static
  * answer.
  *
- * 🚩 Both currency ladders are generated from THIS array, so they cannot drift
- * apart. Add or reprice a tier here, never in the offers array below.
+ * 🚩 Both ladders come from src/data/pricing.json, the same published file
+ * the cards render, so structured data cannot quote a price the page does not.
+ * Only the one-line description per tier is written here; every figure in it
+ * is filled in from the plan. A tier with no line here gets a plain one.
  */
-const OFFER_LADDER: {
-  name: string;
-  /**
-   * Omitted for the four buyable tiers: schema.org treats an Offer with no
-   * availability as purchasable, which is correct for them.
-   */
-  availability?: string;
-  usd: { price: string; monthly: string; annualPerMonth: string | null };
-  inr: { price: string; monthly: string; annualPerMonth: string | null };
-  describe: (monthly: string, annualPerMonth: string | null) => string;
-}[] = [
-  {
-    name: "Free",
-    usd: { price: "0", monthly: "$0", annualPerMonth: null },
-    inr: { price: "0", monthly: "₹0", annualPerMonth: null },
-    describe: () => "Free plan. Unlimited DMs, 3 automations and 2 live chatbots. No credit card required.",
-  },
-  {
-    name: "Starter",
-    usd: { price: "9.00", monthly: "$9", annualPerMonth: "$7.50" },
-    inr: { price: "499", monthly: "₹499", annualPerMonth: "₹417" },
-    describe: (monthly, annualPerMonth) =>
-      `Starter plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, 50 automations and 5 live chatbots.`,
-  },
-  {
-    // 🚩 Growth IS purchasable now: the card ships a live "Start Growth" CTA
-    // and a `?plan=GROWTH` signup link, so this Offer carries no availability
-    // qualifier, exactly like the other buyable tiers.
-    //
-    // It used to be qualified `OutOfStock` and its description ended "announced
-    // but not yet available for purchase", because the card was a dead "Coming
-    // soon" pill. Both are gone together: this markup renders on 11 URLs, and
-    // an OutOfStock price for a plan the page sells is as wrong in the other
-    // direction as a bare price for one nobody could buy.
-    //
-    // If Growth is ever pulled from checkout again, restore BOTH: add
-    // 'Growth' to `NOT_BUYABLE` in marketing-plans.server.ts (which drives the
-    // card, the FAQ answer and the AI price sentence) and put the
-    // `availability` line and the closing sentence back here. This array is
-    // hand-maintained and does NOT derive from `provisional`.
-    name: "Growth",
-    usd: { price: "29.00", monthly: "$29", annualPerMonth: "$24.17" },
-    inr: { price: "1499", monthly: "₹1,499", annualPerMonth: "₹1,250" },
-    describe: (monthly, annualPerMonth) =>
-      `Growth plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Ice breakers, story triggers, 15 live chatbots, and post, video and profile analytics.`,
-  },
-  {
-    name: "Business",
-    usd: { price: "59.00", monthly: "$59", annualPerMonth: "$49.17" },
-    inr: { price: "2499", monthly: "₹2,499", annualPerMonth: "₹2,084" },
-    describe: (monthly, annualPerMonth) =>
-      `Business plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, unlimited live chatbots with lead capture, up to 15 team members.`,
-  },
-  {
-    // 🚩 Agency is 20 full Business workspaces on one subscription, plus agency
-    // branding and hide Liffio branding. No wider white label: describe that, and
-    // nothing more.
-    name: "Agency",
-    usd: { price: "549.00", monthly: "$549", annualPerMonth: "$457.50" },
-    inr: { price: "22999", monthly: "₹22,999", annualPerMonth: "₹19,167" },
-    describe: (monthly, annualPerMonth) =>
-      `Agency plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. 20 workspaces, each a full Business workspace: unlimited automations, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
-  },
-];
+const OFFER_DESCRIPTIONS: Record<string, (monthly: string, annualPerMonth: string) => string> = {
+  free: () => "Free plan. Unlimited DMs, 3 automations and 2 live chatbots. No credit card required.",
+  starter: (monthly, annualPerMonth) =>
+    `Starter plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, 50 automations and 5 live chatbots.`,
+  growth: (monthly, annualPerMonth) =>
+    `Growth plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Ice breakers, story triggers, 15 live chatbots, and post, video and profile analytics.`,
+  business: (monthly, annualPerMonth) =>
+    `Business plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, unlimited live chatbots with lead capture, up to 15 team members.`,
+  // 🚩 Agency is 20 full Business workspaces on one subscription, plus agency
+  // branding and hide Liffio branding. No wider white label: describe that, and
+  // nothing more.
+  agency: (monthly, annualPerMonth) =>
+    `Agency plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. 20 workspaces, each a full Business workspace: unlimited automations, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
+};
 
 /**
  * 🚩 `taxIncluded` is not cosmetic: it is Terms 7.3 in structured form. Rupee
@@ -236,32 +190,41 @@ const OFFER_LADDER: {
  * the same answer the pricing page gives a visitor.
  */
 const OFFER_CURRENCIES = [
-  { code: "USD", key: "usd", taxIncluded: false, taxNote: USD_TAX_NOTE },
-  { code: "INR", key: "inr", taxIncluded: true, taxNote: "Price includes GST." },
+  { code: "USD", region: "global", taxIncluded: false, taxNote: USD_TAX_NOTE },
+  { code: "INR", region: "india", taxIncluded: true, taxNote: "Price includes GST." },
 ] as const;
 
 function pricingOffers() {
-  return OFFER_CURRENCIES.flatMap(({ code, key, taxIncluded, taxNote }) =>
-    OFFER_LADDER.map((tier) => {
-      const money = tier[key];
-      const free = money.price === "0";
-      return {
-        "@type": "Offer",
-        name: tier.name,
-        price: money.price,
-        priceCurrency: code,
-        ...(tier.availability ? { availability: tier.availability } : {}),
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          price: money.price,
+  return OFFER_CURRENCIES.flatMap(({ code, region, taxIncluded, taxNote }) =>
+    getPricingPlans(region).flatMap((plan) => {
+      const amount = parseDisplayAmount(plan.monthly);
+      if (amount === null) return [];
+      // "9.00" in dollars, "499" in rupees, as schema.org prices were before.
+      const price = amount === 0 ? "0" : code === "USD" ? amount.toFixed(2) : String(amount);
+      const free = isZeroPrice(plan.monthly);
+      const describe = OFFER_DESCRIPTIONS[plan.id];
+      const base = describe
+        ? describe(plan.monthly, plan.annual)
+        : `${plan.name} plan. ${plan.monthly}/month, or ${plan.annual}/month billed annually.`;
+      return [
+        {
+          "@type": "Offer",
+          name: plan.name,
+          price,
           priceCurrency: code,
-          valueAddedTaxIncluded: taxIncluded,
+          // A provisional tier is shown but cannot be bought. An Offer with no
+          // availability reads as purchasable, which is right for every other tier.
+          ...(plan.provisional ? { availability: "https://schema.org/OutOfStock" } : {}),
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            price,
+            priceCurrency: code,
+            valueAddedTaxIncluded: taxIncluded,
+          },
+          description: free ? base : `${base} ${taxNote}`,
+          url: `${SITE_URL}/pricing`,
         },
-        description: free
-          ? tier.describe(money.monthly, money.annualPerMonth)
-          : `${tier.describe(money.monthly, money.annualPerMonth)} ${taxNote}`,
-        url: `${SITE_URL}/pricing`,
-      };
+      ];
     }),
   );
 }

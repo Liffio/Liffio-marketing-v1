@@ -13,14 +13,12 @@
  * WHAT IT COMPARES
  * ----------------
  *   CATALOGUE  GET /api/v1/billing/packages    <- source of truth
- *   SHEET      src/config/pricing.config.ts    <- this repo's price map
- *   RENDERED   GET /api/v1/marketing/plans     <- what the pricing CARDS show
+ *   PUBLISHED  src/data/pricing.json           <- what every card renders
  *
- * Both SHEET and RENDERED are checked, and that is deliberate. The cards are
- * served from /marketing/plans (plan_catalog); the sheet is only the fallback
- * used when that call fails. Checking the sheet alone would report "all clear"
- * while the live page showed a different set of tiers at different prices,
- * which is exactly the state this repo is in today.
+ * pricing.json is committed by the backend's marketing pricing publisher, so
+ * a disagreement here means a publish failed or was skipped (the admin panel's
+ * publish status bar shows the same thing from the other side). The site no
+ * longer calls /api/v1/marketing/plans, so that endpoint is not compared.
  *
  * Per tier, per currency (USD + INR), per interval (monthly + annual), plus
  * the tier SET itself: a package in the catalogue with no card, or a card for
@@ -29,7 +27,8 @@
  * Run: npm run check:prices
  */
 
-import { getPricingPlans, type PricingPlan } from "@/config/pricing.config";
+import type { PricingPlan } from "@/config/pricing.config";
+import { getPricingPlans } from "@/lib/pricing-data";
 
 // ── Config ───────────────────────────────────────────────────────────────────
 
@@ -49,38 +48,7 @@ const TIMEOUT_MS = 15_000;
  */
 type Waiver = { id: string; until: string; owner: string; why: string };
 
-/**
- * Tiers the SHEET carries on purpose and the API does not serve.
- *
- * This is not a waiver. A waiver says "wrong, but tolerated for now"; this says
- * "the two sources are meant to differ here". The sheet is the fallback and must
- * be complete; `/marketing/plans` hides Growth because
- * `plan_catalog.GROWTH.show_on_marketing_site = false` (D2 part 2, blocked on
- * live Razorpay keys). So the sheet is a strict SUPERSET, and this names the
- * only tier allowed to be extra.
- *
- * 🚩 It expires the moment Growth appears in the served payload: see
- * `checkExpectedDivergence`. An exemption for Growth that outlives D2 part 2
- * would silence the check on the newest tier: the one most likely to drift and
- * the only one never yet verified against the catalogue in production.
- */
-const EXPECTED_ABSENT_FROM_RENDERED: ReadonlyArray<{ tier: string; why: string; unblockedBy: string }> = [
-  {
-    tier: "Growth",
-    why: "plan_catalog.GROWTH.show_on_marketing_site = false, so /marketing/plans serves four tiers. The sheet carries Growth because it is the fallback and must be complete.",
-    unblockedBy: "D2 part 2: live Razorpay keys",
-  },
-];
-
-const WAIVERS: Waiver[] = [
-  {
-    id: "rendered:annual:*",
-    until: "2026-09-06",
-    owner: "backend",
-    why:
-      "marketingPlansService.ANNUAL_DISCOUNT = 0.8 generates the annual figures the cards show, under-quoting the real ten-month rate by about 4% ($7 against $7.50 on Starter). The fix is to drop the multiplier and serve packages.yearly_price_* directly.",
-  },
-];
+const WAIVERS: Waiver[] = [];
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -92,8 +60,6 @@ type CataloguePackage = {
   monthlyPriceInrPaise: number | null;
   yearlyPriceInrPaise: number | null;
 };
-
-type RenderedPlan = { plan: string; name: string; monthly: string; annual: string };
 
 type Region = "global" | "india";
 type Currency = "usd" | "inr";
@@ -221,36 +187,9 @@ function report(id: string, source: string, detail: string): void {
 
 // ── The comparisons ──────────────────────────────────────────────────────────
 
-/**
- * The exemption is only safe while the thing it exempts is still absent. Once
- * Growth appears in the served payload, D2 part 2 has shipped and the special
- * case must be deleted rather than left to silence the tier it covers.
- */
-function checkExpectedDivergence(renderedNames: string[]): void {
-  for (const expected of EXPECTED_ABSENT_FROM_RENDERED) {
-    if (renderedNames.includes(expected.tier)) {
-      report(
-        `rendered:exemption-stale:${expected.tier}`,
-        "rendered",
-        `/marketing/plans now serves "${expected.tier}", so ${expected.unblockedBy} has shipped. ` +
-          `Remove it from EXPECTED_ABSENT_FROM_RENDERED, and drop the static merge that injects it, ` +
-          `otherwise the tier is served twice and checked never.`,
-      );
-    }
-  }
-}
-
 function compareTierSet(source: string, catalogue: string[], actual: string[]): void {
   for (const name of catalogue) {
     if (!actual.includes(name)) {
-      const expected =
-        source === "rendered" && EXPECTED_ABSENT_FROM_RENDERED.find((e) => e.tier === name);
-      if (expected) {
-        expectedDivergences.add(
-          `"${name}" absent from the served payload by design: ${expected.why} Unblocked by: ${expected.unblockedBy}.`,
-        );
-        continue;
-      }
       report(
         `${source}:tier-missing:${name}`,
         source,
@@ -420,7 +359,6 @@ async function main(): Promise<number> {
   console.log(`Price drift check  ·  ${API_BASE}  ·  mode=${MODE}\n`);
 
   let packages: CataloguePackage[];
-  const rendered = {} as Record<Region, RenderedPlan[]>;
 
   try {
     const catalogue = (await getJson(`${API_BASE}/api/v1/billing/packages`)) as { packages?: CataloguePackage[] };
@@ -428,14 +366,6 @@ async function main(): Promise<number> {
       throw new Error("/billing/packages returned no packages. An empty catalogue is never correct.");
     }
     packages = catalogue.packages;
-
-    for (const region of REGIONS) {
-      const body = (await getJson(`${API_BASE}/api/v1/marketing/plans?region=${region}`)) as {
-        plans?: RenderedPlan[];
-      };
-      if (!Array.isArray(body?.plans)) throw new Error(`/marketing/plans?region=${region} has no plans array.`);
-      rendered[region] = body.plans;
-    }
   } catch (error) {
     if (error instanceof Unreachable) {
       // See getJson: a blip must not fail a PR, but silence on a timer is how
@@ -461,37 +391,31 @@ async function main(): Promise<number> {
 
   for (const region of REGIONS) {
     const currency = REGION_CURRENCY[region];
-    const sheet = getPricingPlans(region);
+    const published = getPricingPlans(region);
+    if (published.length === 0) {
+      report("published:invalid", "published", "src/data/pricing.json is missing or fails its schema checks.");
+      continue;
+    }
 
     compareTierSet(
-      "sheet",
+      "published",
       catalogueNames,
-      sheet.map((p: PricingPlan) => p.name),
+      published.map((p: PricingPlan) => p.name),
     );
-    const renderedNames = rendered[region].map((p) => p.name);
-    compareTierSet("rendered", catalogueNames, renderedNames);
-    checkExpectedDivergence(renderedNames);
-
     for (const pkg of packages) {
       const monthlyMinor = currency === "usd" ? pkg.monthlyPriceUsdCents : pkg.monthlyPriceInrPaise;
       const yearlyMinor = currency === "usd" ? pkg.yearlyPriceUsdCents : pkg.yearlyPriceInrPaise;
 
       type Comparable = { monthly: string; annual: string; annualTotal?: string | null };
       const sources: Array<readonly [string, Comparable | undefined]> = [
-        ["sheet", sheet.find((p: PricingPlan) => p.name === pkg.name)],
-        ["rendered", rendered[region].find((p) => p.name === pkg.name)],
+        ["published", published.find((p: PricingPlan) => p.name === pkg.name)],
       ];
 
       for (const [source, plan] of sources) {
         if (!plan) continue; // absence is already reported by compareTierSet
         compareMonthly(source, pkg.name, currency, monthlyMinor, plan.monthly);
         compareAnnual(source, pkg.name, currency, yearlyMinor, monthlyMinor, plan.annual);
-        // Sheet only: /marketing/plans serves no annual total, so there is
-        // nothing to compare on the rendered side. The per-month figure it does
-        // serve is checked above, and is currently waived (see WAIVERS).
-        if (source === "sheet") {
-          compareAnnualTotal(source, pkg.name, currency, yearlyMinor, plan.annualTotal);
-        }
+        compareAnnualTotal(source, pkg.name, currency, yearlyMinor, plan.annualTotal);
       }
     }
   }
@@ -525,8 +449,8 @@ async function main(): Promise<number> {
      */
     const soonest = Math.min(...waived.map((w) => daysLeft(w.waiver.until)));
     console.log(
-      `  PASS with ${waived.length} WARNING${waived.length === 1 ? "" : "S"}: the sheet agrees with the catalogue, ` +
-        `but the SERVED page does not. Oldest tolerance expires in ${soonest} day${soonest === 1 ? "" : "s"}, ` +
+      `  PASS with ${waived.length} WARNING${waived.length === 1 ? "" : "S"}: the published file agrees with the catalogue, ` +
+        `with tolerated differences listed above. Oldest tolerance expires in ${soonest} day${soonest === 1 ? "" : "s"}, ` +
         `after which these fail.\n`,
     );
     return 0;
@@ -537,8 +461,8 @@ async function main(): Promise<number> {
     console.error(`    [${f.source}] ${f.detail}`);
     console.error(`      id: ${f.id}\n`);
   }
-  console.error("  'sheet'    = src/config/pricing.config.ts, fix it in this repo.");
-  console.error("  'rendered' = /api/v1/marketing/plans, fix it in the Backend; plan_catalog drives it.\n");
+  console.error("  'published' = src/data/pricing.json. Do not hand-edit it: re-publish from the admin panel");
+  console.error("                (Packages > publish status > Retry), which regenerates it from the catalogue.\n");
   return 1;
 }
 
