@@ -6,7 +6,6 @@ import {
   formatMoney,
   formatMoneyPrecise,
   parseDisplayAmount,
-  planWorkspacesIncluded,
   type PricingPlan,
 } from "@/config/pricing.config";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
@@ -29,8 +28,6 @@ import { INR_TAX_NOTE, USD_TAX_NOTE } from "@/config/tax-copy";
  * from a price the page does not show. If Business or Agency is repriced the
  * crossover moves on its own.
  */
-
-const MAX_ACCOUNTS = planWorkspacesIncluded.Agency;
 
 const BRAND_GRADIENT = "linear-gradient(100deg,#FF7C49 0%,#F5184C 52%,#B20D8F 100%)";
 
@@ -72,6 +69,9 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
   const growthPrice = parseDisplayAmount(growth?.monthly);
 
   if (!business || !agency || !businessUnit || !agencyPrice) return null;
+
+  // Agency's workspace count, from the published plan. Never written here.
+  const MAX_ACCOUNTS = agency.workspacesIncluded;
 
   const symbol = currencySymbolOf(agency.monthly);
   const money = (n: number) => formatMoney(n, symbol);

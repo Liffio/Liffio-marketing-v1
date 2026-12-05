@@ -10,6 +10,7 @@
     "lint": "eslint",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register-hooks.mjs --test test/**/*.test.ts",
     "check:prices": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register-hooks.mjs scripts/check-price-drift.mts",
+    "check:pricing-json": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register-hooks.mjs scripts/check-pricing-json.mts",
     "check:dashes": "node scripts/check-dashes.mjs"
   },
   "dependencies": {

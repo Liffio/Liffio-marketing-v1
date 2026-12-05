@@ -72,9 +72,12 @@ export default async function Home() {
           <TestimonialsSection />
         </TrackSection>
         */}
-        <TrackSection name="pricing">
-          <PricingSection plans={plans} region={region} countryCode={countryCode} />
-        </TrackSection>
+        {/* Hidden entirely, not emptied, when src/data/pricing.json is unusable. */}
+        {plans.length > 0 ? (
+          <TrackSection name="pricing">
+            <PricingSection plans={plans} region={region} countryCode={countryCode} />
+          </TrackSection>
+        ) : null}
         <SeoDiscoverabilitySection />
         <TrackSection name="faq">
           <FAQSection categories={faqCategories} />

@@ -3,18 +3,41 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
-  comparisonPlanNames,
-  featureCategories,
   getPlanColumnValue,
   parseDisplayAmount,
-  planWorkspacesIncluded,
-  comparisonPlanWorkspaces,
-  getPricingFaqs,
-  getPricingPlans,
   isZeroPrice,
   type PricingPlan,
 } from "@/config/pricing.config";
-import { V4_PLAN_CONTENT } from "@/config/pricing-v4.config";
+import {
+  findPricingProblems,
+  getComparisonColumns,
+  getComparisonMatrix,
+  getPlanContent,
+  getPricingData,
+  getPricingFaqs,
+  getPricingPlans,
+  validatePricingData,
+} from "@/lib/pricing-data";
+import type { PlanContent } from "@/types/pricing-schema";
+
+/*
+  Everything below asserts against src/data/pricing.json, read through the same
+  getters the pages use. The file is published by the backend, so these tests
+  are the last line between a bad publish and the live page: a publish that
+  breaks one of them fails CI on the commit it lands in.
+*/
+const comparisonPlanNames = getComparisonColumns().map((c) => c.name);
+const featureCategories = getComparisonMatrix();
+const planWorkspacesIncluded: Record<string, number> = Object.fromEntries(
+  getPricingPlans("global").map((p) => [p.name, p.workspacesIncluded]),
+);
+const comparisonPlanWorkspaces: Record<string, string> = Object.fromEntries(
+  getComparisonColumns().map((c) => [c.name, c.workspacesLabel]),
+);
+/** Card copy keyed by display name, as the old sheet was. */
+const V4_PLAN_CONTENT: Record<string, PlanContent> = Object.fromEntries(
+  getPricingPlans("global").map((p) => [p.name, getPlanContent(p.id)!]),
+);
 
 const REGIONS = ["global", "india"] as const;
 
@@ -139,7 +162,7 @@ test("Growth is present and Pro is gone", () => {
     assert.equal(names.includes("Pro"), false, `retired Pro present in ${region}`);
   }
   assert.ok(comparisonPlanNames.includes("Growth"));
-  assert.equal(comparisonPlanNames.includes("Pro" as never), false);
+  assert.equal(comparisonPlanNames.includes("Pro"), false);
 });
 
 test("the comparison matrix has a column for every tier, and no holes", () => {
@@ -154,7 +177,7 @@ test("the comparison matrix has a column for every tier, and no holes", () => {
   for (const category of featureCategories) {
     for (const row of category.features) {
       for (const plan of comparisonPlanNames) {
-        const value = getPlanColumnValue(row, plan);
+        const value = row.values[plan.toLowerCase()];
         assert.notEqual(
           value,
           undefined,
@@ -274,7 +297,7 @@ test("USD annual always shows two decimals, so $7.50 never renders as $7.5", () 
 
 const MATRIX_EXPECTATIONS: Array<{
   row: string;
-  cells: Record<Lowercase<(typeof comparisonPlanNames)[number]>, boolean | string>;
+  cells: Record<"free" | "starter" | "growth" | "business" | "agency", boolean | string>;
 }> = [
   { row: "Automated DMs", cells: { free: "Unlimited", starter: "Unlimited", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
   { row: "Automation workflows", cells: { free: "3", starter: "50", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
@@ -306,12 +329,9 @@ const MATRIX_EXPECTATIONS: Array<{
 ];
 
 const matrixRow = (name: string) => {
-  const rows = featureCategories.flatMap(
-    (c) => c.features as ReadonlyArray<{ name: string }>,
-  );
-  const row = rows.find((f) => f.name === name);
+  const row = featureCategories.flatMap((c) => c.features).find((f) => f.name === name);
   assert.ok(row, `expected a matrix row named "${name}"`);
-  return row as Record<string, boolean | string>;
+  return row.values;
 };
 
 test("matrix cells match the live plan table", () => {
@@ -368,7 +388,7 @@ test("no Unlimited cell outside the rows the live table makes unlimited", () => 
     for (const row of category.features) {
       if (UNLIMITED_ROWS.has(row.name)) continue;
       for (const plan of comparisonPlanNames) {
-        const value = getPlanColumnValue(row as never, plan);
+        const value = getPlanColumnValue(row, plan.toLowerCase());
         assert.notEqual(
           typeof value === "string" && /unlimited/i.test(value),
           true,
@@ -453,7 +473,7 @@ test("wording rules: no seats, no white label, no Creator tier, no dashes", () =
   assert.equal(/\bseats?\b/i.test(text), false, "say team members, never seats");
   assert.equal(/white[\s-]?label/i.test(text), false, "no white label claim");
   assert.equal(Object.keys(V4_PLAN_CONTENT).includes("Creator"), false, "Creator is not a purchasable plan");
-  assert.equal((comparisonPlanNames as readonly string[]).includes("Creator"), false);
+  assert.equal(comparisonPlanNames.includes("Creator"), false);
   const dashes = [0x2013, 0x2014].map((code) => String.fromCharCode(code));
   assert.equal(dashes.some((dash) => text.includes(dash)), false, "no em or en dashes");
 });
@@ -556,7 +576,61 @@ test("the ladder hardcodes no price and no step ratio", () => {
   );
   assert.match(
     code,
-    /planWorkspacesIncluded\.Agency/,
-    "the Agency workspace count must come from the catalogue sheet",
+    /\.workspacesIncluded/,
+    "the Agency workspace count must come from the published plan",
   );
+});
+
+// ── The published file itself ────────────────────────────────────────────────
+
+const committedJson = () =>
+  JSON.parse(readFileSync(new URL("../src/data/pricing.json", import.meta.url), "utf8"));
+
+test("pricing.json passes the reader's schema checks", () => {
+  assert.deepEqual(findPricingProblems(committedJson()), []);
+  assert.ok(getPricingData(), "the reader must accept the committed file");
+});
+
+test("an invalid file is rejected, never thrown on", () => {
+  const raw = committedJson();
+  assert.equal(validatePricingData({ ...raw, schemaVersion: 999 }), null);
+  assert.equal(validatePricingData(null), null);
+  assert.equal(
+    validatePricingData({ ...raw, regions: { global: { plans: [] }, india: raw.regions.india } }),
+    null,
+  );
+  const badCta = structuredClone(raw);
+  badCta.regions.global.plans[0].cta.url = "https://evil.example/register";
+  assert.ok(
+    findPricingProblems(badCta).some((p) => p.includes("cta.url")),
+    "a CTA off liffio.com must be rejected",
+  );
+});
+
+test("exactly one tier carries emphasis, and it is Growth", () => {
+  for (const region of REGIONS) {
+    const emphasised = getPricingPlans(region).filter((p) => p.highlight || p.popular || p.badge);
+    assert.deepEqual(emphasised.map((p) => p.name), ["Growth"], region);
+  }
+});
+
+test("no unsupported claim survives in the published copy", () => {
+  const text = JSON.stringify({ c: getPricingData()?.planContent, m: featureCategories });
+  for (const claim of [
+    /Unlimited Instagram accounts/i,
+    /3 DM message templates/i,
+    /Story automations/i,
+    /up to 5 seats/i,
+    /External API keys \(plan-gated\)/i,
+    /Full API access & webhooks/i,
+  ]) {
+    assert.equal(claim.test(text), false, `unsupported claim ${claim} is published`);
+  }
+});
+
+test("the site no longer fetches pricing from the backend", () => {
+  for (const file of ["../src/lib/marketing-plans.server.ts", "../src/lib/pricing-data.ts"]) {
+    const code = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.equal(/\bfetch\(|liffio-api|LIFFIO_API_URL/.test(code), false, `${file} reaches the API`);
+  }
 });

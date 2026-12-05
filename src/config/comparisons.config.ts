@@ -35,7 +35,7 @@
 //
 // Prices come from pricing.config.ts: $0 / $9 / $29 / $59 / $549 and
 // ₹0 / ₹499 / ₹1,499 / ₹2,499 / ₹22,999. Chatbot tiering comes from
-// pricing-v4.config.ts. Unlimited automated DMs on every plan, Free included, is
+// src/data/pricing.json. Unlimited automated DMs on every plan, Free included, is
 // true and is the sharpest differentiator against every DM-metered rival, but it
 // is NOT one against Zorcha, which is also unlimited: the Zorcha entry says so
 // out loud rather than scoring a point it has not won.
