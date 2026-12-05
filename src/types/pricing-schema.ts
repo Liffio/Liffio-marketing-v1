@@ -8,7 +8,7 @@
  * tiers) is applied BEFORE the file is written. Nothing here re-derives them.
  *
  * Bump `schemaVersion` on any breaking change, and change the backend's copy of
- * these types (src/modules/marketing-pricing-publisher/pricing-schema.ts) in
+ * these types (src/services/marketingPricing/pricingSchema.ts) in
  * the same release.
  *
  * Adapted from the hand-off template: fields no surface renders (`enabled`,
