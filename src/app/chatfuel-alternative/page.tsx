@@ -9,6 +9,12 @@ import { BreadcrumbJsonLd, FaqPageJsonLd, SoftwareApplicationJsonLd } from "@/li
 import { Breadcrumb } from "@/components/Breadcrumb";
 import type { FaqCategory } from "@/config/faq.config";
 
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = buildPageMetadata({
   // "(2026)" was dropped from the title to get back under 60 characters after
   // the description was rewritten. Google appends the site name anyway.

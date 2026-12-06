@@ -6,7 +6,6 @@ import EditorialPlanCard from "@/components/pricing/EditorialPlanCard";
 import { CountryFlag } from "@/components/pricing/CountryFlag";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
 import type { PricingPlan } from "@/config/pricing.config";
-import { getPricingPerks } from "@/lib/pricing-data";
 import { taxNoteForRegion } from "@/config/tax-copy";
 import { getPricingLocationLabel, type PricingRegion } from "@/lib/pricing-region";
 
@@ -70,10 +69,13 @@ export default function EditorialPlansGrid({
   region,
   countryCode = null,
   showFooter = true,
+  perks = [],
 }: {
   plans: PricingPlan[];
   region: PricingRegion;
   countryCode?: string | null;
+  /** Trust signals in the footer row, from the published pricing (the server page passes them). */
+  perks?: string[];
   /** The perks row and Creators link. Off on the homepage, which has its own CTA. */
   showFooter?: boolean;
 }) {
@@ -198,7 +200,7 @@ export default function EditorialPlansGrid({
       {showFooter ? (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#F1ECE5] pt-5 text-[12px] text-[#8B8391]">
-            {getPricingPerks().map((perk) => (
+            {perks.map((perk) => (
               <span key={perk}>{perk}</span>
             ))}
           </div>

@@ -2,11 +2,7 @@
 
 import { getPlanColumnValue } from "@/config/pricing.config";
 import { SwipeHint } from "@/components/pricing/PricingPlanCard";
-import {
-  getComparisonColumns,
-  getComparisonMatrix,
-  type ComparisonColumn,
-} from "@/lib/pricing-data";
+import type { ComparisonColumn } from "@/lib/pricing-data";
 import type { ComparisonCategory } from "@/types/pricing-schema";
 
 /**
@@ -50,12 +46,17 @@ function CellValue({ value }: { value: boolean | string }) {
 }
 
 /**
- * Columns, rows and cell values all come from src/data/pricing.json, rendered
- * verbatim. Renders nothing when the file is unusable.
+ * Columns, rows and cell values all come from the published pricing, rendered
+ * verbatim; the server page passes them in (getComparisonColumns/Matrix).
+ * Renders nothing when there is no usable pricing.
  */
-export default function PricingComparisonSection() {
-  const columns = getComparisonColumns();
-  const categories = getComparisonMatrix();
+export default function PricingComparisonSection({
+  columns,
+  categories,
+}: {
+  columns: ComparisonColumn[];
+  categories: ComparisonCategory[];
+}) {
   if (columns.length === 0 || categories.length === 0) return null;
 
   return (

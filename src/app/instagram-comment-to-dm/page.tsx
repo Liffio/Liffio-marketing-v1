@@ -68,6 +68,12 @@ import type { FaqCategory } from "@/config/faq.config";
  * every tool on the official API. Keep them attributed to the platform.
  */
 
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = buildPageMetadata({
   // 58 chars / ~530px at Arial 20px, inside the ~580px house target. The old
   // title led with "Free to Start", which reads as an ad in a SERP of how-to

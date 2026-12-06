@@ -6,7 +6,6 @@ import {
   parseDisplayAmount,
   type PricingPlan,
 } from "@/config/pricing.config";
-import { getPlanContent } from "@/lib/pricing-data";
 import { taxNoteForPrice } from "@/config/tax-copy";
 
 /**
@@ -114,7 +113,8 @@ export default function EditorialPlanCard({
   plan: PricingPlan;
   annual: boolean;
 }) {
-  const content = getPlanContent(plan.id);
+  // Carried on the plan by getPricingPlans(), so this client card needs no data source.
+  const content = plan.content ?? null;
 
   // One price per tier, straight from the catalogue. The design's
   // launch/standard mechanic was removed on instruction, so nothing here can

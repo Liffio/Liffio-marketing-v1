@@ -40,6 +40,12 @@ import type { FaqCategory } from "@/config/faq.config";
  * not mean" section says this outright. Never delete that section.
  */
 
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Unlimited Instagram DMs on Every Plan, Free Included | Liffio",
   description:

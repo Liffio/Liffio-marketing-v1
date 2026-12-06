@@ -12,7 +12,9 @@ import { BreadcrumbJsonLd, FaqPageJsonLd } from "@/lib/seo/json-ld";
 import type { FaqCategory } from "@/config/faq.config";
 import { notFound } from "next/navigation";
 import type { PricingPlan } from "@/config/pricing.config";
-import { getComparisonMatrix, getPlanContent, getPricingPlans } from "@/lib/pricing-data";
+import { getComparisonMatrix, getPlanContent, getPricingPlans, type PricingData } from "@/lib/pricing-data";
+import { loadPricingData } from "@/lib/pricing-data.server";
+import type { ComparisonRow, PlanContent, PlanLimit } from "@/types/pricing-schema";
 import { INR_TAX_NOTE_LONG, USD_TAX_NOTE } from "@/config/tax-copy";
 import type { PricingRegion } from "@/lib/pricing-region";
 
@@ -24,9 +26,9 @@ import type { PricingRegion } from "@/lib/pricing-region";
  *
  * 🔴 EVERY NUMBER ON THIS PAGE IS READ, NOT TYPED.
  *   - prices, the workspace count, the per-workspace limit table and the
- *     chatbot rows: src/data/pricing.json (published by the backend), read
- *     through src/lib/pricing-data.ts and rendered straight from the arrays.
- *     If the file has no Agency tier the page 404s rather than guess.
+ *     chatbot rows: the published pricing (MongoDB Atlas, published by the
+ *     backend), loaded by src/lib/pricing-data.server.ts and rendered straight
+ *     from the arrays. If it has no Agency tier the page 404s rather than guess.
  *   - tax wording: src/config/tax-copy.ts
  * A hand-typed figure here would drift from the catalogue silently, and
  * `npm run check:prices` cannot guard a literal that lives in a page.
@@ -70,17 +72,48 @@ export const metadata: Metadata = buildPageMetadata({
   ogImageAlt: siteConfig.meta.ogImageAlt,
 });
 
+/**
+ * Static, re-rendered when the published pricing changes: the backend's
+ * /api/revalidate call expires the pricing tag (and this path), and 300s is the
+ * safety net.
+ */
+export const revalidate = 300;
+
 /** The Agency row of the live catalogue, per region. Never a typed price. */
-function agencyPlan(region: PricingRegion): PricingPlan | null {
-  return getPricingPlans(region).find((plan) => plan.id === "agency") ?? null;
+function agencyPlan(pricing: PricingData, region: PricingRegion): PricingPlan | null {
+  return getPricingPlans(pricing, region).find((plan) => plan.id === "agency") ?? null;
 }
 
-const AGENCY_USD = agencyPlan("global");
-const AGENCY_INR = agencyPlan("india");
-const AGENCY_CONTENT = getPlanContent("agency");
-const AGENCY_WORKSPACES = AGENCY_USD?.workspacesIncluded ?? 0;
-const AGENCY_LIMITS = AGENCY_CONTENT?.limits ?? [];
-const AGENCY_API_LIMITS = AGENCY_CONTENT?.apiLimits ?? [];
+type ChatbotPlan = "starter" | "growth" | "business" | "agency";
+
+/** Everything on this page that comes from the published pricing. */
+type AgencyData = {
+  AGENCY_USD: PricingPlan;
+  AGENCY_INR: PricingPlan;
+  AGENCY_CONTENT: PlanContent;
+  AGENCY_WORKSPACES: number;
+  AGENCY_LIMITS: PlanLimit[];
+  AGENCY_API_LIMITS: PlanLimit[];
+  chatbotLimit: (rowName: string, plan: ChatbotPlan) => string;
+};
+
+/** null when the pricing has no Agency tier in both regions: the page 404s. */
+function agencyData(pricing: PricingData): AgencyData | null {
+  const AGENCY_USD = agencyPlan(pricing, "global");
+  const AGENCY_INR = agencyPlan(pricing, "india");
+  const AGENCY_CONTENT = getPlanContent(pricing, "agency");
+  if (!AGENCY_USD || !AGENCY_INR || !AGENCY_CONTENT) return null;
+  const rows = getComparisonMatrix(pricing).find((c) => c.name === "Chatbots")?.features ?? [];
+  return {
+    AGENCY_USD,
+    AGENCY_INR,
+    AGENCY_CONTENT,
+    AGENCY_WORKSPACES: AGENCY_USD.workspacesIncluded,
+    AGENCY_LIMITS: AGENCY_CONTENT.limits,
+    AGENCY_API_LIMITS: AGENCY_CONTENT.apiLimits,
+    chatbotLimit: (rowName, plan) => chatbotLimit(rows, rowName, plan),
+  };
+}
 
 /** The contact-sales route that actually exists today. See the TODO above. */
 const AGENCY_CONTACT_HREF = `mailto:${siteConfig.contact.email}?subject=Agency%20plan%20walkthrough`;
@@ -94,10 +127,8 @@ const AGENCY_CONTACT_HREF = `mailto:${siteConfig.contact.email}?subject=Agency%2
   chatbotConditionRules caps Starter at 5 and Growth at 15 with no cap row for
   Business or Agency, which is what "Unlimited" means in the row below.
 */
-const CHATBOT_ROWS = getComparisonMatrix().find((c) => c.name === "Chatbots")?.features ?? [];
-
-function chatbotLimit(rowName: string, plan: "starter" | "growth" | "business" | "agency"): string {
-  const row = CHATBOT_ROWS.find((f) => f.name === rowName);
+function chatbotLimit(rows: ComparisonRow[], rowName: string, plan: ChatbotPlan): string {
+  const row = rows.find((f) => f.name === rowName);
   const value = row?.values[plan];
   return typeof value === "string" ? value : value ? "Yes" : "No";
 }
@@ -119,7 +150,8 @@ const CHATBOT_POINTS = [
   },
 ];
 
-const faqCategories: FaqCategory[] = [
+function agencyFaqCategories({ AGENCY_USD, AGENCY_INR, AGENCY_WORKSPACES, chatbotLimit }: AgencyData): FaqCategory[] {
+  return [
   {
     id: "instagram-automation-for-agencies",
     label: "Instagram automation for agencies FAQ",
@@ -177,7 +209,8 @@ const faqCategories: FaqCategory[] = [
       },
     ],
   },
-];
+  ];
+}
 
 const ISOLATION_POINTS = [
   {
@@ -255,9 +288,20 @@ const WALKTHROUGH = [
   },
 ];
 
-export default function InstagramAutomationForAgenciesPage() {
+export default async function InstagramAutomationForAgenciesPage() {
+  const data = agencyData(await loadPricingData());
   // No published Agency tier: no page, rather than a page quoting blanks.
-  if (!AGENCY_USD || !AGENCY_INR || !AGENCY_CONTENT) notFound();
+  if (!data) notFound();
+  const {
+    AGENCY_USD,
+    AGENCY_INR,
+    AGENCY_CONTENT,
+    AGENCY_WORKSPACES,
+    AGENCY_LIMITS,
+    AGENCY_API_LIMITS,
+    chatbotLimit,
+  } = data;
+  const faqCategories = agencyFaqCategories(data);
 
   return (
     <>

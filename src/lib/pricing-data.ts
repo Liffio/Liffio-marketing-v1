@@ -1,9 +1,12 @@
 /**
- * The ONE reader of src/data/pricing.json.
+ * The pricing schema checks and the getters every pricing surface renders from.
  *
- * The file is published by the backend (reactova-api's marketing pricing
- * publisher) and imported statically, so Next.js resolves it at build time:
- * no fetch, no API, no runtime dependency on the backend.
+ * PURE and isomorphic: no data source, no driver, no Next.js import, so client
+ * components may import it too. The data itself is loaded on the server by
+ * src/lib/pricing-data.server.ts (MongoDB Atlas, published by reactova-api's
+ * marketing pricing publisher; src/data/pricing.json in local dev) and handed
+ * to every getter here as its first argument. A server page loads it once and
+ * passes what a client component needs down as props.
  *
  * 🚩 Schema checks only. Every business rule (authored annual prices, emphasis,
  * the intro offer, stripped claims, provisional tiers) was applied by the
@@ -11,11 +14,11 @@
  * started: two places deciding what a card says.
  *
  * 🚩 Never throws, and never falls back to hardcoded plans. If the JSON is
- * missing a field or carries the wrong version, every getter returns an empty
- * array or null and the pages render their "pricing is being updated" state.
+ * missing a field or carries the wrong version, the loader returns null, every
+ * getter returns an empty array or null, and the pages render their "pricing is
+ * being updated" state.
  * A typed price in this repo is a second source, and a second source drifts.
  */
-import rawPricing from "@/data/pricing.json" with { type: "json" };
 import type { PricingPlan } from "@/config/pricing.config";
 import type { PricingRegion } from "@/lib/pricing-region";
 import {
@@ -134,7 +137,7 @@ function checkCategory(category: unknown, where: string, problems: Problems) {
 }
 
 /**
- * Structure checks for the published file. Returns the problems found; an empty
+ * Structure checks for the published pricing document. Returns the problems found; an empty
  * list means the file is safe to render. Exported for the CI check and tests.
  */
 export function findPricingProblems(raw: unknown): string[] {
@@ -197,25 +200,13 @@ export function findPricingProblems(raw: unknown): string[] {
   return problems;
 }
 
-/** The validated file, or null when it is unusable. */
+/** The validated document, or null when it is unusable. */
 export function validatePricingData(raw: unknown): PricingSchema | null {
   return findPricingProblems(raw).length === 0 ? (raw as PricingSchema) : null;
 }
 
-let cached: { data: PricingSchema | null } | undefined;
-
-/** The validated pricing file, or null. Logs the problems once, never throws. */
-export function getPricingData(): PricingSchema | null {
-  if (cached) return cached.data;
-  const problems = findPricingProblems(rawPricing);
-  if (problems.length > 0) {
-    console.error(
-      `[pricing-data] src/data/pricing.json is invalid, pricing hidden: ${problems.slice(0, 10).join("; ")}`,
-    );
-  }
-  cached = { data: problems.length === 0 ? (rawPricing as PricingSchema) : null };
-  return cached.data;
-}
+/** What every getter below takes: the loaded pricing, or null when there is none. */
+export type PricingData = PricingSchema | null;
 
 // ── Presentation helpers ─────────────────────────────────────────────────────
 
@@ -229,8 +220,8 @@ export function stripEmphasis(feature: string): string {
 
 const byOrder = (a: PlanCard, b: PlanCard) => a.sortOrder - b.sortOrder;
 
-function regionCards(region: PricingRegion): PlanCard[] {
-  return [...(getPricingData()?.regions[region]?.plans ?? [])].sort(byOrder);
+function regionCards(data: PricingData, region: PricingRegion): PlanCard[] {
+  return [...(data?.regions[region]?.plans ?? [])].sort(byOrder);
 }
 
 /**
@@ -246,9 +237,9 @@ function planFeatureList(content: PlanContent | null) {
 
 // ── Getters ──────────────────────────────────────────────────────────────────
 
-/** The plan cards for one region, in display order. [] when the file is unusable. */
-export function getPricingPlans(region: PricingRegion): PricingPlan[] {
-  return regionCards(region).map((card) => ({
+/** The plan cards for one region, in display order. [] when there is no usable pricing. */
+export function getPricingPlans(data: PricingData, region: PricingRegion): PricingPlan[] {
+  return regionCards(data, region).map((card) => ({
     id: card.id,
     name: card.name,
     monthly: card.monthly,
@@ -261,21 +252,22 @@ export function getPricingPlans(region: PricingRegion): PricingPlan[] {
     highlight: card.highlight,
     popular: card.popular,
     provisional: card.provisional,
-    features: planFeatureList(getPlanContent(card.id)),
+    features: planFeatureList(getPlanContent(data, card.id)),
     cta: card.cta.text,
     href: card.cta.url,
     workspacesIncluded: card.workspacesIncluded,
+    content: getPlanContent(data, card.id),
   }));
 }
 
 /** Card copy for one tier, by plan id ("growth"). null when absent. */
-export function getPlanContent(planId: string): PlanContent | null {
-  return getPricingData()?.planContent[planId] ?? null;
+export function getPlanContent(data: PricingData, planId: string): PlanContent | null {
+  return data?.planContent[planId] ?? null;
 }
 
 /** The capability matrix, in display order. */
-export function getComparisonMatrix(): ComparisonCategory[] {
-  return getPricingData()?.comparisonMatrix ?? [];
+export function getComparisonMatrix(data: PricingData): ComparisonCategory[] {
+  return data?.comparisonMatrix ?? [];
 }
 
 export type ComparisonColumn = {
@@ -290,8 +282,8 @@ export type ComparisonColumn = {
  * The matrix columns: the tiers, in card order. Taken from the global region;
  * the tier set is the same in both, only the currency differs.
  */
-export function getComparisonColumns(): ComparisonColumn[] {
-  return regionCards("global").map((card) => ({
+export function getComparisonColumns(data: PricingData): ComparisonColumn[] {
+  return regionCards(data, "global").map((card) => ({
     id: card.id,
     name: card.name,
     workspacesLabel: `${card.workspacesIncluded} ${card.workspacesIncluded === 1 ? "workspace" : "workspaces"}`,
@@ -300,16 +292,16 @@ export function getComparisonColumns(): ComparisonColumn[] {
 }
 
 /** The price-bearing FAQ answers for one region. */
-export function getPricingFaqs(region: PricingRegion): FaqEntry[] {
-  return getPricingData()?.faqs[region] ?? [];
+export function getPricingFaqs(data: PricingData, region: PricingRegion): FaqEntry[] {
+  return data?.faqs[region] ?? [];
 }
 
 /** One FAQ answer by id ("plans-offered"), or null. */
-export function getPricingFaqAnswer(region: PricingRegion, id: string): string | null {
-  return getPricingFaqs(region).find((faq) => faq.id === id)?.a ?? null;
+export function getPricingFaqAnswer(data: PricingData, region: PricingRegion, id: string): string | null {
+  return getPricingFaqs(data, region).find((faq) => faq.id === id)?.a ?? null;
 }
 
 /** Trust signals under the plan grid. */
-export function getPricingPerks(): string[] {
-  return getPricingData()?.perks ?? [];
+export function getPricingPerks(data: PricingData): string[] {
+  return data?.perks ?? [];
 }

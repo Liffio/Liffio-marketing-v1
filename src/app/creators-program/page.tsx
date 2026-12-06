@@ -10,10 +10,14 @@ import { SITE_URL } from "@/config/site.config";
 import { getPricingContext } from "@/lib/pricing-region.server";
 import {
   fetchMarketingPlansContext,
-  buildCreatorsProgramFaqAnswer,
-  buildFreePlanFaqAnswer,
-  buildPlansOfferedFaqAnswer,
+  fetchPricingFaqOverrides,
 } from "@/lib/marketing-plans.server";
+
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { region } = await getPricingContext();
@@ -34,11 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CreatorsProgramPage() {
   const { region } = await getPricingContext();
   const { businessPlanValue: businessValue } = await fetchMarketingPlansContext(region);
-  const faqCategories = getCreatorsFaqCategories(region, {
-    freePlanFaqAnswer: buildFreePlanFaqAnswer(region),
-    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region),
-    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(region),
-  });
+  const faqCategories = getCreatorsFaqCategories(region, await fetchPricingFaqOverrides(region));
 
   return (
     <>

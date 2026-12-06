@@ -27,8 +27,16 @@
  * Run: npm run check:prices
  */
 
+import { readFileSync } from "node:fs";
 import type { PricingPlan } from "@/config/pricing.config";
-import { getPricingPlans } from "@/lib/pricing-data";
+import { getPricingPlans, validatePricingData } from "@/lib/pricing-data";
+
+/**
+ * The committed seed (src/data/pricing.json). Since v1.1 production reads Atlas
+ * and this file is the local-dev fallback, but a seed that drifts from the
+ * catalogue still misleads every developer, so it is still checked.
+ */
+const SEED = validatePricingData(JSON.parse(readFileSync("src/data/pricing.json", "utf8")));
 
 // ── Config ───────────────────────────────────────────────────────────────────
 
@@ -391,7 +399,7 @@ async function main(): Promise<number> {
 
   for (const region of REGIONS) {
     const currency = REGION_CURRENCY[region];
-    const published = getPricingPlans(region);
+    const published = getPricingPlans(SEED, region);
     if (published.length === 0) {
       report("published:invalid", "published", "src/data/pricing.json is missing or fails its schema checks.");
       continue;

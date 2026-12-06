@@ -13,12 +13,9 @@ import { BillingIntervalProvider } from "@/components/pricing/BillingInterval";
 import { SiteFaqSection } from "@/components/faq/SiteFaqSection";
 import { getPricingDetailedFaqCategories } from "@/config/faq.config";
 import { getPricingContext } from "@/lib/pricing-region.server";
-import {
-  fetchMarketingPlansContext,
-  buildCreatorsProgramFaqAnswer,
-  buildFreePlanFaqAnswer,
-  buildPlansOfferedFaqAnswer,
-} from "@/lib/marketing-plans.server";
+import { fetchMarketingPlansContext, fetchPricingFaqOverrides } from "@/lib/marketing-plans.server";
+import { loadPricingData } from "@/lib/pricing-data.server";
+import { getComparisonColumns, getComparisonMatrix, getPricingPerks } from "@/lib/pricing-data";
 import { metaCopy } from "@/config/meta-copy";
 import { pageSeo } from "@/config/seo.config";
 import { BreadcrumbJsonLd, FaqPageJsonLd, SoftwareApplicationJsonLd } from "@/lib/seo/json-ld";
@@ -26,6 +23,12 @@ import { TechBadge } from "@/components/TechBadge";
 import { SITE_URL } from "@/config/site.config";
 
 export const metadata = pageSeo.pricing;
+
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
 
 /**
  * The V4 pricing page: one continuous paper document rather than a stack of
@@ -67,8 +70,8 @@ const PLATFORM_PILLARS = [
 ];
 
 /**
- * Shown INSTEAD of every price-bearing section when src/data/pricing.json is
- * missing or invalid. No guessed prices: a fallback figure is exactly the
+ * Shown INSTEAD of every price-bearing section when the published pricing is
+ * missing or invalid (or Atlas is unreachable with nothing cached). No guessed prices: a fallback figure is exactly the
  * drift the published file exists to remove.
  */
 function PricingUnavailable() {
@@ -91,12 +94,9 @@ function PricingUnavailable() {
 export default async function PricingPage() {
   const { region, countryCode } = await getPricingContext();
   const { plans } = await fetchMarketingPlansContext(region);
+  const pricing = await loadPricingData();
   const hasPricing = plans.length > 0;
-  const faqCategories = getPricingDetailedFaqCategories(region, {
-    freePlanFaqAnswer: buildFreePlanFaqAnswer(region),
-    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region),
-    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(region),
-  });
+  const faqCategories = getPricingDetailedFaqCategories(region, await fetchPricingFaqOverrides(region));
 
   return (
     <>
@@ -175,7 +175,12 @@ export default async function PricingPage() {
           {hasPricing ? (
             <>
               <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
-                <EditorialPlansGrid plans={plans} region={region} countryCode={countryCode} />
+                <EditorialPlansGrid
+                  plans={plans}
+                  region={region}
+                  countryCode={countryCode}
+                  perks={getPricingPerks(pricing)}
+                />
               </div>
 
               <Section>
@@ -218,7 +223,10 @@ export default async function PricingPage() {
                   Limits are per workspace and never pooled. Unlimited automations from Growth up.
                   Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
                 </SectionHead>
-                <PricingComparisonSection />
+                <PricingComparisonSection
+                  columns={getComparisonColumns(pricing)}
+                  categories={getComparisonMatrix(pricing)}
+                />
               </Section>
 
               <Section>

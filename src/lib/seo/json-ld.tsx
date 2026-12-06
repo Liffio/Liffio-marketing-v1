@@ -3,7 +3,8 @@ import { SITE_URL, siteConfig } from "@/config/site.config";
 import { FEATURE_WELCOME_DM } from "@/config/feature-flags";
 import { USD_TAX_NOTE } from "@/config/tax-copy";
 import { isZeroPrice, parseDisplayAmount } from "@/config/pricing.config";
-import { getPricingPlans } from "@/lib/pricing-data";
+import { getPricingPlans, type PricingData } from "@/lib/pricing-data";
+import { loadPricingData } from "@/lib/pricing-data.server";
 
 function JsonLdScript({ data }: { data: object | object[] }) {
   const payload = Array.isArray(data) ? data : [data];
@@ -194,9 +195,9 @@ const OFFER_CURRENCIES = [
   { code: "INR", region: "india", taxIncluded: true, taxNote: "Price includes GST." },
 ] as const;
 
-function pricingOffers() {
+function pricingOffers(pricing: PricingData) {
   return OFFER_CURRENCIES.flatMap(({ code, region, taxIncluded, taxNote }) =>
-    getPricingPlans(region).flatMap((plan) => {
+    getPricingPlans(pricing, region).flatMap((plan) => {
       const amount = parseDisplayAmount(plan.monthly);
       if (amount === null) return [];
       // "9.00" in dollars, "499" in rupees, as schema.org prices were before.
@@ -229,7 +230,13 @@ function pricingOffers() {
   );
 }
 
-export function SoftwareApplicationJsonLd() {
+/**
+ * Async: the offers come from the published pricing. On a static page this
+ * read also sets the page's ISR interval to the pricing cache's 300s, and the
+ * backend's /api/revalidate call (which expires the pricing tag) refreshes it.
+ */
+export async function SoftwareApplicationJsonLd() {
+  const pricing = await loadPricingData();
   return (
     <JsonLdScript
       data={{
@@ -243,7 +250,7 @@ export function SoftwareApplicationJsonLd() {
         publisher: { "@id": `${SITE_URL}/#organization` },
         description:
           "Liffio is an Instagram DM automation tool with chatbots. It sends automatic replies to comments using keyword triggers, and its chatbots hold full conversations inside the DM. It connects through Instagram's official OAuth API, with no password or third-party login required.",
-        offers: pricingOffers(),
+        offers: pricingOffers(pricing),
         featureList: [
           "Comment-to-DM automation",
           "Instagram chatbots",

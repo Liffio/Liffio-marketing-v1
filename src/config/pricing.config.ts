@@ -2,14 +2,17 @@
  * Pricing TYPES and pure formatting utilities.
  *
  * 🚩 No plan data lives here any more. Prices, bullets, the comparison matrix,
- * perks and the price-bearing FAQ answers are published by the backend into
- * src/data/pricing.json and read through src/lib/pricing-data.ts. A typed
- * price in this file would be a second source, and a second source drifts.
+ * perks and the price-bearing FAQ answers are published by the backend to
+ * MongoDB Atlas and read through src/lib/pricing-data.server.ts (with
+ * src/data/pricing.json as the local-dev fallback). A typed price in this file
+ * would be a second source, and a second source drifts.
  */
+
+import type { PlanContent } from "@/types/pricing-schema";
 
 export type PlanFeature = { text: string; included: boolean };
 
-/** The shape every plan card renders. Built from pricing.json by pricing-data.ts. */
+/** The shape every plan card renders. Built from the published pricing by pricing-data.ts. */
 export type PricingPlan = {
   /** Stable lowercase slug: the key into planContent and the matrix columns. */
   id: string;
@@ -47,6 +50,12 @@ export type PricingPlan = {
   href: string;
   /** Workspaces one subscription includes: 1, or 20 on Agency. */
   workspacesIncluded: number;
+  /**
+   * The tier's full card copy (flag, bullets, limits), carried on the plan so a
+   * client component can render it from props alone. null when the published
+   * pricing has no copy for this tier.
+   */
+  content?: PlanContent | null;
 };
 
 /**

@@ -9,7 +9,6 @@ import {
 } from "@/components/pricing/PricingPlanCard";
 import { CountryFlag } from "@/components/pricing/CountryFlag";
 import type { PricingPlan } from "@/config/pricing.config";
-import { getPricingPerks } from "@/lib/pricing-data";
 import { getPricingLocationLabel, type PricingRegion } from "@/lib/pricing-region";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
 import { siteConfig } from "@/config/site.config";
@@ -54,7 +53,8 @@ export default function PricingPlansGrid({
   plans,
   region,
   countryCode = null,
-}: PricingPlansGridProps) {
+  perks = [],
+}: PricingPlansGridProps & { perks?: string[] }) {
   /*
     Both hooks run unconditionally. When a BillingIntervalProvider is present
     (the pricing page) the toggle is shared with the break-even calculator; on
@@ -109,7 +109,7 @@ export default function PricingPlansGrid({
 
       {/* Perks row */}
       <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
-        {getPricingPerks().map((perk) => (
+        {perks.map((perk) => (
           <div key={perk} className="flex items-center gap-1.5 text-sm text-gray-500">
             <span>{perk}</span>
           </div>
