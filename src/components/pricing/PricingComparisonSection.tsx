@@ -1,13 +1,9 @@
 "use client";
 
-import {
-  comparisonHighlightPlan,
-  comparisonPlanNames,
-  comparisonPlanWorkspaces,
-  featureCategories,
-  getPlanColumnValue,
-} from "@/config/pricing.config";
+import { getPlanColumnValue } from "@/config/pricing.config";
 import { SwipeHint } from "@/components/pricing/PricingPlanCard";
+import type { ComparisonColumn } from "@/lib/pricing-data";
+import type { ComparisonCategory } from "@/types/pricing-schema";
 
 /**
  * One continuous table with group bands, replacing three separate tables.
@@ -23,8 +19,8 @@ import { SwipeHint } from "@/components/pricing/PricingPlanCard";
  * Phones only. The right edge fade sits over the table, so at the end of the
  * scroll it would cover the last plan. This padding pulls that plan clear of it.
  */
-const lastColumnClearsFade = (i: number) =>
-  i === comparisonPlanNames.length - 1 ? "max-sm:pr-12" : "";
+const lastColumnClearsFade = (i: number, count: number) =>
+  i === count - 1 ? "max-sm:pr-12" : "";
 
 function CellValue({ value }: { value: boolean | string }) {
   if (typeof value === "string") {
@@ -49,7 +45,20 @@ function CellValue({ value }: { value: boolean | string }) {
   );
 }
 
-export default function PricingComparisonSection() {
+/**
+ * Columns, rows and cell values all come from the published pricing, rendered
+ * verbatim; the server page passes them in (getComparisonColumns/Matrix).
+ * Renders nothing when there is no usable pricing.
+ */
+export default function PricingComparisonSection({
+  columns,
+  categories,
+}: {
+  columns: ComparisonColumn[];
+  categories: ComparisonCategory[];
+}) {
+  if (columns.length === 0 || categories.length === 0) return null;
+
   return (
     <div>
       <SwipeHint label="Swipe to compare all plans" />
@@ -71,33 +80,33 @@ export default function PricingComparisonSection() {
                 >
                   Capability
                 </th>
-                {comparisonPlanNames.map((plan, i) => (
+                {columns.map((plan, i) => (
                   <th
-                    key={plan}
+                    key={plan.id}
                     scope="col"
-                    className={`sticky top-0 z-20 min-w-[5.5rem] bg-white px-3 py-4 text-center text-[13.5px] font-bold tracking-[-0.01em] sm:px-4 ${lastColumnClearsFade(i)} ${
-                      plan === comparisonHighlightPlan ? "text-[#F5184C]" : "text-[#17131A]"
+                    className={`sticky top-0 z-20 min-w-[5.5rem] bg-white px-3 py-4 text-center text-[13.5px] font-bold tracking-[-0.01em] sm:px-4 ${lastColumnClearsFade(i, columns.length)} ${
+                      plan.highlight ? "text-[#F5184C]" : "text-[#17131A]"
                     }`}
                     style={{ fontFamily: "var(--font-outfit, sans-serif)" }}
                   >
-                    {plan}
+                    {plan.name}
                     <span
                       className="mt-0.5 block text-[10px] font-medium tracking-normal text-[#8B8391]"
                       style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
                     >
-                      {comparisonPlanWorkspaces[plan]}
+                      {plan.workspacesLabel}
                     </span>
                   </th>
                 ))}
               </tr>
               <tr aria-hidden>
-                <th colSpan={comparisonPlanNames.length + 1} className="h-px bg-[#EAE4DC] p-0" />
+                <th colSpan={columns.length + 1} className="h-px bg-[#EAE4DC] p-0" />
               </tr>
             </thead>
 
             <tbody>
-              {featureCategories.map((category) => (
-                <CategoryRows key={category.name} category={category} />
+              {categories.map((category) => (
+                <CategoryRows key={category.name} category={category} columns={columns} />
               ))}
             </tbody>
           </table>
@@ -105,7 +114,7 @@ export default function PricingComparisonSection() {
       </div>
 
       <p className="mt-4 text-center text-[11px] text-[#8B8391] lg:hidden">
-        {comparisonPlanNames.join(" · ")} - scroll horizontally to compare
+        {columns.map((plan) => plan.name).join(" · ")} - scroll horizontally to compare
       </p>
     </div>
   );
@@ -113,8 +122,10 @@ export default function PricingComparisonSection() {
 
 function CategoryRows({
   category,
+  columns,
 }: {
-  category: (typeof featureCategories)[number];
+  category: ComparisonCategory;
+  columns: ComparisonColumn[];
 }) {
   return (
     <>
@@ -122,7 +133,7 @@ function CategoryRows({
       <tr>
         <th
           scope="colgroup"
-          colSpan={comparisonPlanNames.length + 1}
+          colSpan={columns.length + 1}
           className="border-y border-[#EAE4DC] bg-[#F7F3ED] px-5 py-2.5 text-left"
         >
           <span
@@ -130,7 +141,7 @@ function CategoryRows({
             style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
           >
             {category.name}
-            {"beta" in category && category.beta ? (
+            {category.beta ? (
               <span className="ml-1.5 inline-flex items-center rounded-[4px] border border-[#F5184C]/35 bg-[#F5184C]/[0.07] px-[5px] py-[1px] align-middle text-[9px] tracking-[0.08em] text-[#F5184C]">
                 Beta
               </span>
@@ -144,7 +155,7 @@ function CategoryRows({
         </th>
       </tr>
 
-      {(category.features as ReadonlyArray<{ name: string }>).map((row) => (
+      {category.features.map((row) => (
         <tr key={row.name} className="group border-b border-[#F1ECE5] last:border-b-0">
           <th
             scope="row"
@@ -152,14 +163,14 @@ function CategoryRows({
           >
             {row.name}
           </th>
-          {comparisonPlanNames.map((plan, i) => (
+          {columns.map((plan, i) => (
             <td
-              key={plan}
-              className={`min-w-[5.5rem] px-3 py-3 text-center align-middle text-[13px] text-[#4A4350] sm:px-4 group-hover:bg-[#FDFBF8] ${lastColumnClearsFade(i)} ${
-                plan === comparisonHighlightPlan ? "bg-[rgba(245,24,76,0.04)]" : ""
+              key={plan.id}
+              className={`min-w-[5.5rem] px-3 py-3 text-center align-middle text-[13px] text-[#4A4350] sm:px-4 group-hover:bg-[#FDFBF8] ${lastColumnClearsFade(i, columns.length)} ${
+                plan.highlight ? "bg-[rgba(245,24,76,0.04)]" : ""
               }`}
             >
-              <CellValue value={getPlanColumnValue(row as never, plan)} />
+              <CellValue value={getPlanColumnValue(row, plan.id)} />
             </td>
           ))}
         </tr>

@@ -17,6 +17,12 @@ import type { FaqCategory } from "@/config/faq.config";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return getAllComparisonSlugs().map((slug) => ({ slug }));
 }

@@ -10,10 +10,14 @@ import { SITE_URL } from "@/config/site.config";
 import { getPricingContext } from "@/lib/pricing-region.server";
 import {
   fetchMarketingPlansContext,
-  buildCreatorsProgramFaqAnswer,
-  buildFreePlanFaqAnswer,
-  buildPlansOfferedFaqAnswer,
+  fetchPricingFaqOverrides,
 } from "@/lib/marketing-plans.server";
+
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { region } = await getPricingContext();
@@ -22,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // is 3 chars longer and used to truncate worse (158 chars USD / 161 INR).
   // "at no cost" -> "free" and "our full" -> "the" brings both variants under
   // 155: 147 chars USD, 150 INR.
-  const description = `Apply to the Liffio Creators Program and get the Business plan (${value} value) free, chatbots included, for Instagram creators with 5K+ followers.`;
+  const description = `Apply to the Liffio Creators Program and get the Business plan${value ? ` (${value} value)` : ""} free, chatbots included, for Instagram creators with 5K+ followers.`;
   return {
     ...pageSeo.creatorsProgram,
     description,
@@ -33,12 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CreatorsProgramPage() {
   const { region } = await getPricingContext();
-  const { plans, businessPlanValue: businessValue } = await fetchMarketingPlansContext(region);
-  const faqCategories = getCreatorsFaqCategories(region, {
-    freePlanFaqAnswer: buildFreePlanFaqAnswer(region, plans),
-    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region, plans),
-    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(businessValue),
-  });
+  const { businessPlanValue: businessValue } = await fetchMarketingPlansContext(region);
+  const faqCategories = getCreatorsFaqCategories(region, await fetchPricingFaqOverrides(region));
 
   return (
     <>

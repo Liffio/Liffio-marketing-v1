@@ -3,18 +3,42 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
-  comparisonPlanNames,
-  featureCategories,
   getPlanColumnValue,
   parseDisplayAmount,
-  planWorkspacesIncluded,
-  comparisonPlanWorkspaces,
-  getPricingFaqs,
-  getPricingPlans,
   isZeroPrice,
   type PricingPlan,
 } from "@/config/pricing.config";
-import { V4_PLAN_CONTENT } from "@/config/pricing-v4.config";
+import {
+  findPricingProblems,
+  getComparisonColumns,
+  getComparisonMatrix,
+  getPlanContent,
+  getPricingFaqs,
+  getPricingPlans,
+  validatePricingData,
+} from "@/lib/pricing-data";
+import type { PlanContent } from "@/types/pricing-schema";
+
+/*
+  Everything below asserts against src/data/pricing.json (the seed, and the shape
+  every Atlas document must have), read through the same getters the pages use. The file is published by the backend, so these tests
+  are the last line between a bad publish and the live page: a publish that
+  breaks one of them fails CI on the commit it lands in.
+*/
+/** The committed file, validated exactly as the server loader validates a document. */
+const DATA = validatePricingData(JSON.parse(readFileSync(new URL("../src/data/pricing.json", import.meta.url), "utf8")));
+const comparisonPlanNames = getComparisonColumns(DATA).map((c) => c.name);
+const featureCategories = getComparisonMatrix(DATA);
+const planWorkspacesIncluded: Record<string, number> = Object.fromEntries(
+  getPricingPlans(DATA, "global").map((p) => [p.name, p.workspacesIncluded]),
+);
+const comparisonPlanWorkspaces: Record<string, string> = Object.fromEntries(
+  getComparisonColumns(DATA).map((c) => [c.name, c.workspacesLabel]),
+);
+/** Card copy keyed by display name, as the old sheet was. */
+const V4_PLAN_CONTENT: Record<string, PlanContent> = Object.fromEntries(
+  getPricingPlans(DATA, "global").map((p) => [p.name, getPlanContent(DATA, p.id)!]),
+);
 
 const REGIONS = ["global", "india"] as const;
 
@@ -55,7 +79,7 @@ const planNamed = (plans: PricingPlan[], name: string): PricingPlan => {
 
 test("Free renders a zero price in every region", () => {
   for (const region of REGIONS) {
-    const free = planNamed(getPricingPlans(region), "Free");
+    const free = planNamed(getPricingPlans(DATA, region), "Free");
 
     assert.equal(free.monthly, EXPECTED_MONTHLY[region].Free);
     assert.equal(free.annual, EXPECTED_ANNUAL[region].Free);
@@ -66,7 +90,7 @@ test("Free renders a zero price in every region", () => {
 
 test("a truthy check on the price AMOUNT would hide Free, so nothing may use one", () => {
   for (const region of REGIONS) {
-    const free = planNamed(getPricingPlans(region), "Free");
+    const free = planNamed(getPricingPlans(DATA, region), "Free");
 
     // The hazard is real: the numeric amount behind "$0" is falsy. Wiring
     // /billing/packages would hand us `monthlyPriceUsdCents: 0` directly.
@@ -86,7 +110,7 @@ test("a truthy check on the price AMOUNT would hide Free, so nothing may use one
 
 test("every plan in every region survives a render-path filter", () => {
   for (const region of REGIONS) {
-    const plans = getPricingPlans(region);
+    const plans = getPricingPlans(DATA, region);
     const renderable = plans.filter((p) => typeof p.monthly === "string" && p.monthly.length > 0);
     assert.equal(renderable.length, plans.length, "no plan may be dropped before render");
   }
@@ -96,7 +120,7 @@ test("every plan in every region survives a render-path filter", () => {
 
 test("static prices match the catalogue sheet, in both currencies", () => {
   for (const region of REGIONS) {
-    const plans = getPricingPlans(region);
+    const plans = getPricingPlans(DATA, region);
     for (const [name, monthly] of Object.entries(EXPECTED_MONTHLY[region])) {
       assert.equal(planNamed(plans, name).monthly, monthly, `${region} ${name} monthly`);
     }
@@ -108,7 +132,7 @@ test("static prices match the catalogue sheet, in both currencies", () => {
 
 test("annual is ten months charged, never a 20% discount", () => {
   for (const region of REGIONS) {
-    for (const plan of getPricingPlans(region)) {
+    for (const plan of getPricingPlans(DATA, region)) {
       if (isZeroPrice(plan.monthly)) continue;
       const monthly = Number(plan.monthly.replace(/[^0-9.]/g, ""));
       const annual = Number(plan.annual.replace(/[^0-9.]/g, ""));
@@ -123,7 +147,7 @@ test("annual is ten months charged, never a 20% discount", () => {
 
 test("no surviving 20%-off claim in the pricing FAQs", () => {
   for (const region of REGIONS) {
-    const text = getPricingFaqs(region)
+    const text = getPricingFaqs(DATA, region)
       .map((f) => `${f.q} ${f.a}`)
       .join(" ");
     assert.equal(/saves? 20%|20% off|-20%/i.test(text), false, `20% claim survives in ${region} FAQs`);
@@ -134,18 +158,18 @@ test("no surviving 20%-off claim in the pricing FAQs", () => {
 
 test("Growth is present and Pro is gone", () => {
   for (const region of REGIONS) {
-    const names = getPricingPlans(region).map((p) => p.name);
+    const names = getPricingPlans(DATA, region).map((p) => p.name);
     assert.ok(names.includes("Growth"), `Growth missing from ${region}`);
     assert.equal(names.includes("Pro"), false, `retired Pro present in ${region}`);
   }
   assert.ok(comparisonPlanNames.includes("Growth"));
-  assert.equal(comparisonPlanNames.includes("Pro" as never), false);
+  assert.equal(comparisonPlanNames.includes("Pro"), false);
 });
 
 test("the comparison matrix has a column for every tier, and no holes", () => {
   for (const region of REGIONS) {
     assert.deepEqual(
-      getPricingPlans(region).map((p) => p.name),
+      getPricingPlans(DATA, region).map((p) => p.name),
       [...comparisonPlanNames],
       `${region} card order must match the comparison columns`,
     );
@@ -154,7 +178,7 @@ test("the comparison matrix has a column for every tier, and no holes", () => {
   for (const category of featureCategories) {
     for (const row of category.features) {
       for (const plan of comparisonPlanNames) {
-        const value = getPlanColumnValue(row, plan);
+        const value = row.values[plan.toLowerCase()];
         assert.notEqual(
           value,
           undefined,
@@ -174,7 +198,7 @@ test("the comparison matrix has a column for every tier, and no holes", () => {
 */
 test("only India's Starter advertises an intro price, and it is a real discount", () => {
   for (const region of REGIONS) {
-    for (const plan of getPricingPlans(region)) {
+    for (const plan of getPricingPlans(DATA, region)) {
       const isIntroTier = region === "india" && plan.name === "Starter";
 
       if (!isIntroTier) {
@@ -221,7 +245,7 @@ test("every tier carries the authored annual total, and Free carries none", () =
   for (const region of REGIONS) {
     const expected = EXPECTED_ANNUAL_TOTAL[region];
     for (const [name, total] of Object.entries(expected)) {
-      const plan = planNamed(getPricingPlans(region), name);
+      const plan = planNamed(getPricingPlans(DATA, region), name);
       assert.equal(plan.annualTotal, total, `${name} (${region}) annual total`);
     }
   }
@@ -229,7 +253,7 @@ test("every tier carries the authored annual total, and Free carries none", () =
 
 test("the per-month annual figure is the total's twelfth, rounded UP, never down", () => {
   for (const region of REGIONS) {
-    for (const plan of getPricingPlans(region)) {
+    for (const plan of getPricingPlans(DATA, region)) {
       if (!plan.annualTotal) continue;
       const total = Number(plan.annualTotal.replace(/[^0-9.]/g, ""));
       const perMonth = Number(plan.annual.replace(/[^0-9.]/g, ""));
@@ -249,7 +273,7 @@ test("the per-month annual figure is the total's twelfth, rounded UP, never down
 });
 
 test("Business INR rounds up to 2084, because 2083 would under-quote by Rs 36 a year", () => {
-  const business = planNamed(getPricingPlans("india"), "Business");
+  const business = planNamed(getPricingPlans(DATA, "india"), "Business");
   assert.equal(business.annualTotal, "₹24,999");
   assert.equal(business.annual, "₹2,084");
   assert.equal(Math.round(24999 / 12), 2083, "nearest-rounding is the trap");
@@ -257,7 +281,7 @@ test("Business INR rounds up to 2084, because 2083 would under-quote by Rs 36 a 
 });
 
 test("USD annual always shows two decimals, so $7.50 never renders as $7.5", () => {
-  for (const plan of getPricingPlans("global")) {
+  for (const plan of getPricingPlans(DATA, "global")) {
     if (!plan.annualTotal) continue;
     assert.match(plan.annual, /^\$\d+\.\d{2}$/, `${plan.name}: ${plan.annual}`);
   }
@@ -274,7 +298,7 @@ test("USD annual always shows two decimals, so $7.50 never renders as $7.5", () 
 
 const MATRIX_EXPECTATIONS: Array<{
   row: string;
-  cells: Record<Lowercase<(typeof comparisonPlanNames)[number]>, boolean | string>;
+  cells: Record<"free" | "starter" | "growth" | "business" | "agency", boolean | string>;
 }> = [
   { row: "Automated DMs", cells: { free: "Unlimited", starter: "Unlimited", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
   { row: "Automation workflows", cells: { free: "3", starter: "50", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
@@ -306,12 +330,9 @@ const MATRIX_EXPECTATIONS: Array<{
 ];
 
 const matrixRow = (name: string) => {
-  const rows = featureCategories.flatMap(
-    (c) => c.features as ReadonlyArray<{ name: string }>,
-  );
-  const row = rows.find((f) => f.name === name);
+  const row = featureCategories.flatMap((c) => c.features).find((f) => f.name === name);
   assert.ok(row, `expected a matrix row named "${name}"`);
-  return row as Record<string, boolean | string>;
+  return row.values;
 };
 
 test("matrix cells match the live plan table", () => {
@@ -368,7 +389,7 @@ test("no Unlimited cell outside the rows the live table makes unlimited", () => 
     for (const row of category.features) {
       if (UNLIMITED_ROWS.has(row.name)) continue;
       for (const plan of comparisonPlanNames) {
-        const value = getPlanColumnValue(row as never, plan);
+        const value = getPlanColumnValue(row, plan.toLowerCase());
         assert.notEqual(
           typeof value === "string" && /unlimited/i.test(value),
           true,
@@ -449,11 +470,11 @@ test("the cards and the matrix agree on every shared limit", () => {
 });
 
 test("wording rules: no seats, no white label, no Creator tier, no dashes", () => {
-  const text = JSON.stringify({ V4_PLAN_CONTENT, featureCategories, faqs: [getPricingFaqs("global"), getPricingFaqs("india")] });
+  const text = JSON.stringify({ V4_PLAN_CONTENT, featureCategories, faqs: [getPricingFaqs(DATA, "global"), getPricingFaqs(DATA, "india")] });
   assert.equal(/\bseats?\b/i.test(text), false, "say team members, never seats");
   assert.equal(/white[\s-]?label/i.test(text), false, "no white label claim");
   assert.equal(Object.keys(V4_PLAN_CONTENT).includes("Creator"), false, "Creator is not a purchasable plan");
-  assert.equal((comparisonPlanNames as readonly string[]).includes("Creator"), false);
+  assert.equal(comparisonPlanNames.includes("Creator"), false);
   const dashes = [0x2013, 0x2014].map((code) => String.fromCharCode(code));
   assert.equal(dashes.some((dash) => text.includes(dash)), false, "no em or en dashes");
 });
@@ -465,7 +486,7 @@ test("wording rules: no seats, no white label, no Creator tier, no dashes", () =
 // price moves, the expected crossover here moves with it, which is the point.
 
 const breakEven = (region: (typeof REGIONS)[number]) => {
-  const plans = getPricingPlans(region);
+  const plans = getPricingPlans(DATA, region);
   const business = parseDisplayAmount(planNamed(plans, "Business").monthly)!;
   const agency = parseDisplayAmount(planNamed(plans, "Agency").monthly)!;
   return { business, agency, parity: agency / business, first: Math.floor(agency / business) + 1 };
@@ -486,7 +507,7 @@ test("Agency wins from 10 accounts in both currencies, and 9 is line ball", () =
 test("a full Agency workspace costs less than one Growth subscription", () => {
   // The single line that silently breaks if either price moves.
   for (const region of REGIONS) {
-    const plans = getPricingPlans(region);
+    const plans = getPricingPlans(DATA, region);
     const agency = parseDisplayAmount(planNamed(plans, "Agency").monthly)!;
     const growth = parseDisplayAmount(planNamed(plans, "Growth").monthly)!;
     const perWorkspace = agency / planWorkspacesIncluded.Agency;
@@ -556,7 +577,66 @@ test("the ladder hardcodes no price and no step ratio", () => {
   );
   assert.match(
     code,
-    /planWorkspacesIncluded\.Agency/,
-    "the Agency workspace count must come from the catalogue sheet",
+    /\.workspacesIncluded/,
+    "the Agency workspace count must come from the published plan",
   );
+});
+
+// ── The published file itself ────────────────────────────────────────────────
+
+const committedJson = () =>
+  JSON.parse(readFileSync(new URL("../src/data/pricing.json", import.meta.url), "utf8"));
+
+test("pricing.json passes the reader's schema checks", () => {
+  assert.deepEqual(findPricingProblems(committedJson()), []);
+  assert.ok(DATA, "the reader must accept the committed file");
+});
+
+test("an invalid file is rejected, never thrown on", () => {
+  const raw = committedJson();
+  assert.equal(validatePricingData({ ...raw, schemaVersion: 999 }), null);
+  assert.equal(validatePricingData(null), null);
+  assert.equal(
+    validatePricingData({ ...raw, regions: { global: { plans: [] }, india: raw.regions.india } }),
+    null,
+  );
+  const badCta = structuredClone(raw);
+  badCta.regions.global.plans[0].cta.url = "https://evil.example/register";
+  assert.ok(
+    findPricingProblems(badCta).some((p) => p.includes("cta.url")),
+    "a CTA off liffio.com must be rejected",
+  );
+});
+
+test("exactly one tier carries emphasis, and it is Growth", () => {
+  for (const region of REGIONS) {
+    const emphasised = getPricingPlans(DATA, region).filter((p) => p.highlight || p.popular || p.badge);
+    assert.deepEqual(emphasised.map((p) => p.name), ["Growth"], region);
+  }
+});
+
+test("no unsupported claim survives in the published copy", () => {
+  const text = JSON.stringify({ c: DATA?.planContent, m: featureCategories });
+  for (const claim of [
+    /Unlimited Instagram accounts/i,
+    /3 DM message templates/i,
+    /Story automations/i,
+    /up to 5 seats/i,
+    /External API keys \(plan-gated\)/i,
+    /Full API access & webhooks/i,
+  ]) {
+    assert.equal(claim.test(text), false, `unsupported claim ${claim} is published`);
+  }
+});
+
+test("the site no longer fetches pricing from the backend", () => {
+  for (const file of [
+    "../src/lib/marketing-plans.server.ts",
+    "../src/lib/pricing-data.ts",
+    "../src/lib/pricing-data.server.ts",
+    "../src/lib/pricing-store.ts",
+  ]) {
+    const code = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.equal(/\bfetch\(|liffio-api|LIFFIO_API_URL/.test(code), false, `${file} reaches the API`);
+  }
 });

@@ -28,8 +28,7 @@ import {
   trackFormAbandon,
   trackSignupStep,
 } from '@/lib/analytics/analytics';
-import type { PricingRegion } from '@/lib/pricing-region';
-import { getPricingPlans } from '@/config/pricing.config';
+import type { PricingPlan } from '@/config/pricing.config';
 import { AuthShell } from '@/components/auth-v2/AuthShell';
 
 function GiftIcon() {
@@ -75,10 +74,11 @@ function pwRules(v: string) {
 
 export default function RegisterForm({
   defaultCountry,
-  region,
+  plans,
 }: {
   defaultCountry: string;
-  region: PricingRegion;
+  /** The visitor's region's plan cards, loaded by the server page for the plan banner. */
+  plans: PricingPlan[];
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -179,8 +179,8 @@ export default function RegisterForm({
 
   const plan = useMemo(() => {
     if (!pendingPlanParam) return null;
-    return getPricingPlans(region).find((p) => p.name.toUpperCase() === pendingPlanParam) ?? null;
-  }, [pendingPlanParam, region]);
+    return plans.find((p) => p.name.toUpperCase() === pendingPlanParam) ?? null;
+  }, [pendingPlanParam, plans]);
   const showPlanBanner = !!plan && !planRemoved;
 
   function togglePasswordVisibility() {

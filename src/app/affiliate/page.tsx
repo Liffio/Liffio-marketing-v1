@@ -7,16 +7,22 @@ import { pageSeo } from "@/config/seo.config";
 import { getAffiliateFaqCategories } from "@/config/faq.config";
 import { FaqPageJsonLd } from "@/lib/seo/json-ld";
 import { getPricingContext } from "@/lib/pricing-region.server";
-import { fetchMarketingPlansContext } from "@/lib/marketing-plans.server";
+import { fetchMarketingPlansContext, fetchPricingFaqOverrides } from "@/lib/marketing-plans.server";
 
 export const metadata = pageSeo.affiliate;
+
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
 
 export default async function AffiliatePage() {
   const { region } = await getPricingContext();
   // The page quotes commission against real plan prices, so it reads them from
   // the same catalogue /pricing does rather than from literals of its own.
   const { plans } = await fetchMarketingPlansContext(region);
-  const faqCategories = getAffiliateFaqCategories(region);
+  const faqCategories = getAffiliateFaqCategories(region, await fetchPricingFaqOverrides(region));
 
   return (
     <>

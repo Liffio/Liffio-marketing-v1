@@ -8,6 +8,12 @@ import { getFeaturesFaqCategories } from "@/config/faq.config";
 import { BreadcrumbJsonLd, FaqPageJsonLd, SoftwareApplicationJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL } from "@/config/site.config";
 
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export const metadata = pageSeo.features;
 
 export default async function FeaturesPage() {

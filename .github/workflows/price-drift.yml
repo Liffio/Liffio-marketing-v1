@@ -2,10 +2,11 @@ name: Price drift
 
 # Two triggers, for two different failure modes.
 #
-#   pull_request: catches someone editing a price by hand into a value the
+#   pull_request: catches a hand edit to src/data/pricing.json that the
 #                  catalogue does not sell. Blocks the PR.
 #
-#   schedule    : catches the catalogue moving under files nobody touched.
+#   schedule    : catches a publish that failed or never ran, so the committed
+#                  pricing.json no longer matches the catalogue.
 #                  This is the one that matters here: the $299-for-a-$549-tier
 #                  defect arrived without a single commit, so a PR-only check
 #                  would never have fired for months.
@@ -41,8 +42,8 @@ jobs:
           node-version: "22"
           cache: npm
 
-      # The check imports src/config/pricing.config.ts, which pulls in a couple
-      # of sibling config modules. No build, no browser, no dev server.
+      # The check reads src/data/pricing.json (the file the backend publisher
+      # commits) through src/lib/pricing-data.ts. No build, no browser.
       - run: npm ci
 
       - name: Compare against the live catalogue

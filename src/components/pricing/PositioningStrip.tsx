@@ -1,5 +1,5 @@
 import SectionHead from "@/components/pricing/SectionHead";
-import { planWorkspacesIncluded, type PricingPlan } from "@/config/pricing.config";
+import type { PricingPlan } from "@/config/pricing.config";
 
 /**
  * One line on who each plan is for, from the V4 design.
@@ -38,15 +38,22 @@ const POSITIONING: Record<string, { headline: string; body: string; verb: string
   Agency: {
     headline: "Twenty accounts, one bill.",
     body: "Twenty complete Business workspaces, each costing less than a single Growth subscription.",
-    // The multiplier is the one number in this strip, so it is derived rather
-    // than written - repricing Agency's workspace count moves it here too.
-    verb: `multiplies it by ${planWorkspacesIncluded.Agency}`,
+    // The multiplier is filled in from the published plan below: it is the
+    // one number in this strip, so it is never written here.
+    verb: "multiplies it",
   },
 };
 
 export default function PositioningStrip({ plans }: { plans: PricingPlan[] }) {
   const entries = plans
-    .map((plan) => ({ name: plan.name, copy: POSITIONING[plan.name] }))
+    .map((plan) => {
+      const copy = POSITIONING[plan.name];
+      // Derived, not written: the Agency verb carries its workspace count.
+      if (copy && plan.workspacesIncluded > 1) {
+        return { name: plan.name, copy: { ...copy, verb: `${copy.verb} by ${plan.workspacesIncluded}` } };
+      }
+      return { name: plan.name, copy };
+    })
     .filter((entry): entry is { name: string; copy: (typeof POSITIONING)[string] } =>
       Boolean(entry.copy),
     );

@@ -10,8 +10,11 @@ import { SITE_URL, siteConfig } from "@/config/site.config";
 import { metaCopy } from "@/config/meta-copy";
 import { BreadcrumbJsonLd, FaqPageJsonLd } from "@/lib/seo/json-ld";
 import type { FaqCategory } from "@/config/faq.config";
-import { getPricingPlans, planWorkspacesIncluded, type PricingPlan } from "@/config/pricing.config";
-import { V4_FEATURE_CATEGORIES, V4_PLAN_CONTENT } from "@/config/pricing-v4.config";
+import { notFound } from "next/navigation";
+import type { PricingPlan } from "@/config/pricing.config";
+import { getComparisonMatrix, getPlanContent, getPricingPlans, type PricingData } from "@/lib/pricing-data";
+import { loadPricingData } from "@/lib/pricing-data.server";
+import type { ComparisonRow, PlanContent, PlanLimit } from "@/types/pricing-schema";
 import { INR_TAX_NOTE_LONG, USD_TAX_NOTE } from "@/config/tax-copy";
 import type { PricingRegion } from "@/lib/pricing-region";
 
@@ -22,9 +25,10 @@ import type { PricingRegion } from "@/lib/pricing-region";
  * evaluating twenty client accounts.
  *
  * 🔴 EVERY NUMBER ON THIS PAGE IS READ, NOT TYPED.
- *   - prices and the workspace count: src/config/pricing.config.ts
- *   - the per-workspace limit table: V4_PLAN_CONTENT.Agency in
- *     src/config/pricing-v4.config.ts, rendered straight from the array
+ *   - prices, the workspace count, the per-workspace limit table and the
+ *     chatbot rows: the published pricing (MongoDB Atlas, published by the
+ *     backend), loaded by src/lib/pricing-data.server.ts and rendered straight
+ *     from the arrays. If it has no Agency tier the page 404s rather than guess.
  *   - tax wording: src/config/tax-copy.ts
  * A hand-typed figure here would drift from the catalogue silently, and
  * `npm run check:prices` cannot guard a literal that lives in a page.
@@ -68,35 +72,64 @@ export const metadata: Metadata = buildPageMetadata({
   ogImageAlt: siteConfig.meta.ogImageAlt,
 });
 
+/**
+ * Static, re-rendered when the published pricing changes: the backend's
+ * /api/revalidate call expires the pricing tag (and this path), and 300s is the
+ * safety net.
+ */
+export const revalidate = 300;
+
 /** The Agency row of the live catalogue, per region. Never a typed price. */
-function agencyPlan(region: PricingRegion): PricingPlan {
-  const plans = getPricingPlans(region);
-  return plans.find((plan) => plan.name === "Agency") ?? plans[plans.length - 1];
+function agencyPlan(pricing: PricingData, region: PricingRegion): PricingPlan | null {
+  return getPricingPlans(pricing, region).find((plan) => plan.id === "agency") ?? null;
 }
 
-const AGENCY_USD = agencyPlan("global");
-const AGENCY_INR = agencyPlan("india");
-const AGENCY_WORKSPACES = planWorkspacesIncluded.Agency;
-const AGENCY_LIMITS = V4_PLAN_CONTENT.Agency.limits;
-const AGENCY_API_LIMITS = V4_PLAN_CONTENT.Agency.apiLimits;
+type ChatbotPlan = "starter" | "growth" | "business" | "agency";
+
+/** Everything on this page that comes from the published pricing. */
+type AgencyData = {
+  AGENCY_USD: PricingPlan;
+  AGENCY_INR: PricingPlan;
+  AGENCY_CONTENT: PlanContent;
+  AGENCY_WORKSPACES: number;
+  AGENCY_LIMITS: PlanLimit[];
+  AGENCY_API_LIMITS: PlanLimit[];
+  chatbotLimit: (rowName: string, plan: ChatbotPlan) => string;
+};
+
+/** null when the pricing has no Agency tier in both regions: the page 404s. */
+function agencyData(pricing: PricingData): AgencyData | null {
+  const AGENCY_USD = agencyPlan(pricing, "global");
+  const AGENCY_INR = agencyPlan(pricing, "india");
+  const AGENCY_CONTENT = getPlanContent(pricing, "agency");
+  if (!AGENCY_USD || !AGENCY_INR || !AGENCY_CONTENT) return null;
+  const rows = getComparisonMatrix(pricing).find((c) => c.name === "Chatbots")?.features ?? [];
+  return {
+    AGENCY_USD,
+    AGENCY_INR,
+    AGENCY_CONTENT,
+    AGENCY_WORKSPACES: AGENCY_USD.workspacesIncluded,
+    AGENCY_LIMITS: AGENCY_CONTENT.limits,
+    AGENCY_API_LIMITS: AGENCY_CONTENT.apiLimits,
+    chatbotLimit: (rowName, plan) => chatbotLimit(rows, rowName, plan),
+  };
+}
 
 /** The contact-sales route that actually exists today. See the TODO above. */
 const AGENCY_CONTACT_HREF = `mailto:${siteConfig.contact.email}?subject=Agency%20plan%20walkthrough`;
 
 /*
   Chatbot limits are READ from the plan matrix, never typed here. Entitlement
-  lives in the backend's package_limits table and V4_FEATURE_CATEGORIES is the
+  lives in the backend's package_limits table and the published matrix is the
   marketing mirror of it, so a plan change moves this section automatically.
   Owner-confirmed 2026-11-13: chatbot_sessions.lead_id is a real FK to leads,
   chatbot_steps carries the webhook step in its config jsonb, and
   chatbotConditionRules caps Starter at 5 and Growth at 15 with no cap row for
   Business or Agency, which is what "Unlimited" means in the row below.
 */
-const CHATBOT_ROWS = V4_FEATURE_CATEGORIES.find((c) => c.name === "Chatbots")?.features ?? [];
-
-function chatbotLimit(rowName: string, plan: "starter" | "growth" | "business" | "agency"): string {
-  const row = CHATBOT_ROWS.find((f) => f.name === rowName);
-  const value = row?.[plan];
+function chatbotLimit(rows: ComparisonRow[], rowName: string, plan: ChatbotPlan): string {
+  const row = rows.find((f) => f.name === rowName);
+  const value = row?.values[plan];
   return typeof value === "string" ? value : value ? "Yes" : "No";
 }
 
@@ -117,7 +150,8 @@ const CHATBOT_POINTS = [
   },
 ];
 
-const faqCategories: FaqCategory[] = [
+function agencyFaqCategories({ AGENCY_USD, AGENCY_INR, AGENCY_WORKSPACES, chatbotLimit }: AgencyData): FaqCategory[] {
+  return [
   {
     id: "instagram-automation-for-agencies",
     label: "Instagram automation for agencies FAQ",
@@ -165,7 +199,7 @@ const faqCategories: FaqCategory[] = [
       {
         id: "inr-billing",
         question: "Can an Indian agency pay in rupees with a GST invoice?",
-        answer: `Yes, which is why the plan carries two prices rather than a converted one. Agency is ${AGENCY_INR.monthly} a month billed natively in rupees through Razorpay, or ${AGENCY_USD.monthly} a month in dollars. ${INR_TAX_NOTE_LONG} On the dollar price: ${USD_TAX_NOTE} Annual billing charges ten months instead of twelve in either currency, so two months are free.`,
+        answer: `Yes, which is why the plan carries two prices rather than a converted one. Agency is ${AGENCY_INR?.monthly} a month billed natively in rupees through Razorpay, or ${AGENCY_USD?.monthly} a month in dollars. ${INR_TAX_NOTE_LONG} On the dollar price: ${USD_TAX_NOTE} Annual billing charges ten months instead of twelve in either currency, so two months are free.`,
       },
       {
         id: "is-it-safe",
@@ -175,7 +209,8 @@ const faqCategories: FaqCategory[] = [
       },
     ],
   },
-];
+  ];
+}
 
 const ISOLATION_POINTS = [
   {
@@ -253,7 +288,21 @@ const WALKTHROUGH = [
   },
 ];
 
-export default function InstagramAutomationForAgenciesPage() {
+export default async function InstagramAutomationForAgenciesPage() {
+  const data = agencyData(await loadPricingData());
+  // No published Agency tier: no page, rather than a page quoting blanks.
+  if (!data) notFound();
+  const {
+    AGENCY_USD,
+    AGENCY_INR,
+    AGENCY_CONTENT,
+    AGENCY_WORKSPACES,
+    AGENCY_LIMITS,
+    AGENCY_API_LIMITS,
+    chatbotLimit,
+  } = data;
+  const faqCategories = agencyFaqCategories(data);
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -385,7 +434,7 @@ export default function InstagramAutomationForAgenciesPage() {
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50">
                     <th scope="col" className="text-left py-3 px-4 font-semibold text-gray-700">
-                      {V4_PLAN_CONTENT.Agency.limitsLabel}
+                      {AGENCY_CONTENT.limitsLabel}
                     </th>
                     <th scope="col" className="text-left py-3 px-4 font-semibold text-gray-700">
                       Each workspace gets
@@ -696,7 +745,7 @@ export default function InstagramAutomationForAgenciesPage() {
                 <span className="text-sm text-gray-600">per month, billed in INR</span>
               </div>
               <p className="mt-4 text-sm text-gray-600 leading-relaxed">
-                {V4_PLAN_CONTENT.Agency.includedLabel}, one subscription, one invoice, one renewal
+                {AGENCY_CONTENT.includedLabel}, one subscription, one invoice, one renewal
                 date. Annual billing charges ten months instead of twelve, so two months are free:{" "}
                 {AGENCY_USD.annualTotal} a year, or {AGENCY_INR.annualTotal} a year.
               </p>

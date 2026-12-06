@@ -24,6 +24,12 @@ import { FEATURE_WELCOME_DM } from "@/config/feature-flags";
 
 export const metadata: Metadata = rootSeo;
 
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
+
 export default async function Home() {
   const { region, countryCode } = await getPricingContext();
   const { plans } = await fetchMarketingPlansContext(region);
@@ -72,9 +78,12 @@ export default async function Home() {
           <TestimonialsSection />
         </TrackSection>
         */}
-        <TrackSection name="pricing">
-          <PricingSection plans={plans} region={region} countryCode={countryCode} />
-        </TrackSection>
+        {/* Hidden entirely, not emptied, when there is no usable pricing. */}
+        {plans.length > 0 ? (
+          <TrackSection name="pricing">
+            <PricingSection plans={plans} region={region} countryCode={countryCode} />
+          </TrackSection>
+        ) : null}
         <SeoDiscoverabilitySection />
         <TrackSection name="faq">
           <FAQSection categories={faqCategories} />

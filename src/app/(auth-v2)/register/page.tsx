@@ -4,10 +4,17 @@ import { headers } from 'next/headers';
 import { getCountryCodeFromHeaders } from '@/lib/pricing-region';
 import { getPricingContext } from '@/lib/pricing-region.server';
 import RegisterForm from './register-form';
+import { fetchMarketingPlansContext } from '@/lib/marketing-plans.server';
 
 // robots.txt no longer disallows /register, so agentic browsers that honour it
 // (Claude-User among them) can reach sign-up. Indexing is still unwanted, so it
 // is refused here at the page level instead of at the crawler level.
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
@@ -22,10 +29,11 @@ export default async function RegisterPage() {
   // The plan banner's price must come from the pricing source for the
   // visitor's region, never be hardcoded.
   const { region } = await getPricingContext();
+  const { plans } = await fetchMarketingPlansContext(region);
 
   return (
     <Suspense fallback={null}>
-      <RegisterForm defaultCountry={countryCode} region={region} />
+      <RegisterForm defaultCountry={countryCode} plans={plans} />
     </Suspense>
   );
 }

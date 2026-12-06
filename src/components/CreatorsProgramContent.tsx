@@ -49,8 +49,8 @@ function getBenefits(businessPlanValue: string) {
   return [
     {
       title: "Free Business Plan",
-      description: `Our ${businessPlanValue} Business plan at zero cost. Every Business feature unlocked from day one, with up to 250 automations and Liffio branding kept on.`,
-      tag: `Worth ${businessPlanValue}`,
+      description: `Our ${businessPlanValue ? `${businessPlanValue} ` : ""}Business plan at zero cost. Every Business feature unlocked from day one, with up to 250 automations and Liffio branding kept on.`,
+      tag: businessPlanValue ? `Worth ${businessPlanValue}` : "Program benefit",
     },
     {
       title: "Business Chatbots",
@@ -221,7 +221,8 @@ export default function CreatorsProgramContent({ businessPlanValue }: { business
                 label: `Spots remaining out of ${spotsCap}`,
                 color: "#f5184c",
               },
-              { num: businessPlanValue, label: "Value - completely free", color: "#ff7c49" },
+              // No published Business price: the tile drops out rather than showing a blank figure.
+              ...(businessPlanValue ? [{ num: businessPlanValue, label: "Value - completely free", color: "#ff7c49" }] : []),
               { num: "48h", label: "Review turnaround", color: "#b20d8f" },
               { num: "5K to 100K", label: "Follower range", color: "#2ea957" },
             ].map((s, i) => (

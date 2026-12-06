@@ -25,7 +25,7 @@ import type { FaqCategory } from "@/config/faq.config";
  *   - DM follow-ups per automation: 0 / 2 / 5 / 10 / 10
  *   - chatbot conversations a month: 500 on Free, unlimited on every paid plan
  *   - one Instagram account per workspace, 20 workspaces on Agency
- * Source for every one of them: src/config/pricing-v4.config.ts. Do not soften
+ * Source for every one of them: src/data/pricing.json (planContent, comparisonMatrix). Do not soften
  * or drop them to make the page read better.
  *
  * 🚩 DO NOT write the Free plan's "500 DMs / month" figure here. It is not
@@ -39,6 +39,12 @@ import type { FaqCategory } from "@/config/faq.config";
  * own rate limits and they are Instagram's to change. The "What unlimited does
  * not mean" section says this outright. Never delete that section.
  */
+
+/**
+ * Renders pricing (the offers in SoftwareApplicationJsonLd, or the plan banner),
+ * read through Next's data cache; 300s is the safety net behind /api/revalidate.
+ */
+export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Unlimited Instagram DMs on Every Plan, Free Included | Liffio",

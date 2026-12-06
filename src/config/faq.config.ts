@@ -5,11 +5,6 @@ import {
   FEATURE_STORY_REACTIONS,
   FEATURE_WELCOME_DM,
 } from "@/config/feature-flags";
-import {
-  getCreatorsProgramFaqAnswer,
-  getFreePlanFaqAnswer,
-  getPlansOfferedFaqAnswer,
-} from "@/config/pricing.config";
 import type { PricingRegion } from "@/lib/pricing-region";
 
 export type FaqItem = {
@@ -30,20 +25,27 @@ export type MarketingFaqOverrides = {
   creatorsProgramFaqAnswer?: string;
 };
 
+/**
+ * The price-bearing answers come pre-built in the published pricing, and the
+ * page passes them in as `overrides` (fetchPricingFaqOverrides() in
+ * marketing-plans.server.ts). This module never loads pricing itself: it is
+ * synchronous and imported by static pages. An answer not passed in is
+ * dropped rather than rendered empty: see the filter at the end.
+ */
 function plansCategory(region: PricingRegion, overrides?: MarketingFaqOverrides): FaqCategory {
-  return {
+  const category: FaqCategory = {
     id: "plans",
     label: "Plans & billing",
     items: [
       {
         id: "starter-free",
         question: "Is the Free plan really free?",
-        answer: overrides?.freePlanFaqAnswer ?? getFreePlanFaqAnswer(region),
+        answer: overrides?.freePlanFaqAnswer ?? "",
       },
       {
         id: "plans-offered",
         question: "What plans does Liffio offer?",
-        answer: overrides?.plansOfferedFaqAnswer ?? getPlansOfferedFaqAnswer(region),
+        answer: overrides?.plansOfferedFaqAnswer ?? "",
       },
       {
         id: "billing-cycle",
@@ -85,10 +87,11 @@ function plansCategory(region: PricingRegion, overrides?: MarketingFaqOverrides)
       {
         id: "creators-program",
         question: "Do you offer a Creators Program?",
-        answer: overrides?.creatorsProgramFaqAnswer ?? getCreatorsProgramFaqAnswer(region),
+        answer: overrides?.creatorsProgramFaqAnswer ?? "",
       },
     ],
   };
+  return { ...category, items: category.items.filter((item) => item.answer !== "") };
 }
 
 const geoComplianceCategory: FaqCategory = {
@@ -341,8 +344,11 @@ const affiliateCategory: FaqCategory = {
   ],
 };
 
-export function getAffiliateFaqCategories(region: PricingRegion): FaqCategory[] {
-  return [...getFaqCategories(region), affiliateCategory];
+export function getAffiliateFaqCategories(
+  region: PricingRegion,
+  overrides?: MarketingFaqOverrides,
+): FaqCategory[] {
+  return [...getFaqCategories(region, overrides), affiliateCategory];
 }
 
 const pricingDetailCategory: FaqCategory = {

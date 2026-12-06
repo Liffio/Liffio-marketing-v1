@@ -4,25 +4,21 @@ import {
   formatMoneyPrecise,
   isZeroPrice,
   parseDisplayAmount,
-  planWorkspacesIncluded,
   type PricingPlan,
 } from "@/config/pricing.config";
-import { V4_PLAN_CONTENT } from "@/config/pricing-v4.config";
 import { taxNoteForPrice } from "@/config/tax-copy";
 
 /**
  * The V4 plan card: flat paper-and-rule, monospaced numerals, a limits panel.
  *
  * This is deliberately a SEPARATE component from `PricingPlanCard` rather than a
- * variant of it. The homepage card is a different design - gradient highlight,
- * rounded-3xl - and it still renders there. Only the visual treatment differs
- * now: `applyV4Content` puts the same V4 bullets on `plan.features`, so the two
- * pages cannot describe a tier differently.
+ * variant of it. Both read the same published bullets (`plan.features` is
+ * derived from the same `planContent` entry), so the two cannot describe a
+ * tier differently.
  *
- * 🔴 Bullets, audience line and limits come from `pricing-v4.config.ts`, the
- * plans live on production (docs/decisions/0006). Only the PRICE is live from
- * the API: it comes from `plan`, so a repricing still moves the card, and
- * `npm run check:prices` still guards it.
+ * 🔴 Price, bullets, audience line and limits all come from
+ * src/data/pricing.json, published by the backend. Nothing on this card is
+ * typed in this repo.
  */
 
 const BRAND_GRADIENT = "linear-gradient(100deg,#FF7C49 0%,#F5184C 52%,#B20D8F 100%)";
@@ -93,8 +89,7 @@ function priceSubline(plan: PricingPlan, annual: boolean): ReactNode {
       : `Then ${plan.monthly}/month`;
   }
 
-  const workspaces =
-    planWorkspacesIncluded[plan.name as keyof typeof planWorkspacesIncluded] ?? 1;
+  const workspaces = plan.workspacesIncluded;
   const shown = parseDisplayAmount(annual ? plan.annual : plan.monthly);
 
   if (workspaces > 1 && shown) {
@@ -118,7 +113,8 @@ export default function EditorialPlanCard({
   plan: PricingPlan;
   annual: boolean;
 }) {
-  const content = V4_PLAN_CONTENT[plan.name];
+  // Carried on the plan by getPricingPlans(), so this client card needs no data source.
+  const content = plan.content ?? null;
 
   // One price per tier, straight from the catalogue. The design's
   // launch/standard mechanic was removed on instruction, so nothing here can
@@ -147,7 +143,7 @@ export default function EditorialPlanCard({
   // rather than five times down the row.
   const taxNote = taxNoteForPrice(price);
 
-  // A tier with no V4 entry still renders its price and CTA rather than
+  // A tier with no planContent entry still renders its price and CTA rather than
   // vanishing - the same reason PositioningStrip filters instead of assuming.
   const features = content?.features ?? plan.features.filter((f) => f.included).map((f) => f.text);
   const limits = content?.limits ?? [];
@@ -259,10 +255,10 @@ export default function EditorialPlanCard({
         </span>
       ) : (
         <a
-          href={content?.ctaAnchor ?? plan.href}
+          href={plan.href}
           id={`pricing-${plan.name.toLowerCase()}`}
           data-cta={plan.name === "Free" ? "pricing_start_free" : "pricing_upgrade"}
-          data-signup-cta={content?.ctaAnchor ? undefined : "true"}
+          data-signup-cta="true"
           className={`my-[18px] block rounded-[10px] py-2.5 text-center text-[13.5px] font-semibold transition-all duration-200 active:scale-[0.99] ${
             plan.highlight
               ? "border border-transparent text-white shadow-[0_8px_20px_-10px_rgba(245,24,76,0.8)] hover:brightness-[1.07]"

@@ -8,12 +8,19 @@ import { getHelpFaqCategories } from "@/config/faq.config";
 import { BreadcrumbJsonLd, FaqPageJsonLd } from "@/lib/seo/json-ld";
 import { SITE_URL } from "@/config/site.config";
 import { getPricingContext } from "@/lib/pricing-region.server";
+import { fetchPricingFaqOverrides } from "@/lib/marketing-plans.server";
 
 export const metadata = pageSeo.help;
 
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
+
 export default async function HelpPage() {
   const { region } = await getPricingContext();
-  const faqCategories = getHelpFaqCategories(region);
+  const faqCategories = getHelpFaqCategories(region, await fetchPricingFaqOverrides(region));
   const whatsappUrl = getWhatsAppUrl();
 
   return (

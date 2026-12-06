@@ -13,12 +13,9 @@ import { BillingIntervalProvider } from "@/components/pricing/BillingInterval";
 import { SiteFaqSection } from "@/components/faq/SiteFaqSection";
 import { getPricingDetailedFaqCategories } from "@/config/faq.config";
 import { getPricingContext } from "@/lib/pricing-region.server";
-import {
-  fetchMarketingPlansContext,
-  buildCreatorsProgramFaqAnswer,
-  buildFreePlanFaqAnswer,
-  buildPlansOfferedFaqAnswer,
-} from "@/lib/marketing-plans.server";
+import { fetchMarketingPlansContext, fetchPricingFaqOverrides } from "@/lib/marketing-plans.server";
+import { loadPricingData } from "@/lib/pricing-data.server";
+import { getComparisonColumns, getComparisonMatrix, getPricingPerks } from "@/lib/pricing-data";
 import { metaCopy } from "@/config/meta-copy";
 import { pageSeo } from "@/config/seo.config";
 import { BreadcrumbJsonLd, FaqPageJsonLd, SoftwareApplicationJsonLd } from "@/lib/seo/json-ld";
@@ -26,6 +23,12 @@ import { TechBadge } from "@/components/TechBadge";
 import { SITE_URL } from "@/config/site.config";
 
 export const metadata = pageSeo.pricing;
+
+/**
+ * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
+ * 300s is the safety net behind the backend's on-demand /api/revalidate call.
+ */
+export const revalidate = 300;
 
 /**
  * The V4 pricing page: one continuous paper document rather than a stack of
@@ -66,14 +69,34 @@ const PLATFORM_PILLARS = [
   },
 ];
 
+/**
+ * Shown INSTEAD of every price-bearing section when the published pricing is
+ * missing or invalid (or Atlas is unreachable with nothing cached). No guessed prices: a fallback figure is exactly the
+ * drift the published file exists to remove.
+ */
+function PricingUnavailable() {
+  return (
+    <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
+      <div
+        role="status"
+        className="mx-auto max-w-[60ch] rounded-2xl border border-[#EAE4DC] bg-white px-6 py-10 text-center text-[15px] leading-relaxed text-[#4A4350]"
+      >
+        Pricing information is being updated. Visit{" "}
+        <a href="https://app.liffio.com" className="font-semibold text-[#f5184c] hover:underline">
+          app.liffio.com
+        </a>{" "}
+        for current plans.
+      </div>
+    </div>
+  );
+}
+
 export default async function PricingPage() {
   const { region, countryCode } = await getPricingContext();
-  const { plans, businessPlanValue } = await fetchMarketingPlansContext(region);
-  const faqCategories = getPricingDetailedFaqCategories(region, {
-    freePlanFaqAnswer: buildFreePlanFaqAnswer(region, plans),
-    plansOfferedFaqAnswer: buildPlansOfferedFaqAnswer(region, plans),
-    creatorsProgramFaqAnswer: buildCreatorsProgramFaqAnswer(businessPlanValue),
-  });
+  const { plans } = await fetchMarketingPlansContext(region);
+  const pricing = await loadPricingData();
+  const hasPricing = plans.length > 0;
+  const faqCategories = getPricingDetailedFaqCategories(region, await fetchPricingFaqOverrides(region));
 
   return (
     <>
@@ -149,13 +172,24 @@ export default async function PricingPage() {
           </div>
 
           {/* Plans */}
-          <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
-            <EditorialPlansGrid plans={plans} region={region} countryCode={countryCode} />
-          </div>
+          {hasPricing ? (
+            <>
+              <div className="mx-auto max-w-[1300px] px-4 pt-6 sm:px-6">
+                <EditorialPlansGrid
+                  plans={plans}
+                  region={region}
+                  countryCode={countryCode}
+                  perks={getPricingPerks(pricing)}
+                />
+              </div>
 
-          <Section>
-            <PricingLadder plans={plans} />
-          </Section>
+              <Section>
+                <PricingLadder plans={plans} />
+              </Section>
+            </>
+          ) : (
+            <PricingUnavailable />
+          )}
 
           <Section>
             <SectionHead eyebrow="Full platform" title="More than DM automation.">
@@ -178,21 +212,28 @@ export default async function PricingPage() {
             </div>
           </Section>
 
-          <Section id="agency-break-even">
-            <AgencyBreakEven plans={plans} />
-          </Section>
+          {hasPricing ? (
+            <>
+              <Section id="agency-break-even">
+                <AgencyBreakEven plans={plans} />
+              </Section>
 
-          <Section>
-            <SectionHead eyebrow="Every capability, every plan" title="What is actually in each plan.">
-              Limits are per workspace and never pooled. Unlimited automations from Growth up.
-              Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
-            </SectionHead>
-            <PricingComparisonSection />
-          </Section>
+              <Section>
+                <SectionHead eyebrow="Every capability, every plan" title="What is actually in each plan.">
+                  Limits are per workspace and never pooled. Unlimited automations from Growth up.
+                  Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
+                </SectionHead>
+                <PricingComparisonSection
+                  columns={getComparisonColumns(pricing)}
+                  categories={getComparisonMatrix(pricing)}
+                />
+              </Section>
 
-          <Section>
-            <PositioningStrip plans={plans} />
-          </Section>
+              <Section>
+                <PositioningStrip plans={plans} />
+              </Section>
+            </>
+          ) : null}
 
           {/*
             /pricing had ZERO outbound internal body links. Google infers which
