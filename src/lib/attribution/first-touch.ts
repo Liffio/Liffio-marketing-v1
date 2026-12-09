@@ -20,6 +20,8 @@
  * touch is held in memory for this visit only, so a signup in the same visit still carries it.
  */
 
+import { cookieDomainAttribute } from '@/lib/cookie-scope';
+
 export const ATTRIBUTION_COOKIE_NAME = 'lf_attr';
 const MAX_AGE_SECONDS = 90 * 24 * 60 * 60;
 const MAX_VALUE_LENGTH = 255;
@@ -142,20 +144,33 @@ export function readAttributionCookie(jar: CookieJar | null = defaultJar()): Sig
  * Writes `lf_attr` for 90 days, first-party, SameSite=Lax, unless one already exists (first touch
  * wins). CONSENT IS THE CALLER'S JOB: only CookieConsent calls this. Returns whether it wrote.
  */
-export function persistFirstTouch(touch: SignupAttribution, jar: CookieJar | null = defaultJar()): boolean {
+export function persistFirstTouch(
+  touch: SignupAttribution,
+  jar: CookieJar | null = defaultJar(),
+  domainAttribute: string = cookieDomainAttribute(),
+): boolean {
   if (!jar) return false;
   if (readAttributionCookie(jar)) return false;
   const clean = sanitizeAttribution(touch);
   if (Object.keys(clean).length === 0) return false;
   const secure = typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : '';
-  jar.cookie = `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(clean))}; Max-Age=${MAX_AGE_SECONDS}; Path=/; SameSite=Lax${secure}`;
+  // 🔴 Shared with app.liffio.com (v1.4 10.1, audit M-M3). Host-only, the cookie never reached the
+  // app, so a visitor who signed up there (or via Google, which lands there) arrived with nothing.
+  jar.cookie = `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(clean))}; Max-Age=${MAX_AGE_SECONDS}; Path=/; SameSite=Lax${domainAttribute}${secure}`;
   return true;
 }
 
-/** A rejected (or withdrawn) consent removes what an earlier accept wrote. */
-export function clearAttributionCookie(jar: CookieJar | null = defaultJar()): void {
+/**
+ * A rejected (or withdrawn) consent removes what an earlier accept wrote: the shared cookie, and a
+ * host-only one written before v1.4 (a cookie is only cleared by a write with the same domain).
+ */
+export function clearAttributionCookie(
+  jar: CookieJar | null = defaultJar(),
+  domainAttribute: string = cookieDomainAttribute(),
+): void {
   if (!jar) return;
   jar.cookie = `${ATTRIBUTION_COOKIE_NAME}=; Max-Age=0; Path=/; SameSite=Lax`;
+  if (domainAttribute) jar.cookie = `${ATTRIBUTION_COOKIE_NAME}=; Max-Age=0; Path=/; SameSite=Lax${domainAttribute}`;
 }
 
 /*
