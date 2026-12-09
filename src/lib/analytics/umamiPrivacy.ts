@@ -28,7 +28,8 @@ export const umamiPrivacyScript = (websiteId: string) => `(function(){
   // Never in analytics, on any path: \`ref\` is an affiliate's code and \`b\` a customer's branding
   // link code (both resolve to a person), \`fbclid\` is Facebook's per-click id. The page's own
   // URL is untouched, so the affiliate capture still reads \`ref\` from location.
-  var DROP_PARAMS = ["ref", "fbclid", "b"];
+  // mfa is a Google sign-in's MFA pending token on /login (v1.4 3c); methods rides with it.
+  var DROP_PARAMS = ["ref", "fbclid", "b", "mfa", "methods"];
   // \`t\` is a partner claim link's signed token (/claim/<slug>#t=<jwt>) and \`code\` its redeem code
   // (#code=<code>). The claim page keeps both in the address bar so "Open in browser" carries them,
   // so both are dropped from the query and from the fragment, on any path; anything else in the

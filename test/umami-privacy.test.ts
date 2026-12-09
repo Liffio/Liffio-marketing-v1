@@ -34,6 +34,13 @@ test("the Google sign-in pageview loses its token", () => {
   assert.equal(out.url, "https://liffio.com/auth/google/complete");
 });
 
+test("v1.4 3c: a Google sign-in's MFA pending token never reaches Umami, and the recorder stays off", () => {
+  const { hook, appended } = run("https://liffio.com/login?mfa=eyJ.pending&methods=authenticator&redirect=%2Fdashboard");
+  const out = hook("event", { url: "https://liffio.com/login?mfa=eyJ.pending&methods=authenticator&redirect=%2Fdashboard", referrer: "" });
+  assert.doesNotMatch(String(out.url), /eyJ|mfa=|methods=/);
+  assert.equal(appended.length, 0);
+});
+
 test("so does the next page's referrer", () => {
   const { hook } = run("https://liffio.com/onboarding");
   assert.equal(hook("event", { url: "https://liffio.com/onboarding", referrer: "/auth/google/complete?token=eyJ.x" }).referrer, "/auth/google/complete");
