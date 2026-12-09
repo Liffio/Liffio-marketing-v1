@@ -1,6 +1,6 @@
 import { authStore, type AuthMePayload } from './store';
 import { getStoredReferralCode } from './referral';
-import type { SignupAttribution } from '../attribution/first-touch';
+import { attributionForSignup, type SignupAttribution } from '../attribution/first-touch';
 
 export const API_BASE: string =
   (process.env.NEXT_PUBLIC_API_URL as string | undefined) ?? 'https://api.liffio.com';
@@ -230,11 +230,19 @@ export function submitSignupConsent(country: string) {
  * `referralCode` is what the visitor typed on /register; otherwise the code liffio.com stored when
  * they landed (session/localStorage, then the `.liffio.com` cookie, via `getStoredReferralCode`).
  */
-export function googleAuthUrl(redirectTo: string, frontendOrigin: string, referralCode?: string): string {
+export function googleAuthUrl(
+  redirectTo: string,
+  frontendOrigin: string,
+  referralCode?: string,
+  attribution: SignupAttribution | undefined = attributionForSignup(),
+): string {
   const ref = referralCode?.trim() || getStoredReferralCode();
   return (
     `${API_BASE}${V1}/auth/google?redirect=${encodeURIComponent(redirectTo)}&fe=${encodeURIComponent(frontendOrigin)}` +
-    (ref ? `&ref=${encodeURIComponent(ref)}` : '')
+    (ref ? `&ref=${encodeURIComponent(ref)}` : '') +
+    // v1.4 10.3: where this visitor came from, carried through Google in the API's signed state.
+    // Google signups (59% of them) used to arrive with no attribution at all.
+    (attribution ? `&attr=${encodeURIComponent(JSON.stringify(attribution))}` : '')
   );
 }
 
