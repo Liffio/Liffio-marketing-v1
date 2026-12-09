@@ -94,7 +94,7 @@ test("first touch wins: a second visit never overwrites the cookie", () => {
   assert.equal(readAttributionCookie(jar)?.landingPath, "/");
 });
 
-test("the cookie is 90 days, path=/, SameSite=Lax, first-party (no Domain)", () => {
+test("the cookie is 90 days, path=/, SameSite=Lax; host-only off liffio.com (localhost, previews)", () => {
   let written = "";
   const jar = { get cookie() { return ""; }, set cookie(v: string) { written = v; } };
   persistFirstTouch({ utmSource: "ig" }, jar);
@@ -103,6 +103,23 @@ test("the cookie is 90 days, path=/, SameSite=Lax, first-party (no Domain)", () 
   assert.match(written, /Path=\//);
   assert.match(written, /SameSite=Lax/);
   assert.doesNotMatch(written, /Domain=/i);
+});
+
+test("v1.4 10.1: on liffio.com the cookie is shared with app.liffio.com (domain=.liffio.com)", () => {
+  let written = "";
+  const jar = { get cookie() { return ""; }, set cookie(v: string) { written = v; } };
+  persistFirstTouch({ utmSource: "ig" }, jar, "; domain=.liffio.com");
+  assert.match(written, /; domain=\.liffio\.com/);
+});
+
+test("v1.4 10.1: clearing removes both the shared cookie and an older host-only one", () => {
+  const writes: string[] = [];
+  const jar = { get cookie() { return ""; }, set cookie(v: string) { writes.push(v); } };
+  clearAttributionCookie(jar, "; domain=.liffio.com");
+  assert.equal(writes.length, 2);
+  assert.ok(writes.every((w) => /Max-Age=0/.test(w)));
+  assert.doesNotMatch(writes[0], /domain=/i);
+  assert.match(writes[1], /domain=\.liffio\.com/);
 });
 
 test("signup sends the stored first touch as attribution", () => {

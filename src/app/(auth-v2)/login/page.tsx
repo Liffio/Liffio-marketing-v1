@@ -12,6 +12,7 @@ import { markEmailAuthUsed, wasGoogleLastUsed } from '@/lib/auth/last-auth-metho
 import { useHydrated } from '@/lib/auth/use-hydrated';
 import { AuthShell } from '@/components/auth-v2/AuthShell';
 import { rememberPendingHold } from '@/lib/partner-claim';
+import { takeGoogleMfaHandoff } from '@/lib/auth/google-mfa-handoff';
 
 function LoginPageInner() {
   const router = useRouter();
@@ -25,8 +26,13 @@ function LoginPageInner() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const [mfaPreAuthToken, setMfaPreAuthToken] = useState<string | null>(null);
-  const [mfaMethod, setMfaMethod] = useState<'authenticator' | 'email'>('authenticator');
+  // Google sign-in for an MFA account lands here with a pending token instead of a session (v1.4 3c).
+  const [mfaPreAuthToken, setMfaPreAuthToken] = useState<string | null>(() => params.get('mfa'));
+  const [mfaMethod, setMfaMethod] = useState<'authenticator' | 'email'>(() =>
+    !params.get('mfa') || (params.get('methods') ?? 'authenticator').split(',').includes('authenticator')
+      ? 'authenticator'
+      : 'email',
+  );
   const [otp, setOtp] = useState('');
   const [mfaLoading, setMfaLoading] = useState(false);
   const [mfaError, setMfaError] = useState('');
@@ -40,6 +46,11 @@ function LoginPageInner() {
 
   // A partner perk hold in `?redirect=` is kept in case login leads through onboarding first.
   useEffect(() => rememberPendingHold(params), [params]);
+
+  // ...and that token comes straight back out of the address bar (state above already holds it).
+  useEffect(() => {
+    takeGoogleMfaHandoff();
+  }, []);
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -151,7 +162,9 @@ function LoginPageInner() {
               ? 'Google sign in was cancelled.'
               : errorParam === 'email_in_use'
                 ? 'This email already has an account under a different spelling. Log in with that one instead.'
-                : 'Google sign in failed. Please try again.'}
+                : errorParam === 'google_email_unverified'
+                  ? "Google hasn't verified this email address. Log in with your password instead."
+                  : 'Google sign in failed. Please try again.'}
           </div>
         )}
 
