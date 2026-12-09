@@ -203,3 +203,25 @@ export function attributionForSignup(jar: CookieJar | null = defaultJar()): Sign
   const clean = sanitizeAttribution(source);
   return Object.keys(clean).length > 0 ? clean : undefined;
 }
+
+/**
+ * Copy this visitor's UTMs onto a signup link. (v1.4 10.2, audit M-M1)
+ *
+ * Every signup CTA is a plain `<a href="/register">`, a full page load, so the in-memory touch (all
+ * a visitor who has not accepted cookies has, the EU/UK default) died on the click and the signup
+ * arrived with no campaign. The register page captures UTMs from its own URL, so carrying them
+ * there is enough. UTMs already on the link win: an explicit campaign link is never overwritten.
+ */
+export function carryUtmToSignupUrl(url: URL, touch: SignupAttribution | null): boolean {
+  if (!touch) return false;
+  if (UTM.some(([param]) => url.searchParams.has(param))) return false;
+  let added = false;
+  for (const [param, key] of UTM) {
+    const value = touch[key];
+    if (typeof value === 'string' && value.trim()) {
+      url.searchParams.set(param, value.trim().slice(0, MAX_VALUE_LENGTH));
+      added = true;
+    }
+  }
+  return added;
+}

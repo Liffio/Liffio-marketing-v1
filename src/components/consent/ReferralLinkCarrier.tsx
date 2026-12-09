@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { siteConfig } from "@/config/site.config";
 import { getStoredReferralCode, holdReferralCodeInMemory, readReferralCodeFromSearch } from "@/lib/auth/referral";
+import { carryUtmToSignupUrl, heldFirstTouch, readAttributionCookie } from "@/lib/attribution/first-touch";
 
 /**
  * Carries the referral code from the landing URL onto the signup link the
@@ -55,13 +56,16 @@ export function ReferralLinkCarrier() {
       }
       if (url.origin !== window.location.origin) return;
       if (url.pathname !== signupPath && !url.pathname.startsWith(`${signupPath}/`)) return;
-      if (url.searchParams.has("ref")) return;
 
-      const code = getStoredReferralCode();
-      if (!code) return;
-
-      url.searchParams.set("ref", code);
-      anchor.href = url.toString();
+      let changed = false;
+      const code = url.searchParams.has("ref") ? null : getStoredReferralCode();
+      if (code) {
+        url.searchParams.set("ref", code);
+        changed = true;
+      }
+      // v1.4 10.2: this visit's campaign travels with the click too (see carryUtmToSignupUrl).
+      if (carryUtmToSignupUrl(url, heldFirstTouch() ?? readAttributionCookie())) changed = true;
+      if (changed) anchor.href = url.toString();
     }
 
     document.addEventListener("click", onClick, true);
