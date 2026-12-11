@@ -127,21 +127,26 @@ export default function RootLayout({
         <ScrollDepthTracker />
         <IdentifyOnLoad />
         {children}
-        <GoogleAnalytics gaId="G-TPNX0042QC" />
-        {/* Plain <script> (not next/script): Umami reads document.currentScript for
-            its config, which is null when Next.js's Script component injects the tag
-            dynamically after hydration. A parser-inserted tag preserves currentScript. */}
-        {/* Before script.js: defines the payload scrubber and loads recorder.js only off /auth and
-            /oauth, so a login token in the URL never reaches Umami. The recorder is appended by
-            this inline script while the page is still parsing, not by Next.js after hydration, and
-            currentScript is set for it (checked in headless Chrome). See `lib/analytics/umamiPrivacy.ts`. */}
-        <script dangerouslySetInnerHTML={{ __html: umamiPrivacyScript(UMAMI_WEBSITE_ID) }} />
-        <script
-          defer
-          src="https://umami-analytics-rkhr.srv1772252.hstgr.cloud/script.js"
-          data-website-id={UMAMI_WEBSITE_ID}
-          data-before-send={UMAMI_BEFORE_SEND}
-        />
+        {/* Live only: next dev would count our own testing as visits. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <GoogleAnalytics gaId="G-TPNX0042QC" />
+            {/* Plain <script> (not next/script): Umami reads document.currentScript for
+                its config, which is null when Next.js's Script component injects the tag
+                dynamically after hydration. A parser-inserted tag preserves currentScript. */}
+            {/* Before script.js: defines the payload scrubber and loads recorder.js only off /auth and
+                /oauth, so a login token in the URL never reaches Umami. The recorder is appended by
+                this inline script while the page is still parsing, not by Next.js after hydration, and
+                currentScript is set for it (checked in headless Chrome). See `lib/analytics/umamiPrivacy.ts`. */}
+            <script dangerouslySetInnerHTML={{ __html: umamiPrivacyScript(UMAMI_WEBSITE_ID) }} />
+            <script
+              defer
+              src="https://umami-analytics-rkhr.srv1772252.hstgr.cloud/script.js"
+              data-website-id={UMAMI_WEBSITE_ID}
+              data-before-send={UMAMI_BEFORE_SEND}
+            />
+          </>
+        )}
       </body>
     </html>
   );

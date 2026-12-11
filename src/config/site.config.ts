@@ -1,3 +1,5 @@
+import { APP_ORIGIN } from "../lib/origins";
+
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://liffio.com";
 
 /** Canonical marketing site origin (no trailing slash). */
@@ -6,7 +8,7 @@ export const SITE_URL = rawSiteUrl.endsWith("/") ? rawSiteUrl.slice(0, -1) : raw
 export const siteConfig = {
   urls: {
     site: SITE_URL,
-    appBase: "https://app.liffio.com",
+    appBase: APP_ORIGIN,
     appSignup: "/register",
     appLogin: "/login",
     preregister: "/signup",

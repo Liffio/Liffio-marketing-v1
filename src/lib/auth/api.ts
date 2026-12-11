@@ -1,12 +1,11 @@
+import { API_ORIGIN, APP_ORIGIN } from '../origins';
 import { authStore, type AuthMePayload } from './store';
 import { getStoredReferralCode } from './referral';
 import { attributionForSignup, type SignupAttribution } from '../attribution/first-touch';
 
-export const API_BASE: string =
-  (process.env.NEXT_PUBLIC_API_URL as string | undefined) ?? 'https://api.liffio.com';
+export const API_BASE: string = API_ORIGIN;
 
-export const APP_BASE: string =
-  (process.env.NEXT_PUBLIC_APP_URL as string | undefined) ?? 'https://app.liffio.com';
+export const APP_BASE: string = APP_ORIGIN;
 
 const V1 = '/api/v1';
 

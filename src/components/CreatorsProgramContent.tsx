@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_ORIGIN } from "@/lib/origins";
 import { useEffect, useState } from "react";
 import { FEATURE_SALE_TRACKING } from "@/config/feature-flags";
 import { TechBadge } from "@/components/TechBadge";
@@ -12,7 +13,7 @@ import { siteConfig } from "@/config/site.config";
   validation, no submit handler and no POST route behind it. This page's job is
   to explain the programme and hand the visitor over.
 */
-const APPLY_URL = "https://app.liffio.com/creators-program";
+const APPLY_URL = `${APP_ORIGIN}/creators-program`;
 
 const STATIC_BENEFITS = [
   {

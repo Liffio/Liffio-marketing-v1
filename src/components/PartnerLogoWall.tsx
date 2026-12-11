@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "@/lib/origins";
 import { initials, safeLogoUrl } from "@/lib/partner-claim";
 
 /*
@@ -12,7 +13,7 @@ import { initials, safeLogoUrl } from "@/lib/partner-claim";
 
 export type WallItem = { name: string; logoUrl: string | null; website: string | null };
 
-const API = (process.env.NEXT_PUBLIC_API_URL ?? "https://api.liffio.com").replace(/\/$/, "");
+const API = API_ORIGIN;
 
 /** Only an http(s) website is linked; anything else shows the logo unlinked. */
 const safeWebsite = (url: string | null): string | null => {
