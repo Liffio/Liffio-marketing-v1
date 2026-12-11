@@ -2,6 +2,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SiteFaqSection } from "@/components/faq/SiteFaqSection";
 import HelpContactForm from "@/components/HelpContactForm";
+import HelpTopics from "@/components/help/HelpTopics";
+import { loadHelpArticles } from "@/lib/help-data.server";
 import { getWhatsAppUrl, siteConfig } from "@/config/site.config";
 import { pageSeo } from "@/config/seo.config";
 import { getHelpFaqCategories } from "@/config/faq.config";
@@ -22,6 +24,7 @@ export default async function HelpPage() {
   const { region } = await getPricingContext();
   const faqCategories = getHelpFaqCategories(region, await fetchPricingFaqOverrides(region));
   const whatsappUrl = getWhatsAppUrl();
+  const articles = await loadHelpArticles();
 
   return (
     <>
@@ -76,6 +79,8 @@ export default async function HelpPage() {
             </div>
           </div>
         </section>
+
+        <HelpTopics articles={articles} />
 
         <SiteFaqSection
           categories={faqCategories}

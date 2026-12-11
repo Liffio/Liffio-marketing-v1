@@ -93,7 +93,7 @@ export const SITEMAP_ENTRIES: readonly SitemapEntry[] = [
   // five of its categories on 2026-09-11 (geo-compliance, discovery, plans,
   // safety, support). 2026-10-21 rewrote the two affiliate answers, which had
   // been left self-contradictory: "first six payments" and "no expiry" at once.
-  { path: "/help", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-10-21" },
+  { path: "/help", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-12-12" },
   { path: "/creators-program", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-09-11" },
   // Bumped from 2026-06-07: AffiliateCalculator's Business/Agency prices were
   // corrected ($79→$59, $299→$549), which changes what this page renders.

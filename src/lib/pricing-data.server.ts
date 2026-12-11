@@ -23,48 +23,19 @@ import "server-only";
  */
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { MongoClient } from "mongodb";
+import { marketingDb } from "@/lib/marketing-mongo.server";
 import type { PricingSchema } from "@/types/pricing-schema";
 import {
   PRICING_CACHE_TAG,
   PRICING_COLLECTION,
-  PRICING_DB,
   PRICING_REVALIDATE_SECONDS,
   readPricing,
   readPricingOrNull,
   type PricingCollectionLike,
 } from "@/lib/pricing-store";
 
-type ClientEntry = { uri: string; connecting: Promise<MongoClient> };
-
-/**
- * One client per server instance. Kept on globalThis so dev-mode module
- * reloads do not open a new pool on every edit. A failed connect is dropped so
- * the next read dials again.
- */
-const globalForMongo = globalThis as typeof globalThis & { __liffioPricingMongo?: ClientEntry };
-
-async function pricingCollection(uri: string): Promise<PricingCollectionLike> {
-  let entry = globalForMongo.__liffioPricingMongo;
-  if (!entry || entry.uri !== uri) {
-    const client = new MongoClient(uri, {
-      appName: "liffio-marketing-site",
-      // A page render must not hang on Atlas: fail fast, and the cache serves stale.
-      serverSelectionTimeoutMS: 5_000,
-      connectTimeoutMS: 5_000,
-      // Reads are rare (the data cache absorbs traffic); keep serverless pools small on M0.
-      maxPoolSize: 5,
-    });
-    const created: ClientEntry = { uri, connecting: client.connect() };
-    created.connecting.catch(() => {
-      if (globalForMongo.__liffioPricingMongo === created) globalForMongo.__liffioPricingMongo = undefined;
-    });
-    globalForMongo.__liffioPricingMongo = created;
-    entry = created;
-  }
-  const client = await entry.connecting;
-  return client.db(PRICING_DB).collection<{ _id: string }>(PRICING_COLLECTION) as unknown as PricingCollectionLike;
-}
+const pricingCollection = async (uri: string): Promise<PricingCollectionLike> =>
+  (await marketingDb(uri)).collection<{ _id: string }>(PRICING_COLLECTION) as unknown as PricingCollectionLike;
 
 let warnedSeedInProduction = false;
 

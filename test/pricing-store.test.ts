@@ -171,8 +171,12 @@ function sourceFiles(dir: string): string[] {
 }
 
 test("the driver and the URI live only in server-only modules", () => {
-  const server = readFileSync(path.join(SRC, "lib/pricing-data.server.ts"), "utf8");
-  assert.match(server, /^import "server-only";/m, "pricing-data.server.ts must be server-only");
+  const readers = ["lib/pricing-data.server.ts", "lib/help-data.server.ts"];
+  const driver = "lib/marketing-mongo.server.ts";
+  for (const rel of [...readers, driver]) {
+    const server = readFileSync(path.join(SRC, rel), "utf8");
+    assert.match(server, /^import "server-only";/m, `${rel} must be server-only`);
+  }
 
   for (const file of sourceFiles(SRC)) {
     const code = readFileSync(file, "utf8");
@@ -180,13 +184,13 @@ test("the driver and the URI live only in server-only modules", () => {
     const isClient = /^\s*["']use client["']/.test(code);
     if (isClient) {
       assert.equal(/from ["']mongodb["']/.test(code), false, `${rel}: client component imports mongodb`);
-      assert.equal(/pricing-data\.server/.test(code), false, `${rel}: client component imports the server loader`);
+      assert.equal(/(pricing-data|help-data|marketing-mongo)\.server/.test(code), false, `${rel}: client component imports the server loader`);
     }
     if (/from ["']mongodb["']/.test(code)) {
-      assert.equal(rel, "lib/pricing-data.server.ts", `${rel} imports mongodb; only the server loader may`);
+      assert.equal(rel, driver, `${rel} imports mongodb; only ${driver} may`);
     }
     if (/MONGODB_MARKETING_URI/.test(code) && /process\.env/.test(code)) {
-      assert.equal(rel, "lib/pricing-data.server.ts", `${rel} reads the Atlas URI`);
+      assert.ok(readers.includes(rel), `${rel} reads the Atlas URI`);
     }
     assert.equal(/NEXT_PUBLIC_MONGODB/.test(code), false, `${rel}: a NEXT_PUBLIC_ Atlas variable would ship to browsers`);
   }

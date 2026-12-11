@@ -1,0 +1,334 @@
+{
+  "articles": [
+    {
+      "slug": "autodm-first",
+      "guideKey": "autodm.first",
+      "topic": "Auto DMs",
+      "title": "Set up your first Auto DM",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Pick a starting point",
+          "text": "Tap Send a freebie, the easiest first one. The others work the same way.",
+          "anchor": "autodm.starts"
+        },
+        {
+          "title": "What it does",
+          "text": "Send a DM fits most people. Sell in DM sends a Buy button for a product instead.",
+          "anchor": "autodm.b.mode"
+        },
+        {
+          "title": "Choose your post",
+          "text": "Tap the post or reel people will comment on. Next post works too if it is not up yet.",
+          "anchor": "autodm.b.post"
+        },
+        {
+          "title": "Add a keyword",
+          "text": "Type the word people comment, like LINK, and press Enter. Capitals do not matter.",
+          "anchor": "autodm.b.kw"
+        },
+        {
+          "title": "Reply under the comment",
+          "text": "Liffio replies publicly so others see it works. Keep it short. You can turn it off.",
+          "anchor": "autodm.b.reply"
+        },
+        {
+          "title": "The first message",
+          "text": "Instagram needs them to tap a button before you can send more. This message has that button.",
+          "anchor": "autodm.b.first"
+        },
+        {
+          "title": "What they get",
+          "text": "This is the DM after the tap: the link, file or offer you promised.",
+          "anchor": "autodm.b.dm"
+        },
+        {
+          "title": "Check the preview",
+          "text": "See exactly what they will get in Instagram before it goes live.",
+          "anchor": "autodm.b.preview"
+        },
+        {
+          "title": "Go live",
+          "text": "Tap Go live. Then comment your keyword from another account to test it.",
+          "anchor": "autodm.b.live"
+        }
+      ]
+    },
+    {
+      "slug": "autodm-intro",
+      "guideKey": "autodm.intro",
+      "topic": "Auto DMs",
+      "title": "How Auto DMs works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Pick where and the keyword",
+          "text": "A specific post, your next post, or comments on your Live. Then the word people comment, like PRICE. Rewind can DM people who commented before you set it up.",
+          "anchor": null
+        },
+        {
+          "title": "The first message opens the chat",
+          "text": "Every comment gets this first: \"You commented PRICE 🙌 Tap below\". Their tap opens the 24 hour window. You can change the text and the button.",
+          "anchor": null
+        },
+        {
+          "title": "Send a DM or sell in the DM",
+          "text": "Pick what it does. Send a DM sends your message and links. Sell in DM shows a product with a Buy now button, or Pay with Razorpay and Pay with Stripe if you take both, and delivers it after they pay.",
+          "anchor": null
+        },
+        {
+          "title": "Send more after the DM",
+          "text": "Add a file from File Vault, a voice note, or ask for their email and phone with country code. It also replies when someone shares your post to your DMs.",
+          "anchor": null
+        },
+        {
+          "title": "See what's working",
+          "text": "Every Auto DM shows comments, DMs sent, taps and, for Sell in DM, orders and money made.",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "slug": "autodm-tour",
+      "guideKey": "autodm.tour",
+      "topic": "Auto DMs",
+      "title": "Tour of the Auto DMs page",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Start here",
+          "text": "New Auto DM opens the setup. Pick a post, a keyword and what people get.",
+          "anchor": "autodm.new"
+        },
+        {
+          "title": "One card, one Auto DM",
+          "text": "Each card shows where it listens, its keywords, what it sends and the last 7 days.",
+          "anchor": "autodm.card"
+        },
+        {
+          "title": "Live or paused",
+          "text": "Switch an Auto DM off any time. Its stats and settings stay.",
+          "anchor": "autodm.toggle"
+        },
+        {
+          "title": "Send speed",
+          "text": "Up to 600 DMs an hour per Instagram account. Tap Change to pick 100 to 600.",
+          "anchor": "autodm.speed"
+        },
+        {
+          "title": "Needs you",
+          "text": "If something stops your DMs, it shows here first with the fix. Hide the ones you have seen.",
+          "anchor": "autodm.needs"
+        }
+      ]
+    },
+    {
+      "slug": "autodm-page",
+      "guideKey": "autodm.page",
+      "topic": "Auto DMs",
+      "title": "Auto DMs page labels",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Help",
+          "text": "Tour, these labels, the guide, the video and Liffio AI.",
+          "anchor": "autodm.help"
+        },
+        {
+          "title": "New Auto DM",
+          "text": "Pick a post, a keyword and what to send.",
+          "anchor": "autodm.new"
+        },
+        {
+          "title": "Needs you",
+          "text": "Problems that stop DMs, with the fix. Hide or collapse them.",
+          "anchor": "autodm.needs"
+        },
+        {
+          "title": "Last 7 days",
+          "text": "Live Auto DMs, comments matched, DMs sent, click rate and sales.",
+          "anchor": "autodm.stats"
+        },
+        {
+          "title": "Filter by status",
+          "text": "Live, paused, drafts and the ones that need attention.",
+          "anchor": "autodm.tabs"
+        },
+        {
+          "title": "Send speed",
+          "text": "Up to 600 DMs an hour. Change picks 100 to 600.",
+          "anchor": "autodm.speed"
+        },
+        {
+          "title": "Live or paused",
+          "text": "Pause one without losing its stats.",
+          "anchor": "autodm.toggle"
+        },
+        {
+          "title": "How it is doing",
+          "text": "DMs in 7 days, click rate, and leads or sales.",
+          "anchor": "autodm.nums"
+        },
+        {
+          "title": "Export",
+          "text": "Download your Auto DMs as JSON.",
+          "anchor": "autodm.export"
+        }
+      ]
+    },
+    {
+      "slug": "chatbot-intro",
+      "guideKey": "chatbot.intro",
+      "topic": "Chatbots",
+      "title": "How Chatbots works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Someone starts a chat",
+          "text": "A keyword, a story reply or an ice breaker button starts the chatbot.",
+          "anchor": null
+        },
+        {
+          "title": "They pick from buttons",
+          "text": "You write the messages and the buttons. Each button leads to the next message. Up to 13 buttons per message.",
+          "anchor": null
+        },
+        {
+          "title": "Each answer has its own path",
+          "text": "Build different paths for different answers. Collect emails, send links or files along the way.",
+          "anchor": null
+        },
+        {
+          "title": "Hand over to a human",
+          "text": "When someone asks for a real person, the bot pauses for 24 hours and your team gets notified.",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "slug": "biolink-intro",
+      "guideKey": "biolink.intro",
+      "topic": "Bio Link",
+      "title": "How Bio Link works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "One link for everything",
+          "text": "Put your Bio Link page in your Instagram bio and it holds all your other links.",
+          "anchor": null
+        },
+        {
+          "title": "Add your links",
+          "text": "Give each link a short title, like Book a call or Free guide. Drag them into the order you want.",
+          "anchor": null
+        },
+        {
+          "title": "Make it look like you",
+          "text": "Add your photo, a line about you, your social links and your colours. The preview changes as you go.",
+          "anchor": null
+        },
+        {
+          "title": "See what gets tapped",
+          "text": "Every link counts its taps, so you know what people want and can move it to the top.",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "slug": "planner-intro",
+      "guideKey": "planner.intro",
+      "topic": "Planner",
+      "title": "How Planner works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Plan your posts ahead",
+          "text": "Add a photo, reel, carousel or story, write the caption and pick a day and time.",
+          "anchor": null
+        },
+        {
+          "title": "It posts for you",
+          "text": "Liffio publishes at the time you picked, in your time zone.",
+          "anchor": null
+        },
+        {
+          "title": "Attach an Auto DM",
+          "text": "Link an Auto DM to a post before it goes out. It starts listening the moment the post is live.",
+          "anchor": null
+        },
+        {
+          "title": "See your week at a glance",
+          "text": "The calendar shows what is planned, what went out and anything that needs a fix.",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "slug": "contacts-intro",
+      "guideKey": "contacts.intro",
+      "topic": "Contacts",
+      "title": "How Contacts works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "People are saved for you",
+          "text": "Everyone who gets an Auto DM or talks to your chatbot lands here.",
+          "anchor": null
+        },
+        {
+          "title": "See the whole story",
+          "text": "Open a person to see what they commented, which link they tapped, and the email or phone they gave you.",
+          "anchor": null
+        },
+        {
+          "title": "Tag and find them",
+          "text": "Add tags like Buyer or Coaching, then filter to find the right people fast.",
+          "anchor": null
+        },
+        {
+          "title": "Take them with you",
+          "text": "Export your contacts whenever you want.",
+          "anchor": null
+        }
+      ]
+    },
+    {
+      "slug": "analytics-intro",
+      "guideKey": "analytics.intro",
+      "topic": "Analytics",
+      "title": "How Analytics works",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "videoUrl": null,
+      "steps": [
+        {
+          "title": "Your posts in one place",
+          "text": "Reach, likes, comments, shares and saves for every post, refreshed for you.",
+          "anchor": null
+        },
+        {
+          "title": "See what your DMs did",
+          "text": "Comments that matched, DMs sent and how many people tapped your link.",
+          "anchor": null
+        },
+        {
+          "title": "Find your best posts",
+          "text": "Sort by what matters to you, then make more of what works.",
+          "anchor": null
+        },
+        {
+          "title": "Pick the dates",
+          "text": "Look at last week, last month or your own dates. Your plan sets how far back you can go.",
+          "anchor": null
+        }
+      ]
+    }
+  ]
+}
