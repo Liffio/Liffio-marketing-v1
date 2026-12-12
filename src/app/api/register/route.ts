@@ -90,9 +90,14 @@ export async function POST(request: NextRequest) {
     })
 
     if (emailResult.success && data.id) {
-      await fetch(getLiffioMarketingUrl(`/pre-registrations/${data.id}/email-sent`), {
-        method: 'PATCH',
-      }).catch(() => {})
+      // Server-only write: the backend checks this shared secret (never sent to browsers).
+      const secret = process.env.LIFFIO_MARKETING_SERVER_SECRET?.trim()
+      if (secret) {
+        await fetch(getLiffioMarketingUrl(`/pre-registrations/${data.id}/email-sent`), {
+          method: 'PATCH',
+          headers: { 'x-liffio-marketing-secret': secret },
+        }).catch(() => {})
+      }
     }
 
     return NextResponse.json({
