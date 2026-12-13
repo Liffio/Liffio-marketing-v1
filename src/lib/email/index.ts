@@ -29,6 +29,22 @@ function getAdminNotificationRecipients(): string {
   return 'liffiocore@gmail.com'
 }
 
+function safeField(v: unknown): string | number | undefined {
+  return typeof v === 'string' || typeof v === 'number' ? v : undefined
+}
+
+/**
+ * Logs a failed send without the error object, its message or the server
+ * reply, which can echo addresses. Only nodemailer's code, the SMTP reply
+ * code and the SMTP command that failed are kept.
+ */
+function logSendFailure(what: string, error: unknown) {
+  const e = (typeof error === 'object' && error !== null ? error : {}) as Record<string, unknown>
+  console.error(
+    `[email] ${what} failed code=${safeField(e.code) ?? '-'} responseCode=${safeField(e.responseCode) ?? '-'} command=${safeField(e.command) ?? '-'}`,
+  )
+}
+
 export type OfferTier = 'tier1' | 'tier2' | 'tier3'
 
 export function getOfferTier(spotNumber: number): OfferTier {
@@ -67,7 +83,7 @@ export async function sendWelcomeEmail({ name, email, discountCode, spotNumber, 
     })
     return { success: true }
   } catch (error) {
-    console.error('Failed to send welcome email:', error)
+    logSendFailure('welcome email', error)
     return { success: false, error }
   }
 }
@@ -97,7 +113,7 @@ export async function sendPreRegistrationAlert(params: SendPreRegistrationAlertP
     })
     return { success: true }
   } catch (error) {
-    console.error('Failed to send preregistration alert:', error)
+    logSendFailure('preregistration alert', error)
     return { success: false, error }
   }
 }
@@ -127,7 +143,7 @@ export async function sendHelpContactMessage(params: SendHelpContactMessageParam
     })
     return { success: true }
   } catch (error) {
-    console.error('Failed to send help contact message:', error)
+    logSendFailure('help contact message', error)
     return { success: false, error }
   }
 }
