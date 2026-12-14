@@ -171,7 +171,7 @@ function sourceFiles(dir: string): string[] {
 }
 
 test("the driver and the URI live only in server-only modules", () => {
-  const readers = ["lib/pricing-data.server.ts", "lib/help-data.server.ts"];
+  const readers = ["lib/pricing-data.server.ts", "lib/help-data.server.ts", "lib/templates-data.server.ts"];
   const driver = "lib/marketing-mongo.server.ts";
   for (const rel of [...readers, driver]) {
     const server = readFileSync(path.join(SRC, rel), "utf8");
@@ -184,7 +184,7 @@ test("the driver and the URI live only in server-only modules", () => {
     const isClient = /^\s*["']use client["']/.test(code);
     if (isClient) {
       assert.equal(/from ["']mongodb["']/.test(code), false, `${rel}: client component imports mongodb`);
-      assert.equal(/(pricing-data|help-data|marketing-mongo)\.server/.test(code), false, `${rel}: client component imports the server loader`);
+      assert.equal(/(pricing-data|help-data|templates-data|marketing-mongo)\.server/.test(code), false, `${rel}: client component imports the server loader`);
     }
     if (/from ["']mongodb["']/.test(code)) {
       assert.equal(rel, driver, `${rel} imports mongodb; only ${driver} may`);
