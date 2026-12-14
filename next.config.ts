@@ -47,6 +47,13 @@ const nextConfig: NextConfig = {
       { source: "/favicon.ico", destination: "/icons/favicon-v2.ico" },
       { source: "/icon.png", destination: "/icons/icon-v2.png" },
       { source: "/apple-icon.png", destination: "/icons/apple-icon-v2.png" },
+      /*
+        Liffio public profiles live at liffio.com/@username (one-go build 12.9). Next treats an
+        app folder starting with "@" as a parallel route slot, so the page is src/app/u/[username]
+        and this rewrite serves it at the address people share. Old usernames redirect inside the
+        page (profile_redirects in Atlas), not here.
+      */
+      { source: "/@:username", destination: "/u/:username" },
     ];
   },
   env: {

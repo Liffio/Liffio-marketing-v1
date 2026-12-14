@@ -4,7 +4,7 @@ import { HELP_CACHE_TAG } from "@/lib/help-articles";
 import { PRICING_CACHE_TAG } from "@/lib/pricing-store";
 
 /**
- * On-demand revalidation for the published pricing and help articles. See
+ * On-demand revalidation for the published pricing, help articles, templates and profiles. See
  * src/lib/revalidate-handler.ts for the contract and the checks.
  *
  * `{ expire: 0 }` is Next 16's form for an external webhook that needs the data
@@ -20,5 +20,7 @@ export async function POST(request: Request) {
       revalidateTag(HELP_CACHE_TAG, { expire: 0 });
     },
     revalidatePath: (path) => revalidatePath(path),
+    // Templates and profiles: `templates`, `template:{id}` and `profile:{name}` (src/lib/templates-store.ts).
+    expireTag: (tag) => revalidateTag(tag, { expire: 0 }),
   });
 }
