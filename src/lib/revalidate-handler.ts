@@ -9,10 +9,15 @@
  * that reads pricing (dynamic or static), then marks each listed path. The
  * list is a courtesy: the tag alone is enough.
  *
+ * Template and profile pages (one-go build 12.9): `/templates`, `/t/{id}`, `/@{name}` and
+ * `/u/{name}` also expire their data tags, and `/@name` marks `/u/name`, the route the rewrite
+ * serves it from.
+ *
  * The logic lives here with its Next.js functions injected, so `node --test`
  * can drive it; src/app/api/revalidate/route.ts is the thin wiring.
  */
 import { timingSafeEqual } from "node:crypto";
+import { templateRevalidation } from "@/lib/templates-store";
 
 export const DEFAULT_REVALIDATE_PATHS = ["/pricing", "/"] as const;
 const MAX_PATHS = 20;
@@ -24,6 +29,8 @@ export type RevalidateDeps = {
   /** Expire the pricing data tag now. */
   expirePricing: () => void;
   revalidatePath: (path: string) => void;
+  /** Expire one data tag now (templates and profiles). */
+  expireTag?: (tag: string) => void;
   log?: (message: string) => void;
 };
 
@@ -80,7 +87,9 @@ export async function handleRevalidate(request: Request, deps: RevalidateDeps): 
 
   try {
     deps.expirePricing();
-    for (const path of paths) deps.revalidatePath(path);
+    const targets = templateRevalidation(paths);
+    for (const tag of targets.tags) deps.expireTag?.(tag);
+    for (const path of targets.paths) deps.revalidatePath(path);
     return json({ revalidated: true, paths }, 200);
   } catch (error) {
     log(`[revalidate] failed: ${(error as Error).message}`);
