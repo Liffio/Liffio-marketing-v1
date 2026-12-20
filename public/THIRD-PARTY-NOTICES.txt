@@ -4,7 +4,7 @@ Liffio uses the third-party packages below. Each one's licence and notice text f
 exactly as the package ships it.
 
 ========================================================================
-sharp 0.34.5 (Apache-2.0)
+sharp 0.35.6 (Apache-2.0)
 https://sharp.pixelplumbing.com
 ========================================================================
 
