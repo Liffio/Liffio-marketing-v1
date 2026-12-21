@@ -246,7 +246,8 @@ function SetUp({
     if (redirectPath !== '/dashboard') query.set('redirect', redirectPath);
     const plan = pendingPaidPlan();
     if (plan) query.set('plan', plan);
-    router.replace(`/register${query.size ? `?${query}` : ''}`);
+    // A full load: the page must not remember who was signed in.
+    window.location.replace(`/register${query.size ? `?${query}` : ''}`);
   }
 
   return (

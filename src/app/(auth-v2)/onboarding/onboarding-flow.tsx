@@ -392,7 +392,8 @@ function Flow({ start, defaultCountry }: { start: Start; defaultCountry: string 
     try {
       await inTime(signOut());
       forgetTabCopy();
-      router.replace('/login');
+      // A full load: the login page must not remember who was signed in.
+      window.location.replace('/login');
     } catch {
       setSignOutFailed(true);
     }
