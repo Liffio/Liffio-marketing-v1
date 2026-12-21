@@ -36,7 +36,7 @@ export function CountryFlagImg({ code }: { code: string }) {
 }
 
 const DEFAULT_INPUT =
-  'w-full rounded-xl border border-input bg-background py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-xl border border-input bg-white py-2.5 pr-9 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60';
 
 /**
  * Type to search by name or code. An ARIA combobox: the input keeps the focus, the arrow keys
@@ -171,7 +171,7 @@ export function CountrySelect({
         role="listbox"
         aria-label={label}
         hidden={!open || matches.length === 0}
-        className="absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-xl border border-input bg-background py-1 text-left shadow-lg sm:max-h-60"
+        className="absolute left-0 right-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-xl border border-input bg-white py-1 text-left shadow-lg sm:max-h-60"
       >
         {open
           ? matches.map((c, i) => (
@@ -192,7 +192,7 @@ export function CountrySelect({
           : null}
       </ul>
       {open && matches.length === 0 ? (
-        <p className="absolute left-0 right-0 z-50 mt-1 rounded-xl border border-input bg-background px-3 py-2.5 text-left text-sm text-muted-foreground shadow-lg">
+        <p className="absolute left-0 right-0 z-50 mt-1 rounded-xl border border-input bg-white px-3 py-2.5 text-left text-sm text-muted-foreground shadow-lg">
           No country found. Check the spelling.
         </p>
       ) : null}

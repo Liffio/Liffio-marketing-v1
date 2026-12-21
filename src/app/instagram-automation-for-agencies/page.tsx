@@ -12,7 +12,7 @@ import { BreadcrumbJsonLd, FaqPageJsonLd } from "@/lib/seo/json-ld";
 import type { FaqCategory } from "@/config/faq.config";
 import { notFound } from "next/navigation";
 import type { PricingPlan } from "@/config/pricing.config";
-import { getComparisonMatrix, getPlanContent, getPricingPlans, type PricingData } from "@/lib/pricing-data";
+import { getComparisonMatrix, getCountryPricing, getPlanContent, getPricingPlans, type PricingData } from "@/lib/pricing-data";
 import { loadPricingData } from "@/lib/pricing-data.server";
 import type { ComparisonRow, PlanContent, PlanLimit } from "@/types/pricing-schema";
 import { INR_TAX_NOTE_LONG, USD_TAX_NOTE } from "@/config/tax-copy";
@@ -289,7 +289,8 @@ const WALKTHROUGH = [
 ];
 
 export default async function InstagramAutomationForAgenciesPage() {
-  const data = agencyData(await loadPricingData());
+  const pricing = await loadPricingData();
+  const data = agencyData(pricing);
   // No published Agency tier: no page, rather than a page quoting blanks.
   if (!data) notFound();
   const {
@@ -302,6 +303,8 @@ export default async function InstagramAutomationForAgenciesPage() {
     chatbotLimit,
   } = data;
   const faqCategories = agencyFaqCategories(data);
+  // One page for every country, so it can't show the visitor's own price: it says where that is.
+  const pricedByCountry = getCountryPricing(pricing).some((c) => c.plans.agency);
 
   return (
     <>
@@ -749,6 +752,15 @@ export default async function InstagramAutomationForAgenciesPage() {
                 date. Annual billing charges ten months instead of twelve, so two months are free:{" "}
                 {AGENCY_USD.annualTotal} a year, or {AGENCY_INR.annualTotal} a year.
               </p>
+              {pricedByCountry ? (
+                <p className="mt-3 text-sm text-gray-600 leading-relaxed">
+                  Some countries have their own price. See yours on the{" "}
+                  <AppLink href="/pricing" className="font-semibold text-[#f5184c] hover:underline">
+                    pricing page
+                  </AppLink>
+                  .
+                </p>
+              ) : null}
               <p className="mt-3 text-sm text-gray-600 leading-relaxed">
                 {INR_TAX_NOTE_LONG} On the dollar price: {USD_TAX_NOTE} Billing runs through
                 Razorpay, and rupee invoices are GST invoices, so an Indian agency is not putting a
