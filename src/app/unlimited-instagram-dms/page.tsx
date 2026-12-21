@@ -94,7 +94,7 @@ const faqCategories: FaqCategory[] = [
         id: "upgrade-reason",
         question: "If DMs are unlimited on Free, why upgrade?",
         answer:
-          "For the number of automations you can have at once, and for the chatbot module. Three workflows is enough to test the idea on three posts; a creator posting several times a week runs out of slots quickly, which is what Starter at $9 a month (Rs.499) and its 50 workflows is for. Paid plans also add DM follow-ups, the multi-keyword trigger builder, a follow-before-DM gate, and the ability to turn Liffio branding off.",
+          "For the number of automations you can have at once, and for the chatbot module. Three workflows is enough to test the idea on three posts; a creator posting several times a week runs out of slots quickly, which is what Starter and its 50 workflows is for. Paid plans also add DM follow-ups, the multi-keyword trigger builder, a follow-before-DM gate, and the ability to turn Liffio branding off.",
       },
     ],
   },
@@ -327,7 +327,10 @@ export default function UnlimitedInstagramDmsPage() {
               Start free
             </a>
             <p className="mt-3 text-xs text-gray-500">
-              Paid plans from $9/month (Rs.499) · INR billing with GST-friendly invoices
+              <a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">
+                See paid plans and the price in your country
+              </a>{" "}
+              · INR billing with GST-friendly invoices
             </p>
           </div>
         </section>
