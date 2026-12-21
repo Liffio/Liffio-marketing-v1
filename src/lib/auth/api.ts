@@ -207,14 +207,24 @@ export function setMyCountry(country: string) {
 }
 
 /**
- * The consent screen's submit: Terms / Privacy agreement plus the confirmed country, in one call.
+ * The "Set up your workspace" step of a Google signup: Terms / Privacy agreement, the confirmed
+ * country, the name and both codes, in one call.
  * A "Continue with Google" signup never saw the register form, so this is where it gives both.
  * The workspace API refuses (`TERMS_NOT_ACCEPTED`) until it has been recorded.
  */
-export function submitSignupConsent(country: string) {
+export type SignupConsent = {
+  country: string;
+  firstName: string;
+  lastName: string;
+  referralCode?: string;
+  /** The hold a partner's code gave (`/partner-claim?hold=`). */
+  partnerHoldId?: string;
+};
+
+export function submitSignupConsent(input: SignupConsent) {
   return apiRequest<{ termsAccepted: true; termsAcceptedAt: string; country: string }>(
     `${V1}/auth/signup-consent`,
-    { method: 'POST', body: { acceptedTerms: true, country } },
+    { method: 'POST', body: { acceptedTerms: true, ...input } },
   );
 }
 
@@ -351,26 +361,6 @@ export function createAutomation(workspaceId: string, body: CreateAutomationInpu
     workspaceId,
     body,
   });
-}
-
-/**
- * The Free-tier strings appended to every DM a Free workspace sends.
- *
- * Fetched, never hardcoded: the onboarding demo claims to show exactly what will be sent from the
- * customer's own account, and these values are env-driven on the server
- * (`DM_BRANDING_SUGGESTION_LINE`, `FREE_TIER_FOLLOW_UP_*`). A local copy is a copy that drifts,
- * and what it drifts on is a promise about someone else's Instagram account.
- */
-export type BrandingConfig = {
-  brandingLine: string;
-  followUpMessage: string;
-  followUpButtonLabel: string;
-  followUpButtonUrl: string;
-  followUpDelayMinutes: number;
-};
-
-export function getBrandingConfig() {
-  return apiRequest<BrandingConfig>(`${V1}/workspaces/branding-config`);
 }
 
 // ── Affiliate ─────────────────────────────────────────────────────────────

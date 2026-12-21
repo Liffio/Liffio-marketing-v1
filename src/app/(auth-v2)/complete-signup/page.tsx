@@ -4,10 +4,9 @@ import { getCountryCodeFromHeaders } from '@/lib/pricing-region';
 import CompleteSignupForm from './complete-signup-form';
 
 /**
- * Terms / Privacy consent screen, mandatory for every account that has not yet agreed: new
- * "Continue with Google" signups and all accounts that predate recorded agreement. Server shell
- * only for the geo header, the same fallback prefill `/register` uses; the account's own country
- * (prefilled server-side from the Google account) wins.
+ * "Set up your workspace", for every account that has not agreed to the Terms yet: new Google
+ * signups, and accounts from before the agreement was recorded. The server part is only for the
+ * country of the visit, the starting value of the country field (`startingCountry`).
  */
 export default async function CompleteSignupPage() {
   const headerStore = await headers();

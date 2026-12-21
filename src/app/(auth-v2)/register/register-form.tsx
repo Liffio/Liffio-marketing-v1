@@ -4,19 +4,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { authStore } from '@/lib/auth/store';
-import { API_BASE, ApiError, register, getAuthMe, googleAuthUrl, validateAffiliateCode } from '@/lib/auth/api';
+import { ApiError, register, getAuthMe, googleAuthUrl } from '@/lib/auth/api';
 import {
   readReferralCodeFromSearch,
   getStoredReferralCode,
   getReferralPayloadForRegister,
   clearStoredReferralCode,
 } from '@/lib/auth/referral';
-import { SignedInNotice, CheckIcon, EyeIcon, GoogleIcon, Spinner } from '@/lib/auth/ui';
+import { SignedInNotice, EyeIcon, GoogleIcon, Spinner } from '@/lib/auth/ui';
 import { useRedirectWhenSignedIn } from '@/lib/auth/app-redirect';
-import { BOX_ERRORS, checkClaim, codeOutcome, holdFromSearch, isHoldId, partnerClaimPath, rememberPendingHold } from '@/lib/partner-claim';
-import { HaveACode, type AppliedCode } from './have-a-code';
+import { holdFromSearch, isHoldId, partnerClaimPath, rememberPendingHold } from '@/lib/partner-claim';
+import { holdCode, NOT_APPLIED, type AppliedCode } from './have-a-code';
+import { DetailsFields, detailsProblems, EMPTY_DETAILS, withoutFixed, type Details, type DetailsErrors } from './details-fields';
+import { forgetPendingPlan, rememberPendingPlan } from '@/lib/auth/pending-plan';
 import { useHydrated } from '@/lib/auth/use-hydrated';
-import { CountrySelect, isKnownCountryCode } from '@/lib/auth/countries';
+import { isKnownCountryCode } from '@/lib/auth/countries';
 import { planInCountry, type PlanPriceTable } from '@/lib/pricing-data';
 import { precheckRegistration } from './actions';
 import { signupEmailError, splitEmail } from '@/lib/auth/email-rules';
@@ -102,16 +104,12 @@ export default function RegisterForm({
   const [planRemoved, setPlanRemoved] = useState(false);
 
   // ── step 2 ──
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [nameError, setNameError] = useState(false);
-  const [countryError, setCountryError] = useState(false);
-  const [country, setCountry] = useState(isKnownCountryCode(defaultCountry) ? defaultCountry : '');
-  const [referralCode, setReferralCode] = useState('');
-  const [referralOpen, setReferralOpen] = useState(false);
-  const [refValid, setRefValid] = useState<boolean | null>(null);
-  const [agreed, setAgreed] = useState(false);
-  const [termsError, setTermsError] = useState(false);
+  const [details, setDetails] = useState<Details>({
+    ...EMPTY_DETAILS,
+    country: isKnownCountryCode(defaultCountry) ? defaultCountry : '',
+  });
+  const [detailsErrors, setDetailsErrors] = useState<DetailsErrors>({});
+  const { country, referralCode, agreed } = details;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [partnerCode, setPartnerCode] = useState<AppliedCode>({ status: 'empty' });
@@ -126,6 +124,11 @@ export default function RegisterForm({
   const formSubmittedRef = useRef(false);
   const detailsStartedRef = useRef(false);
 
+  function changeDetails(patch: Partial<Details>) {
+    setDetails((d) => ({ ...d, ...patch }));
+    setDetailsErrors((e) => withoutFixed(e, patch));
+  }
+
   function markFormStarted() {
     if (formStartedRef.current) return;
     formStartedRef.current = true;
@@ -136,7 +139,7 @@ export default function RegisterForm({
   useEffect(() => {
     // First sight of a partner perk hold: kept for the rest of this tab's signup (see partner-claim.ts).
     rememberPendingHold(params);
-    if (pendingPlanParam) localStorage.setItem('pending_plan', pendingPlanParam);
+    if (pendingPlanParam) rememberPendingPlan(pendingPlanParam);
     const urlRef = params.get('ref');
     /*
       🚩 READ, not capture. See the identical note this was carried over from
@@ -146,8 +149,7 @@ export default function RegisterForm({
     const captured = urlRef ? readReferralCodeFromSearch(`?ref=${encodeURIComponent(urlRef)}`) : null;
     const stored = captured ?? getStoredReferralCode();
     if (stored) {
-      setReferralCode(stored);
-      setReferralOpen(true);
+      setDetails((d) => ({ ...d, referralCode: stored }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -161,19 +163,6 @@ export default function RegisterForm({
     window.addEventListener('pagehide', onPageHide);
     return () => window.removeEventListener('pagehide', onPageHide);
   }, []);
-
-  useEffect(() => {
-    const code = referralCode.trim();
-    if (!code) return;
-    const t = setTimeout(async () => {
-      try {
-        setRefValid((await validateAffiliateCode(code)).valid);
-      } catch {
-        setRefValid(null);
-      }
-    }, 400);
-    return () => clearTimeout(t);
-  }, [referralCode]);
 
   const gUrl = mounted ? googleAuthUrl(redirectPath || '/dashboard', window.location.origin, referralCode) : '#';
 
@@ -215,12 +204,10 @@ export default function RegisterForm({
 
   async function onCreateAccount(e: React.FormEvent) {
     e.preventDefault();
-    const fn = firstName.trim();
-    const ln = lastName.trim();
-    setNameError(!fn || !ln);
-    setTermsError(!agreed);
+    const fn = details.firstName.trim();
+    const ln = details.lastName.trim();
     // The API requires a country (it decides INR or USD); asking here beats a bare 400 later.
-    setCountryError(!country);
+    setDetailsErrors(detailsProblems(details));
     if (!fn || !ln || !agreed || !country) {
       if (!fn || !ln) trackFormError('register', { field: 'name', reason: 'name_short' });
       if (!country) trackFormError('register', { field: 'country', reason: 'country_missing' });
@@ -228,7 +215,7 @@ export default function RegisterForm({
       return;
     }
     if (partnerCode.status === 'pending') {
-      setPartnerCodeError('Press Apply to use this code, or clear it to sign up without one.');
+      setPartnerCodeError(NOT_APPLIED);
       trackFormError('register', { field: 'code', reason: 'code_not_applied' });
       return;
     }
@@ -260,27 +247,14 @@ export default function RegisterForm({
       */
       let nextRedirect = redirectPath;
       if (partnerCode.status === 'found') {
-        const checked = await checkClaim(API_BASE, partnerCode.slug, { code: partnerCode.code }).catch((err: unknown) =>
-          err instanceof Error && err.message === 'rate_limited' ? ('rate_limited' as const) : null,
-        );
-        if (checked && checked !== 'rate_limited' && checked.state === 'valid' && checked.holdId) {
-          rememberPendingHold(new URLSearchParams({ hold: checked.holdId }));
-          nextRedirect = partnerClaimPath(checked.holdId);
-        } else {
-          const out = checked && checked !== 'rate_limited' ? codeOutcome(checked, null) : null;
-          setPartnerCodeError(
-            checked === 'rate_limited'
-              ? BOX_ERRORS.tooMany
-              : out?.kind === 'box'
-                ? `${out.message} Remove it to sign up without one.`
-                : out?.kind === 'notice'
-                  ? `${out.notice.title}. Remove the code to sign up without it.`
-                  : `${BOX_ERRORS.failed} Or remove it to sign up without one.`,
-          );
+        const held = await holdCode(partnerCode);
+        if ('error' in held) {
+          setPartnerCodeError(held.error);
           trackFormError('register', { field: 'code', reason: 'code_invalid' });
           setLoading(false);
           return;
         }
+        nextRedirect = partnerClaimPath(held.holdId);
       }
 
       const refPayload = getReferralPayloadForRegister();
@@ -362,7 +336,13 @@ export default function RegisterForm({
                 </strong>
                 You&apos;ll check out after verifying your email.
               </p>
-              <button type="button" onClick={() => setPlanRemoved(true)}>
+              <button
+                type="button"
+                onClick={() => {
+                  setPlanRemoved(true);
+                  forgetPendingPlan();
+                }}
+              >
                 Remove
               </button>
             </div>
@@ -517,141 +497,24 @@ export default function RegisterForm({
           </div>
 
           <form onSubmit={onCreateAccount} noValidate>
-            <div className="a2-two">
-              <div className="a2-f">
-                <label htmlFor="fn">First name</label>
-                <input
-                  id="fn"
-                  autoComplete="given-name"
-                  placeholder="Alex"
-                  className={`a2-input${nameError && !firstName.trim() ? ' a2-bad' : ''}`}
-                  value={firstName}
-                  onFocus={markFormStarted}
-                  onChange={(e) => {
-                    setFirstName(e.target.value);
-                    setNameError(false);
-                  }}
-                />
-              </div>
-              <div className="a2-f">
-                <label htmlFor="ln">Last name</label>
-                <input
-                  id="ln"
-                  autoComplete="family-name"
-                  placeholder="Morgan"
-                  className={`a2-input${nameError && !lastName.trim() ? ' a2-bad' : ''}`}
-                  value={lastName}
-                  onFocus={markFormStarted}
-                  onChange={(e) => {
-                    setLastName(e.target.value);
-                    setNameError(false);
-                  }}
-                />
-              </div>
-            </div>
-            {nameError && (
-              <div className="a2-msg" role="alert">
-                Add your first and last name.
-              </div>
-            )}
-
-            <div className="a2-f">
-              <label htmlFor="country">
-                Country {country && country === defaultCountry ? <small>Picked from your location</small> : null}
-              </label>
-              <CountrySelect
-                id="country"
-                value={country}
-                first={defaultCountry}
-                onFocus={markFormStarted}
-                onChange={(code) => {
-                  setCountry(code);
-                  setCountryError(false);
-                }}
-                invalid={countryError && !country}
-                describedBy="country-help"
-                inputClassName={`a2-input${countryError && !country ? ' a2-bad' : ''}`}
-              />
-              {countryError && !country && (
-                <div className="a2-msg" role="alert">
-                  Pick your country.
-                </div>
-              )}
-              <div className="a2-help" id="country-help">
-                {!country
-                  ? 'Your country sets the prices you see and pay.'
-                  : country === 'IN'
-                    ? "You'll see prices in rupees, GST included."
-                    : "You'll see prices in US dollars."}
-              </div>
-            </div>
-
-            <button
-              className="a2-reflink"
-              type="button"
-              aria-expanded={referralOpen}
-              aria-controls="refBox"
-              onClick={() => setReferralOpen((o) => !o)}
-            >
-              {referralOpen ? 'Hide referral code' : 'Got a referral code?'}
-            </button>
-            {referralOpen && (
-              <div className="a2-f" id="refBox">
-                <label htmlFor="ref">
-                  Referral code <small>Optional</small>
-                </label>
-                <input
-                  id="ref"
-                  placeholder="Friend's code"
-                  className="a2-input"
-                  value={referralCode}
-                  onFocus={markFormStarted}
-                  onChange={(e) => setReferralCode(e.target.value)}
-                />
-                {referralCode.trim() && refValid === true && (
-                  <div className="a2-refok">Code applied. 10% off your first payment.</div>
-                )}
-                {referralCode.trim() && refValid === false && (
-                  <div className="a2-msg" role="alert">
-                    Referral code not found
-                  </div>
-                )}
-              </div>
-            )}
-
-            {!carriesHold && (
-              <HaveACode
-                error={partnerCodeError}
-                onChange={(c) => {
-                  setPartnerCode(c);
-                  setPartnerCodeError(null);
-                }}
-              />
-            )}
-
-            <label className="a2-agree" htmlFor="terms">
-              <input
-                type="checkbox"
-                id="terms"
-                checked={agreed}
-                onChange={(e) => {
-                  setAgreed(e.target.checked);
-                  setTermsError(false);
-                }}
-              />
-              <span className="a2-cb">
-                <CheckIcon size={11} />
-              </span>
-              <span>
-                I agree to the <Link href="/terms-of-service">Terms</Link>, <Link href="/privacy-policy">Privacy Policy</Link> and{' '}
-                <Link href="/creators-policy">Creators Program Policy</Link>
-              </span>
-            </label>
-            {termsError && (
-              <div className="a2-msg" role="alert">
-                Tick the box to accept the terms.
-              </div>
-            )}
+            <DetailsFields
+              value={details}
+              onChange={changeDetails}
+              errors={detailsErrors}
+              guess={defaultCountry}
+              partnerCode={
+                carriesHold
+                  ? undefined
+                  : {
+                      error: partnerCodeError,
+                      onChange: (c) => {
+                        setPartnerCode(c);
+                        setPartnerCodeError(null);
+                      },
+                    }
+              }
+              onStart={markFormStarted}
+            />
 
             {error && (
               <div className="a2-msg" role="alert">
