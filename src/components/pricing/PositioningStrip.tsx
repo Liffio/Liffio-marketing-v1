@@ -1,5 +1,5 @@
 import SectionHead from "@/components/pricing/SectionHead";
-import type { PricingPlan } from "@/config/pricing.config";
+import { parseDisplayAmount, type PricingPlan } from "@/config/pricing.config";
 
 /**
  * One line on who each plan is for, from the V4 design.
@@ -37,7 +37,8 @@ const POSITIONING: Record<string, { headline: string; body: string; verb: string
   },
   Agency: {
     headline: "Twenty accounts, one bill.",
-    body: "Twenty complete Business workspaces, each costing less than a single Growth subscription.",
+    // The price comparison is added below, only where the two prices bear it out.
+    body: "Twenty complete Business workspaces on one subscription.",
     // The multiplier is filled in from the published plan below: it is the
     // one number in this strip, so it is never written here.
     verb: "multiplies it",
@@ -45,12 +46,18 @@ const POSITIONING: Record<string, { headline: string; body: string; verb: string
 };
 
 export default function PositioningStrip({ plans }: { plans: PricingPlan[] }) {
+  const growth = parseDisplayAmount(plans.find((p) => p.name === "Growth")?.monthly);
   const entries = plans
     .map((plan) => {
       const copy = POSITIONING[plan.name];
       // Derived, not written: the Agency verb carries its workspace count.
       if (copy && plan.workspacesIncluded > 1) {
-        return { name: plan.name, copy: { ...copy, verb: `${copy.verb} by ${plan.workspacesIncluded}` } };
+        const each = (parseDisplayAmount(plan.monthly) ?? Infinity) / plan.workspacesIncluded;
+        const body =
+          growth && each < growth
+            ? "Twenty complete Business workspaces, each costing less than a single Growth subscription."
+            : copy.body;
+        return { name: plan.name, copy: { ...copy, body, verb: `${copy.verb} by ${plan.workspacesIncluded}` } };
       }
       return { name: plan.name, copy };
     })

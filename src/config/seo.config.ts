@@ -156,6 +156,21 @@ export const rootSeo = buildPageMetadata({
   ogImageAlt: siteConfig.meta.ogImageAlt,
 });
 
+/**
+ * /pricing's title and description, with the lowest paid prices from the published pricing.
+ *
+ * The "| Liffio" suffix was traded for the rupee price: native INR billing with GST invoices is the
+ * one differentiator no competitor pricing page claims, and Google appends the site name to the title
+ * link anyway. Don't add "unlimited Instagram accounts" (docs/decisions/0002), and never qualify the
+ * DMs: they are unlimited on every plan.
+ */
+export const pricingSeo = (dollars: string, rupees: string): Metadata =>
+  buildPageMetadata({
+    title: `Instagram DM Automation Pricing: Free Plan, ${dollars} or ${rupees}/mo`,
+    description: `Free plan with 2 live chatbots, no credit card. From ${dollars}/mo, or ${rupees}/mo in India, GST included. Unlimited DMs and chatbots on every plan.`,
+    pathname: "/pricing",
+  });
+
 export const pageSeo = {
   features: buildPageMetadata({
     title: "Instagram DM & Comment Automation Features | Liffio",
@@ -163,19 +178,11 @@ export const pageSeo = {
       "Comment-to-DM, chatbots, story reply, DM sequences, follow gating, and more. Every automation type in one place. Built on Instagram’s official API.",
     pathname: "/features",
   }),
+  // Used only while there is no published pricing: no price is ever typed here. See pricingSeo().
   pricing: buildPageMetadata({
-    // The "| Liffio" suffix was traded for "₹499/mo": native INR billing with
-    // GST invoices is the one differentiator no competitor pricing page claims,
-    // and /pricing is the only page where it belongs in the title (the
-    // description already carried GST). Google appends the site name to the
-    // title link anyway, so the brand is not actually lost. 557px.
-    title: "Instagram DM Automation Pricing: Free Plan, $9 or ₹499/mo",
+    title: "Instagram DM Automation Pricing: Free and Paid Plans",
     description:
-      // "unlimited Instagram accounts" was removed here for the same reason it
-      // was removed from the cards, the FAQ and llms.txt: workspacesIncluded is
-      // 1 on every tier but Agency. See docs/decisions/0002.
-      // DMs are unlimited on every plan, Free included: never qualify it.
-      "Free plan with 2 live chatbots, no credit card. From $9/mo, or ₹499/mo in India, GST included. Unlimited DMs and chatbots on every plan.",
+      "Free plan with 2 live chatbots, no credit card. Flat monthly prices, GST included in India. Unlimited DMs and chatbots on every plan.",
     pathname: "/pricing",
   }),
   blog: buildPageMetadata({

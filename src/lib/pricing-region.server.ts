@@ -1,7 +1,9 @@
 import "server-only";
 
 import { headers } from "next/headers";
+import { knownCountryCode } from "@/lib/auth/country-codes";
 import {
+  PRICING_COUNTRY_HEADER,
   getCountryCodeFromHeaders,
   resolvePricingRegion,
   type PricingRegion,
@@ -9,6 +11,7 @@ import {
 
 export type PricingContext = {
   region: PricingRegion;
+  /** The visitor's exact country, or null when it isn't known. A hint: the account's country decides what is paid. */
   countryCode: string | null;
 };
 
@@ -31,19 +34,11 @@ export async function getPricingContext(): Promise<PricingContext> {
 
   const headerStore = await headers();
 
-  const middlewareRegion = headerStore.get("x-pricing-region") as PricingRegion | null;
-  if (middlewareRegion === "india" || middlewareRegion === "global") {
-    const countryCode = middlewareRegion === "india" ? "IN" : null;
-    return { region: middlewareRegion, countryCode };
-  }
-
-  const countryCode = getCountryCodeFromHeaders(headerStore);
-  const region = resolvePricingRegion(countryCode);
-
-  return {
-    region,
-    countryCode: countryCode ?? (region === "india" ? "IN" : null),
-  };
+  // Set by src/proxy.ts on every page request, "" when the country isn't known.
+  const countryCode = knownCountryCode(
+    headerStore.get(PRICING_COUNTRY_HEADER) ?? getCountryCodeFromHeaders(headerStore),
+  );
+  return { region: resolvePricingRegion(countryCode), countryCode };
 }
 
 /** @deprecated Use getPricingContext() */

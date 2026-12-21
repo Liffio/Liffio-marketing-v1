@@ -16,7 +16,8 @@ import { useRedirectWhenSignedIn } from '@/lib/auth/app-redirect';
 import { BOX_ERRORS, checkClaim, codeOutcome, holdFromSearch, isHoldId, partnerClaimPath, rememberPendingHold } from '@/lib/partner-claim';
 import { HaveACode, type AppliedCode } from './have-a-code';
 import { useHydrated } from '@/lib/auth/use-hydrated';
-import { COUNTRIES, CountryFlagImg, isKnownCountryCode } from '@/lib/auth/countries';
+import { CountrySelect, isKnownCountryCode } from '@/lib/auth/countries';
+import { planInCountry, type PlanPriceTable } from '@/lib/pricing-data';
 import { precheckRegistration } from './actions';
 import { signupEmailError, splitEmail } from '@/lib/auth/email-rules';
 import { attributionForSignup } from '@/lib/attribution/first-touch';
@@ -28,7 +29,6 @@ import {
   trackFormAbandon,
   trackSignupStep,
 } from '@/lib/analytics/analytics';
-import type { PricingPlan } from '@/config/pricing.config';
 import { AuthShell } from '@/components/auth-v2/AuthShell';
 
 function GiftIcon() {
@@ -74,11 +74,11 @@ function pwRules(v: string) {
 
 export default function RegisterForm({
   defaultCountry,
-  plans,
+  prices,
 }: {
   defaultCountry: string;
-  /** The visitor's region's plan cards, loaded by the server page for the plan banner. */
-  plans: PricingPlan[];
+  /** The published prices per country, loaded by the server page for the plan banner. */
+  prices: PlanPriceTable;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -179,8 +179,8 @@ export default function RegisterForm({
 
   const plan = useMemo(() => {
     if (!pendingPlanParam) return null;
-    return plans.find((p) => p.name.toUpperCase() === pendingPlanParam) ?? null;
-  }, [pendingPlanParam, plans]);
+    return planInCountry(prices, pendingPlanParam, country);
+  }, [pendingPlanParam, prices, country]);
   const showPlanBanner = !!plan && !planRemoved;
 
   function togglePasswordVisibility() {
@@ -557,38 +557,32 @@ export default function RegisterForm({
 
             <div className="a2-f">
               <label htmlFor="country">
-                Country <small>Picked from your location</small>
+                Country {country && country === defaultCountry ? <small>Picked from your location</small> : null}
               </label>
-              <div className="a2-sel">
-                <span className="a2-flag">{country ? <CountryFlagImg code={country} /> : null}</span>
-                <select
-                  id="country"
-                  className={`a2-select${countryError && !country ? ' a2-bad' : ''}`}
-                  value={country}
-                  onFocus={markFormStarted}
-                  onChange={(e) => {
-                    setCountry(e.target.value);
-                    setCountryError(false);
-                  }}
-                  aria-invalid={countryError && !country}
-                >
-                  <option value="" disabled>
-                    Select your country…
-                  </option>
-                  {COUNTRIES.map(([code, label]) => (
-                    <option key={code} value={code}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <CountrySelect
+                id="country"
+                value={country}
+                first={defaultCountry}
+                onFocus={markFormStarted}
+                onChange={(code) => {
+                  setCountry(code);
+                  setCountryError(false);
+                }}
+                invalid={countryError && !country}
+                describedBy="country-help"
+                inputClassName={`a2-input${countryError && !country ? ' a2-bad' : ''}`}
+              />
               {countryError && !country && (
                 <div className="a2-msg" role="alert">
                   Pick your country.
                 </div>
               )}
-              <div className="a2-help">
-                {country === 'IN' ? "You'll see prices in rupees, GST included." : "You'll see prices in US dollars."}
+              <div className="a2-help" id="country-help">
+                {!country
+                  ? 'Your country sets the prices you see and pay.'
+                  : country === 'IN'
+                    ? "You'll see prices in rupees, GST included."
+                    : "You'll see prices in US dollars."}
               </div>
             </div>
 

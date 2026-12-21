@@ -83,6 +83,8 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
   const parity = agencyPrice / businessUnit;
   const firstWinningCount = Math.floor(parity) + 1;
   const lineBallCount = Math.floor(parity);
+  // With a country's own prices Agency may never win inside its own size: then there is nothing to argue.
+  if (firstWinningCount > MAX_ACCOUNTS) return null;
 
   const businessTotal = businessUnit * accounts;
   const agencyWins = agencyPrice < businessTotal;

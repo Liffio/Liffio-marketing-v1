@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { headers } from 'next/headers';
-import { getCountryCodeFromHeaders } from '@/lib/pricing-region';
 import { getPricingContext } from '@/lib/pricing-region.server';
 import RegisterForm from './register-form';
-import { fetchMarketingPlansContext } from '@/lib/marketing-plans.server';
+import { getPlanPriceTable } from '@/lib/pricing-data';
+import { loadPricingData } from '@/lib/pricing-data.server';
 
 // robots.txt no longer disallows /register, so agentic browsers that honour it
 // (Claude-User among them) can reach sign-up. Indexing is still unwanted, so it
@@ -19,21 +18,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-// Read the raw Vercel geo header directly: getPricingContext() returns
-// countryCode: null for non-India regions which would leave the dropdown
-// blank for US, CA, UK etc. Reading the header directly gives us the
-// actual country code regardless of pricing region.
+// The visitor's country is only the starting value of the country field. What they pick there is
+// the country on the account, and the one whose price they pay.
 export default async function RegisterPage() {
-  const headerStore = await headers();
-  const countryCode = getCountryCodeFromHeaders(headerStore) ?? '';
-  // The plan banner's price must come from the pricing source for the
-  // visitor's region, never be hardcoded.
-  const { region } = await getPricingContext();
-  const { plans } = await fetchMarketingPlansContext(region);
+  const { countryCode } = await getPricingContext();
+  // Every country's prices, so the plan banner follows the country picked in the form.
+  const prices = getPlanPriceTable(await loadPricingData());
 
   return (
     <Suspense fallback={null}>
-      <RegisterForm defaultCountry={countryCode} plans={plans} />
+      <RegisterForm defaultCountry={countryCode ?? ''} prices={prices} />
     </Suspense>
   );
 }

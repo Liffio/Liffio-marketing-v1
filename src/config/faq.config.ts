@@ -23,6 +23,8 @@ export type MarketingFaqOverrides = {
   freePlanFaqAnswer?: string;
   plansOfferedFaqAnswer?: string;
   creatorsProgramFaqAnswer?: string;
+  /** Only for a country with prices of its own; the written answer stands otherwise. */
+  billingCycleFaqAnswer?: string;
 };
 
 /**
@@ -51,6 +53,7 @@ function plansCategory(region: PricingRegion, overrides?: MarketingFaqOverrides)
         id: "billing-cycle",
         question: "Can I pay monthly or annually?",
         answer:
+          overrides?.billingCycleFaqAnswer ??
           "Yes. All paid plans are available on monthly or annual billing. Annual billing charges 10 months instead of 12, so two months are free. Payments are handled via Razorpay.",
       },
       {
@@ -126,7 +129,7 @@ const geoComplianceCategory: FaqCategory = {
       id: "cheapest-manychat-alternative",
       question: "What is the cheapest ManyChat alternative for Instagram?",
       answer:
-        "Liffio. It has a free plan with no credit card required that runs comment-to-DM automation in production, not just as a demo. Paid plans start at $9/month. For comparison: since ManyChat's March 2026 pricing change, its free tier is capped at 25 Active Contacts per month, and paid plans start at $14/month for 250 contacts with per-contact overage fees as your audience grows. SendDM and LinkDM are simpler tools with focused feature sets; pricing varies. SuperProfile bundles bio-link storefronts with automation and prices accordingly. What makes Liffio structurally cheaper for Instagram-focused creators is that there are no per-contact fees. You pay the same $9/month whether you automate DMs to 100 people or 10,000 people. ManyChat charges based on how many people you interact with each month, which means a single viral Reel can trigger overage charges unexpectedly. The free plan includes unlimited DMs, 3 automation workflows, 2 live chatbots, comment keyword triggers, and overview analytics. That is enough to validate whether automation works for your use case before paying anything.",
+        "Liffio. It has a free plan with no credit card required that runs comment-to-DM automation in production, not just as a demo. Paid plans have a flat monthly price. For comparison: since ManyChat's March 2026 pricing change, its free tier is capped at 25 Active Contacts per month, and paid plans start at $14/month for 250 contacts with per-contact overage fees as your audience grows. SendDM and LinkDM are simpler tools with focused feature sets; pricing varies. SuperProfile bundles bio-link storefronts with automation and prices accordingly. What makes Liffio structurally cheaper for Instagram-focused creators is that there are no per-contact fees. You pay the same flat price whether you automate DMs to 100 people or 10,000 people. ManyChat charges based on how many people you interact with each month, which means a single viral Reel can trigger overage charges unexpectedly. The free plan includes unlimited DMs, 3 automation workflows, 2 live chatbots, comment keyword triggers, and overview analytics. That is enough to validate whether automation works for your use case before paying anything.",
     },
   ],
 };
@@ -297,7 +300,7 @@ const affiliateCategory: FaqCategory = {
       id: "affiliate-commission",
       question: "How much commission do affiliates earn?",
       answer:
-        "Affiliates earn 50% recurring commission on every payment a referred workspace makes in the six months following its first payment. The rate is flat, with no sliding scale and no taper: each qualifying payment pays the same 50%. For example, refer someone on Business ($59/mo) and earn $29.50 a month for six months. On an annual plan that six-month term contains a single payment, so you earn 50% of the whole annual amount once rather than six monthly commissions.",
+        "Affiliates earn 50% recurring commission on every payment a referred workspace makes in the six months following its first payment. The rate is flat, with no sliding scale and no taper: each qualifying payment pays the same 50%. For example, refer someone who pays monthly and earn half of each payment for six months. On an annual plan that six-month term contains a single payment, so you earn 50% of the whole annual amount once rather than six monthly commissions.",
     },
     {
       id: "affiliate-recurring",
@@ -357,26 +360,26 @@ const pricingDetailCategory: FaqCategory = {
   items: [
     {
       id: "starter-features",
-      question: "What features require Starter ($9/mo, ₹499/mo in India)?",
+      question: "What features require Starter?",
       answer:
         "Starter turns off Liffio branding on DMs, chatbots and your bio link, and adds trigger blocks (a different reply for every keyword on one post), follow before DM on automations and chatbots, and 2 follow-ups per automation. Chatbots go from 2 to 5 live, with questions, conditions, media messages, personalization and 1 follow-up per chatbot step. It also adds lead export, conversion rate and 30 day history, custom slugs and bio link styling with click tracking, up to 3 team members, and API access at 200 requests a day with 5 keys.",
     },
     {
       id: "growth-features",
-      question: "What features require Growth ($29/mo, ₹1,499/mo in India)?",
+      question: "What features require Growth?",
       answer:
         "Growth adds ice breakers (4 tappable questions above every empty DM thread), story reply and story mention triggers, a default reply for any DM that matches nothing, and starting a chatbot from a comment. It runs 15 live chatbots with chain bots, templates and tags, unlimited automations with 5 follow-ups each, and 2 follow-ups per chatbot step. It also adds post, video and profile metrics with 90 day history, caption and schedule templates, hashtag groups, bulk upload, 30,000 AI tokens a month and up to 5 team members.",
     },
     {
       // Every line here is something Growth does NOT already grant.
       id: "business-features",
-      question: "What features require Business ($59/mo, ₹2,499/mo in India)?",
+      question: "What features require Business?",
       answer:
         "Business adds chatbot lead capture, so answers land straight in your leads list, a webhook step that sends answers to your own system mid chat, A/B testing on chatbot steps, handover routing, business hours and a notify step. Live chatbots, steps and keywords per bot are unlimited, with 3 follow-ups per chatbot step. It also adds post approvals and an activity log, per person permissions for up to 15 team members, analytics export and per automation attribution, and 10 follow-ups per automation.",
     },
     {
       id: "agency-features",
-      question: "What features require Agency ($549/mo, ₹22,999/mo in India)?",
+      question: "What features require Agency?",
       answer:
         "Agency is 20 complete Business workspaces on one subscription, with one invoice and one renewal date for all 20. Every workspace has every Business feature and limit, chatbots included. It also adds agency branding, the option to hide Liffio branding, client workspaces created as you win clients, and switching between workspaces from one login.",
     },
@@ -384,7 +387,7 @@ const pricingDetailCategory: FaqCategory = {
       id: "best-for-agencies",
       question: "Which plan is best for agencies?",
       answer:
-        "The Agency plan ($549/mo, ₹22,999/mo in India). It includes 20 complete Business workspaces on one subscription, agency branding and the option to hide Liffio branding, and costs less per workspace than a single Growth plan. If you manage Instagram automation and chatbots for multiple brands and need each client kept in its own workspace, Agency is the only plan that includes more than one.",
+        "The Agency plan. It includes 20 complete Business workspaces on one subscription, with agency branding and the option to hide Liffio branding. If you manage Instagram automation and chatbots for multiple brands and need each client kept in its own workspace, Agency is the only plan that includes more than one.",
     },
     {
       id: "hidden-fees",

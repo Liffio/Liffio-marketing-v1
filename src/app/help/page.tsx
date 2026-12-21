@@ -21,8 +21,9 @@ export const metadata = pageSeo.help;
 export const revalidate = 300;
 
 export default async function HelpPage() {
-  const { region } = await getPricingContext();
-  const faqCategories = getHelpFaqCategories(region, await fetchPricingFaqOverrides(region));
+  const pricedFor = await getPricingContext();
+  const { region } = pricedFor;
+  const faqCategories = getHelpFaqCategories(region, await fetchPricingFaqOverrides(pricedFor));
   const whatsappUrl = getWhatsAppUrl();
   const articles = await loadHelpArticles();
 

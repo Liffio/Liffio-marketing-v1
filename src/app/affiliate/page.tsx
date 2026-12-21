@@ -18,11 +18,12 @@ export const metadata = pageSeo.affiliate;
 export const revalidate = 300;
 
 export default async function AffiliatePage() {
-  const { region } = await getPricingContext();
+  const pricedFor = await getPricingContext();
+  const { region } = pricedFor;
   // The page quotes commission against real plan prices, so it reads them from
   // the same catalogue /pricing does rather than from literals of its own.
-  const { plans } = await fetchMarketingPlansContext(region);
-  const faqCategories = getAffiliateFaqCategories(region, await fetchPricingFaqOverrides(region));
+  const { plans } = await fetchMarketingPlansContext(pricedFor);
+  const faqCategories = getAffiliateFaqCategories(region, await fetchPricingFaqOverrides(pricedFor));
 
   return (
     <>
