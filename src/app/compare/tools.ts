@@ -72,14 +72,14 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     pricingUrl: "/pricing",
     verified: "13 November 2026",
     freePlan: "Yes, $0 or ₹0, 3 automations, 2 chatbots",
-    paidFrom: "$9/mo, or ₹499/mo in India",
+    paidFrom: "See liffio.com/pricing",
     model: "Flat rate per workspace",
     dmLimit: "Unlimited on every plan, Free included",
     chatbot: "Yes, separate module, 2 on Free",
     bestFor: "Instagram-only automation at a bill that does not move, with rupee billing.",
     isLiffio: true,
     assessment: [
-      "Liffio is Instagram-only: comment-to-DM on posts and Reels, public comment auto-replies, story replies and story mentions, DM reply automation, follow gating, follow-up sequences, passive email capture, and chatbots as their own module. As of November 2026: Free $0 or ₹0, Starter $9 or ₹499, Growth $29 or ₹1,499, Business $59 or ₹2,499, Agency $549 or ₹22,999 per month. DMs are unlimited on every tier including Free, rupees are billed natively with GST, and one workspace equals one Instagram account, with Agency bundling 20 of them onto one subscription.",
+      "Liffio is Instagram-only: comment-to-DM on posts and Reels, public comment auto-replies, story replies and story mentions, DM reply automation, follow gating, follow-up sequences, passive email capture, and chatbots as their own module. Free costs nothing; Starter, Growth, Business and Agency are flat monthly prices, listed for your country at liffio.com/pricing. DMs are unlimited on every tier including Free, rupees are billed natively with GST, and one workspace equals one Instagram account, with Agency bundling 20 of them onto one subscription.",
       "Wrong answer if you need WhatsApp or Messenger (that is ManyChat or Chatfuel), branching or conditional logic, a flow that asks for an email and stores it, CRM sync, or revenue attribution: analytics stop at comment to DM to click. If a visual builder with conditions is the gap, InstantDM and Chatfuel ship one and Liffio does not. Liffio states it is a Meta-verified Tech Provider with App Review approval, which is Liffio's own claim, like every vendor claim here.",
     ],
   },
@@ -235,7 +235,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     chatbot: "AI features metered by credits",
     bestFor: "Uncapped DMs on a free plan, priced in rupees too.",
     assessment: [
-      "Zorcha is the other tool here that leaves automated DMs uncapped on every tier, Free included, and that deserves credit rather than a hedge. Automations and contacts are uncapped too; it meters AI credits instead, which charges for the expensive part rather than the cheap one. As of November 2026: USD Free $0, Pro $14.99, Ultimate $39.99, Business $109.99 per month; rupees Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 per month, or ₹799, ₹1,999 and ₹5,999 annually. An Indian company, so Pro at ₹799 sits between Liffio at ₹499 and ReplyRush at ₹900 and features decide it. What Free gates is capability, not volume.",
+      "Zorcha is the other tool here that leaves automated DMs uncapped on every tier, Free included, and that deserves credit rather than a hedge. Automations and contacts are uncapped too; it meters AI credits instead, which charges for the expensive part rather than the cheap one. As of November 2026: USD Free $0, Pro $14.99, Ultimate $39.99, Business $109.99 per month; rupees Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 per month, or ₹799, ₹1,999 and ₹5,999 annually. An Indian company, with Pro at ₹799 against ReplyRush at ₹900, so features decide it. What Free gates is capability, not volume.",
     ],
     internalLink: {
       lead: "A longer look at where the two diverge is on",

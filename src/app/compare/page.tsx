@@ -114,7 +114,7 @@ const WHO_SHOULD_PICK = [
   { reader: "Your volume is flat most months and spikes on launches", pick: "CreatorFlow, whose $5 per 1,000 DM packs beat a permanent tier upgrade." },
   { reader: "You have budget but no time to configure anything", pick: "Inro's Managed service from €249 per month. No other tool here sells the labour." },
   { reader: "You want a flow builder and AI agent cheap, and can pay yearly", pick: "InstantDM, whose monthly prices are not published at all." },
-  { reader: "You run Instagram only and bill in rupees", pick: "SendDM at ₹399, Liffio at ₹499 or ReplyRush at ₹900. SendDM is cheapest, Liffio adds chatbots and a GST invoice, ReplyRush is simpler and capped." },
+  { reader: "You run Instagram only and bill in rupees", pick: "SendDM at ₹399, ReplyRush at ₹900 or Liffio (price at liffio.com/pricing). SendDM is the cheapest of the three on annual billing, Liffio adds chatbots and a GST invoice, ReplyRush is simpler and capped." },
 ];
 
 const VERIFY_BEFORE_PAYING = [

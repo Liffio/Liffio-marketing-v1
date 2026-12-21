@@ -33,8 +33,8 @@
 //
 // ── Liffio's own facts (do not retype from memory) ──
 //
-// Prices come from pricing.config.ts: $0 / $9 / $29 / $59 / $549 and
-// ₹0 / ₹499 / ₹1,499 / ₹2,499 / ₹22,999. Chatbot tiering comes from
+// Our own prices are never typed here: they differ by country, so the copy
+// points to /pricing. Chatbot tiering comes from
 // src/data/pricing.json. Unlimited automated DMs on every plan, Free included, is
 // true and is the sharpest differentiator against every DM-metered rival, but it
 // is NOT one against Zorcha, which is also unlimited: the Zorcha entry says so
@@ -114,7 +114,7 @@ export type Comparison = {
 const LIFFIO_PRICING: CompetitorPricing = {
   name: "Liffio",
   free: true,
-  paidFrom: "₹499/month in India, $9/month internationally",
+  paidFrom: "See liffio.com/pricing",
   perContact: false,
   instagramOnly: true,
 };
@@ -273,7 +273,7 @@ export const COMPARISONS: Comparison[] = [
     },
     // Verified 2026-11-13 from https://www.replyrush.com/pricing
     pricingNote:
-      "ReplyRush is monthly only, with no annual option: Free at $0 or ₹0, Lite at $10 or ₹900, Boost at $25 or ₹2,100 and MAX at $100 or ₹8,400, all as of November 2026. What each step buys is mostly volume: 1,500, 7,500, 40,000 and 400,000 DMs a month, with 5, 20, 50 and 500 triggers and 30, 180, 180 and 365 days of retention. Liffio charges $9 for Starter, $29 for Growth, $59 for Business and $549 for Agency, or ₹499, ₹1,499, ₹2,499 and ₹22,999, and meters DMs on none of them. Read ReplyRush's current numbers for yourself at https://www.replyrush.com/pricing, since tier contents move.",
+      "ReplyRush is monthly only, with no annual option: Free at $0 or ₹0, Lite at $10 or ₹900, Boost at $25 or ₹2,100 and MAX at $100 or ₹8,400, all as of November 2026. What each step buys is mostly volume: 1,500, 7,500, 40,000 and 400,000 DMs a month, with 5, 20, 50 and 500 triggers and 30, 180, 180 and 365 days of retention. Liffio charges one flat price for each of Starter, Growth, Business and Agency, listed for your country at liffio.com/pricing, and meters DMs on none of them. Read ReplyRush's current numbers for yourself at https://www.replyrush.com/pricing, since tier contents move.",
     faq: [
       {
         question: "Does ReplyRush use the official Instagram API?",
@@ -293,7 +293,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Does Liffio charge in rupees the way ReplyRush does?",
         answer:
-          "Both publish rupee prices. ReplyRush lists ₹900, ₹2,100 and ₹8,400 for Lite, Boost and MAX as of November 2026. Liffio bills ₹499 for Starter, ₹1,499 for Growth, ₹2,499 for Business and ₹22,999 for Agency through Razorpay, and annual billing charges ten months instead of twelve. Whether ReplyRush issues GST invoices is not stated on its pricing page, so the comparison table leaves that unmarked rather than guessing.",
+          "Both publish rupee prices. ReplyRush lists ₹900, ₹2,100 and ₹8,400 for Lite, Boost and MAX as of November 2026. Liffio also bills in rupees through Razorpay, with the prices at liffio.com/pricing, and annual billing charges ten months instead of twelve. Whether ReplyRush issues GST invoices is not stated on its pricing page, so the comparison table leaves that unmarked rather than guessing.",
       },
     ],
   },
@@ -315,7 +315,7 @@ export const COMPARISONS: Comparison[] = [
     whyPoints: [
       {
         title: "Your bill does not track your comment count",
-        body: "LinkDM charges $19 a month for 25,000 DMs and $99 for 300,000, as of November 2026. Liffio's $9 Starter plan has no DM ceiling at all, so a post that outperforms costs nothing extra.",
+        body: "LinkDM charges $19 a month for 25,000 DMs and $99 for 300,000, as of November 2026. Liffio's Starter plan has no DM ceiling at all, so a post that outperforms costs nothing extra.",
       },
       {
         title: "A bio link page included, not declined",
@@ -357,7 +357,7 @@ export const COMPARISONS: Comparison[] = [
     },
     // Verified 2026-11-13 from https://www.linkdm.com/pricing
     pricingNote:
-      "LinkDM publishes Free at $0, Pro at $19 a month or $182 a year, and Platinum+ at $99 a month or $832 a year, with Partners and Enterprise quoted on request. Those are the figures as of November 2026. The tiers buy accounts and DM volume: 1 account and 1,000 DMs a month, then 3 accounts and 25,000, then 10 accounts and 300,000. Liffio's Starter is $9 a month or ₹499, Growth $29 or ₹1,499, Business $59 or ₹2,499 and Agency $549 or ₹22,999, with no DM ceiling on any of them and one Instagram account per workspace. Check LinkDM's own page at https://www.linkdm.com/pricing before you commit, because what sits inside each tier changes.",
+      "LinkDM publishes Free at $0, Pro at $19 a month or $182 a year, and Platinum+ at $99 a month or $832 a year, with Partners and Enterprise quoted on request. Those are the figures as of November 2026. The tiers buy accounts and DM volume: 1 account and 1,000 DMs a month, then 3 accounts and 25,000, then 10 accounts and 300,000. Liffio's prices for your country are at liffio.com/pricing, with no DM ceiling on any plan and one Instagram account per workspace. Check LinkDM's own page at https://www.linkdm.com/pricing before you commit, because what sits inside each tier changes.",
     faq: [
       {
         question: "Does LinkDM run on the official Instagram API?",
@@ -372,7 +372,7 @@ export const COMPARISONS: Comparison[] = [
       {
         question: "Is $19 a month for 25,000 DMs good value?",
         answer:
-          "It depends entirely on staying under 25,000. That is LinkDM's Pro allowance as of November 2026, against 1,000 a month on Free and 300,000 on Platinum+ at $99. Liffio's Starter is $9 a month with no allowance to run down, so the choice is $19 for a ceiling against $9 for none. In fairness, if you genuinely expect under a thousand DMs a month forever, LinkDM's free tier covers you and nothing here beats free.",
+          "It depends entirely on staying under 25,000. That is LinkDM's Pro allowance as of November 2026, against 1,000 a month on Free and 300,000 on Platinum+ at $99. Liffio's Starter has no allowance to run down, so the choice is $19 for a ceiling against a flat price for none. In fairness, if you genuinely expect under a thousand DMs a month forever, LinkDM's free tier covers you and nothing here beats free.",
       },
       {
         question: "How long does moving off LinkDM take?",
@@ -406,8 +406,8 @@ export const COMPARISONS: Comparison[] = [
         body: "SuperProfile's Starter is free forever with unlimited AutoDMs on Reels and posts, but one keyword per automation and 10 leads through lead magnets, and Stories, Lives, scheduling and AI replies need a paid plan. Liffio's free plan runs 2 live chatbots and the comment keyword trigger with no DM cap.",
       },
       {
-        title: "At the same rupee price, you are buying different things",
-        body: "SuperProfile's Creator plan settles at ₹499 a month, or $29 globally, after a promotional first month, as of November 2026. Liffio's Starter is ₹499 or $9. So in India the rupee figure is identical and the question is which product you actually want.",
+        title: "You are buying different things",
+        body: "SuperProfile's Creator plan settles at ₹499 a month, or $29 globally, after a promotional first month, as of November 2026. Liffio's prices are at liffio.com/pricing. Both are flat monthly plans, so the question is which product you actually want.",
       },
     ],
     tableRows: rows({
@@ -444,7 +444,7 @@ export const COMPARISONS: Comparison[] = [
     // Verified 2026-11-13 from https://superprofile.bio/in/pricing and
     // https://superprofile.bio/pricing
     pricingNote:
-      "SuperProfile's India list is a free-forever Starter, a Creator plan at ₹99 for the first month and ₹499 after that, and a Pro plan on a custom quote. Globally that is a free Starter, Creator at $4.99 for the first month and $29 a month after, and Pro by quote. All of those are as of November 2026, and annual prices are not listed on either page, so we could not verify them. Liffio's Starter is ₹499 or $9 a month, Growth ₹1,499 or $29, Business ₹2,499 or $59 and Agency ₹22,999 or $549. In rupees, SuperProfile's Creator and Liffio's Starter both land on ₹499, so price is not the deciding factor in India: product shape is. SuperProfile's current figures are at https://superprofile.bio/in/pricing.",
+      "SuperProfile's India list is a free-forever Starter, a Creator plan at ₹99 for the first month and ₹499 after that, and a Pro plan on a custom quote. Globally that is a free Starter, Creator at $4.99 for the first month and $29 a month after, and Pro by quote. All of those are as of November 2026, and annual prices are not listed on either page, so we could not verify them. Liffio's prices for Starter, Growth, Business and Agency are at liffio.com/pricing, for your country. In rupees, SuperProfile's Creator and Liffio's Starter both land on ₹499, so price is not the deciding factor in India: product shape is. SuperProfile's current figures are at https://superprofile.bio/in/pricing.",
     faq: [
       {
         question: "Does SuperProfile actually do comment-to-DM, or just storefronts?",
@@ -528,7 +528,7 @@ export const COMPARISONS: Comparison[] = [
     },
     // Verified 2026-11-13 from https://zorcha.com/pricing/ and https://zorcha.com/in/pricing/
     pricingNote:
-      "Zorcha prices monthly at $0, $14.99, $39.99 and $109.99 for Free, Pro, Ultimate and Business, or on annual billing at $9.99, $24.99 and $79.99 a month for the paid three. In rupees that is ₹0, ₹1,199, ₹2,999 and ₹8,999 monthly, and ₹799, ₹1,999 and ₹5,999 a month annually. All as of November 2026. DMs, automations and contacts are unlimited on every one of those tiers, so compare on the meters that do exist: AI FAQ counts, AI credits, and the digital product fee of 8% down to 1%. Liffio's equivalents are $9, $29, $59 and $549, or ₹499, ₹1,499, ₹2,499 and ₹22,999, with no AI credit pool and no cut of sales. Zorcha's current numbers are at https://zorcha.com/pricing/.",
+      "Zorcha prices monthly at $0, $14.99, $39.99 and $109.99 for Free, Pro, Ultimate and Business, or on annual billing at $9.99, $24.99 and $79.99 a month for the paid three. In rupees that is ₹0, ₹1,199, ₹2,999 and ₹8,999 monthly, and ₹799, ₹1,999 and ₹5,999 a month annually. All as of November 2026. DMs, automations and contacts are unlimited on every one of those tiers, so compare on the meters that do exist: AI FAQ counts, AI credits, and the digital product fee of 8% down to 1%. Liffio's prices are at liffio.com/pricing, with no AI credit pool and no cut of sales. Zorcha's current numbers are at https://zorcha.com/pricing/.",
     faq: [
       {
         question: "Does Zorcha really not limit DMs?",
@@ -565,7 +565,7 @@ export const COMPARISONS: Comparison[] = [
     whyIntro: [
       "Check where InstaChamp lives before you check anything else. instachamp.com is a dead domain that redirects to a GoDaddy for-sale parking page. The product now sits inside Customers.ai, the company formerly called MobileMonkey, branded InstaChamp by Customers.ai, and login still goes to app.mobilemonkey.com. Customers.ai files it under Other Products while the company's own focus has moved to ecommerce visitor identification.",
       "Then try to find out what it costs. The InstaChamp page shows Platinum at $19 a month and at $9.95 a month simultaneously, behind a rotating promotional banner, and customers.ai/pricing publishes no priced plans at all. So the honest statement is that InstaChamp pricing is not publicly listed as of November 2026, and neither of those two conflicting numbers is printed here as fact.",
-      "What is documented is the shape of the model: a promotional free tier with 250 contacts and 10 branding-free sends, then per-contact pricing plus metered sends, with overage at $5 per 1,000 sends and $10 per 500 contacts. Story mention replies and keyword triggers cap at 5 on VIP and are unlimited on Platinum. Liffio's model has neither a contact count nor a send meter: unlimited automated DMs on every plan, Free included, at $9, $29, $59 and $549, or ₹499, ₹1,499, ₹2,499 and ₹22,999.",
+      "What is documented is the shape of the model: a promotional free tier with 250 contacts and 10 branding-free sends, then per-contact pricing plus metered sends, with overage at $5 per 1,000 sends and $10 per 500 contacts. Story mention replies and keyword triggers cap at 5 on VIP and are unlimited on Platinum. Liffio's model has neither a contact count nor a send meter: unlimited automated DMs on every plan, Free included, at one flat price a month.",
     ],
     whyPoints: [
       {
@@ -617,7 +617,7 @@ export const COMPARISONS: Comparison[] = [
     },
     // Verified 2026-11-13 from https://customers.ai/instachamp and https://customers.ai/pricing
     pricingNote:
-      "InstaChamp pricing is not publicly listed as of November 2026. The customers.ai/instachamp page shows Platinum at both $19 a month and $9.95 a month at once behind a rotating weekly promotion, and customers.ai/pricing carries no priced plans, so neither figure is reported here as fact. What is stated is the structure: a promotional free tier of 250 contacts and 10 branding-free sends, then per-contact pricing with metered sends, overage at $5 per 1,000 sends and $10 per 500 contacts. Liffio's list is fixed and public: $0, $9, $29, $59 and $549 a month, or ₹0, ₹499, ₹1,499, ₹2,499 and ₹22,999, with unlimited automated DMs on all of them. If you need InstaChamp's real number, ask Customers.ai for it at https://customers.ai/instachamp, because the page will not tell you.",
+      "InstaChamp pricing is not publicly listed as of November 2026. The customers.ai/instachamp page shows Platinum at both $19 a month and $9.95 a month at once behind a rotating weekly promotion, and customers.ai/pricing carries no priced plans, so neither figure is reported here as fact. What is stated is the structure: a promotional free tier of 250 contacts and 10 branding-free sends, then per-contact pricing with metered sends, overage at $5 per 1,000 sends and $10 per 500 contacts. Liffio's list is fixed and public at liffio.com/pricing, with unlimited automated DMs on every plan. If you need InstaChamp's real number, ask Customers.ai for it at https://customers.ai/instachamp, because the page will not tell you.",
     faq: [
       {
         question: "Is InstaChamp still being sold?",

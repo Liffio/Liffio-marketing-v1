@@ -38,13 +38,13 @@ const faqCategories: FaqCategory[] = [
         id: "liffio-vs-senddm",
         question: "How does Liffio compare to SendDM?",
         answer:
-          "Both tools handle comment-to-DM automation on Instagram, both publish prices in rupees and dollars, and both lift the DM cap on their paid plans. So the dividing line is scope and billing, not DM volume. As of November 2026, SendDM's pricing page (https://senddm.ai/pricing) shows Creator at ₹399/month in India, or $9/month internationally, both on annual billing; Growth at ₹719 or $16; Scale at ₹1,439 or $31. Liffio's Starter is ₹499/month in India, or $9/month internationally. Only SendDM's Free plan is capped, at 300 automated DMs a month; its paid tiers are unlimited, as are all of Liffio's including Free. What actually differs: Liffio runs chatbots as their own module for full DM conversations, bills from an Indian entity with a GST invoice, and gives each Instagram account its own workspace, with 20 workspaces bundled into the Agency plan on one flat subscription. If you want chatbots and a GST invoice alongside comment-to-DM, Liffio is the more straightforward choice; if you only need comment triggers, the two are closer than the price tags suggest.",
+          "Both tools handle comment-to-DM automation on Instagram, both publish prices in rupees and dollars, and both lift the DM cap on their paid plans. So the dividing line is scope and billing, not DM volume. As of November 2026, SendDM's pricing page (https://senddm.ai/pricing) shows Creator at ₹399/month in India, or $9/month internationally, both on annual billing; Growth at ₹719 or $16; Scale at ₹1,439 or $31. For Liffio's Starter, the price for your country is at liffio.com/pricing. Only SendDM's Free plan is capped, at 300 automated DMs a month; its paid tiers are unlimited, as are all of Liffio's including Free. What actually differs: Liffio runs chatbots as their own module for full DM conversations, bills from an Indian entity with a GST invoice, and gives each Instagram account its own workspace, with 20 workspaces bundled into the Agency plan on one flat subscription. If you want chatbots and a GST invoice alongside comment-to-DM, Liffio is the more straightforward choice; if you only need comment triggers, the two are closer than the price tags suggest.",
       },
       {
         id: "senddm-free-plan",
         question: "Does SendDM have a free plan?",
         answer:
-          "Yes. As of November 2026, SendDM's free plan is ₹0 in India or $0 internationally, capped at 300 automated DMs a month, with 1 Instagram account, 3 message templates, basic keyword triggers, 1 conversation starter, 5 links in bio, 5 scheduled posts a month and 2 story mention replies (https://senddm.ai/pricing). Its cheapest paid tier is Creator at ₹399/month in India, or $9/month internationally, both on annual billing (₹499 or $11 month to month), and that tier lifts the DM cap entirely. Liffio's free plan includes comment-to-DM automation on posts and Reels, 2 live chatbots, a bio link page at bio.liffio.com and overview analytics. No credit card is required and there is no trial period that expires. The difference on the free tiers is the DM ceiling: Liffio sends unlimited automated DMs on every plan, Free included, so you can run a real automation on a real post before paying anything. Liffio's paid plans start at ₹499/month in India, or $9/month internationally.",
+          "Yes. As of November 2026, SendDM's free plan is ₹0 in India or $0 internationally, capped at 300 automated DMs a month, with 1 Instagram account, 3 message templates, basic keyword triggers, 1 conversation starter, 5 links in bio, 5 scheduled posts a month and 2 story mention replies (https://senddm.ai/pricing). Its cheapest paid tier is Creator at ₹399/month in India, or $9/month internationally, both on annual billing (₹499 or $11 month to month), and that tier lifts the DM cap entirely. Liffio's free plan includes comment-to-DM automation on posts and Reels, 2 live chatbots, a bio link page at bio.liffio.com and overview analytics. No credit card is required and there is no trial period that expires. The difference on the free tiers is the DM ceiling: Liffio sends unlimited automated DMs on every plan, Free included, so you can run a real automation on a real post before paying anything. For Liffio's paid plans, the price for your country is at liffio.com/pricing.",
       },
       {
         id: "switch-from-senddm",
@@ -146,7 +146,7 @@ const sendDmRows = [
 //   🚩 Payment rails and the invoicing entity are NOT stated on the page, so
 //   describe GST invoicing as not stated, never as absent.
 const competitorPricing = [
-  { name: "Liffio", free: true, paidFrom: "₹499/month in India, $9/month internationally", perContact: false, publicPricing: true },
+  { name: "Liffio", free: true, paidFrom: "See liffio.com/pricing", perContact: false, publicPricing: true },
   { name: "SendDM", free: true, paidFrom: "₹399/month in India, $9/month internationally (annual billing; ₹499 or $11 monthly)", perContact: false, publicPricing: true },
   // MANYCHAT, read from https://manychat.com/pricing, verified 2026-11-13 in a
   // real browser.
@@ -365,19 +365,18 @@ export default function SendDMAlternativePage() {
                 its own $9 international price.
               </p>
               <p>
-                The two $9 figures are also not the same deal, and the difference is not DM
+                The first paid plan of each is also not the same deal, and the difference is not DM
                 limits, because both tools send unlimited DMs on paid plans. Liffio&apos;s Starter
-                is $9/month, or ₹499/month in India, charged month to month. SendDM&apos;s $9 is
+                (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see the price</a>) can be charged month to month. SendDM&apos;s $9 is
                 the annual-billing rate on Creator, paid a year up front at $105.60; month to
-                month that tier is $11. What the Liffio plan adds at that price is chatbots as a
+                month that tier is $11. What the Liffio plan adds is chatbots as a
                 separate module, a workspace per Instagram account, and a GST invoice from an
                 Indian entity. What the SendDM plan adds is 5 connected accounts and 2,000 AI
                 credits a month.
               </p>
               <p>
-                Liffio charges a flat monthly rate: Free at $0 or ₹0, Starter $9 or ₹499, Growth
-                $29 or ₹1,499, Business $59 or ₹2,499, Agency $549 or ₹22,999, all as of November
-                2026. No per-contact charges. No usage-based tiers that kick in when a post goes
+                Liffio charges a flat monthly rate on Free, Starter, Growth, Business and Agency, and
+                <a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">the pricing page</a> shows it for your country. No per-contact charges. No usage-based tiers that kick in when a post goes
                 viral and your DM volume spikes. The same flat rate whether you send 200 DMs in a
                 month or 20,000.
               </p>
@@ -460,9 +459,8 @@ export default function SendDMAlternativePage() {
                   does not state which entity bills you or on what rails. Liffio charges in INR
                   through Razorpay from an Indian entity and issues a GST-compliant tax invoice,
                   which is what you need to claim input credit rather than treating the
-                  subscription as an import of service. Starter is ₹499/month incl. GST, or
-                  $9/month internationally. Business is ₹2,499/month incl. GST, or $59/month,
-                  and adds chatbot lead capture, the webhook step and unlimited live chatbots.
+                  subscription as an import of service. Rupee prices include GST, and <a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">the pricing page</a>
+                  shows the ones for your country. Business adds chatbot lead capture, the webhook step and unlimited live chatbots.
                   Every plan sends unlimited automated DMs, Free included.
                 </p>
               </div>
@@ -472,8 +470,7 @@ export default function SendDMAlternativePage() {
                   Agencies managing multiple client accounts
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
-                  Liffio's Agency plan is a flat ₹22,999/month incl. GST in India, or $549/month
-                  internationally, as of November 2026, and includes 20 workspaces on a single
+                  Liffio&apos;s Agency plan is one flat price (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see it for your country</a>) and includes 20 workspaces on a single
                   subscription: one Instagram account each, every workspace a full Business
                   workspace, one invoice and one renewal date. There is no per-account surcharge
                   within that allowance. The honest comparison: SendDM&apos;s Scale tier also
