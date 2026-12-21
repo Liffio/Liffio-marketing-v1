@@ -87,7 +87,28 @@ export function parseDisplayAmount(display: string | null | undefined): number |
 
 /** The leading currency symbol of a rendered price, for formatting derived figures. */
 export function currencySymbolOf(display: string): string {
-  return /^[^0-9]/.test(display) ? display[0] : "";
+  return /^[^0-9]*/.exec(display)?.[0] ?? "";
+}
+
+/**
+ * What paying yearly saves on this plan, in whole percent, or null when it has no yearly price.
+ * Worked out from the two prices the card shows, so it is right for a country with its own prices.
+ */
+export function annualSavingPercent(plan: Pick<PricingPlan, "monthly" | "annualTotal">): number | null {
+  const monthly = parseDisplayAmount(plan.monthly);
+  const yearly = parseDisplayAmount(plan.annualTotal);
+  if (!monthly || !yearly) return null;
+  const saving = Math.round((1 - yearly / (monthly * 12)) * 100);
+  return saving > 0 ? saving : null;
+}
+
+/** The saving over a whole row of plans: the most any plan saves, and whether every paid plan saves that. */
+export function annualSaving(
+  plans: ReadonlyArray<Pick<PricingPlan, "monthly" | "annualTotal">>,
+): { percent: number; everyPlan: boolean } | null {
+  const savings = plans.filter((p) => !isZeroPrice(p.monthly)).map(annualSavingPercent);
+  const percent = Math.max(0, ...savings.map((s) => s ?? 0));
+  return percent > 0 ? { percent, everyPlan: savings.every((s) => s === percent) } : null;
 }
 
 /** One matrix cell: the row's value for a plan id. `false` (a dash) when absent. */

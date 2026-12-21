@@ -31,8 +31,9 @@ export const metadata: Metadata = rootSeo;
 export const revalidate = 300;
 
 export default async function Home() {
-  const { region, countryCode } = await getPricingContext();
-  const { plans } = await fetchMarketingPlansContext(region);
+  const pricedFor = await getPricingContext();
+  const { region, countryCode } = pricedFor;
+  const { plans, currency } = await fetchMarketingPlansContext(pricedFor);
   const faqCategories = getHomepageFaqCategories();
 
   return (
@@ -81,7 +82,7 @@ export default async function Home() {
         {/* Hidden entirely, not emptied, when there is no usable pricing. */}
         {plans.length > 0 ? (
           <TrackSection name="pricing">
-            <PricingSection plans={plans} region={region} countryCode={countryCode} />
+            <PricingSection plans={plans} region={region} countryCode={countryCode} currency={currency} />
           </TrackSection>
         ) : null}
         <SeoDiscoverabilitySection />

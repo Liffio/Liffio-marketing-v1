@@ -20,8 +20,7 @@ import {
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { region } = await getPricingContext();
-  const { businessPlanValue: value } = await fetchMarketingPlansContext(region);
+  const { businessPlanValue: value } = await fetchMarketingPlansContext(await getPricingContext());
   // `value` is "$59/mo" in USD and "₹2,499/mo" in INR, so the India rendering
   // is 3 chars longer and used to truncate worse (158 chars USD / 161 INR).
   // "at no cost" -> "free" and "our full" -> "the" brings both variants under
@@ -36,9 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CreatorsProgramPage() {
-  const { region } = await getPricingContext();
-  const { businessPlanValue: businessValue } = await fetchMarketingPlansContext(region);
-  const faqCategories = getCreatorsFaqCategories(region, await fetchPricingFaqOverrides(region));
+  const pricedFor = await getPricingContext();
+  const { region } = pricedFor;
+  const { businessPlanValue: businessValue } = await fetchMarketingPlansContext(pricedFor);
+  const faqCategories = getCreatorsFaqCategories(region, await fetchPricingFaqOverrides(pricedFor));
 
   return (
     <>

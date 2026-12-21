@@ -32,6 +32,8 @@ export type PricingSchema = {
   perks: string[];
   /** Plan cards per region, `sortOrder` ascending. Only published tiers appear. */
   regions: Record<PricingRegionKey, RegionPricing>;
+  /** Countries with their own published price. Absent when there are none; older readers ignore it. */
+  countries?: CountryPricing[];
   /** The capability matrix on /pricing, rendered verbatim. */
   comparisonMatrix: ComparisonCategory[];
   /** Card copy per tier, keyed by `PlanCard.id`. Region-independent. */
@@ -76,6 +78,15 @@ export type PlanCard = {
   /** Workspaces one subscription includes. 1 everywhere except Agency (20). */
   workspacesIncluded: number;
 };
+
+/** The price fields of a card, for one country with a price of its own. */
+export type CardPrices = Pick<PlanCard, "monthly" | "annual" | "annualTotal" | "introPrice" | "introPriceLabel">;
+
+/**
+ * A country (never IN: that is `regions.india`) whose price differs from `regions.global`. A plan that
+ * isn't listed costs the global price there.
+ */
+export type CountryPricing = { country: string; currency: string; plans: Record<string, CardPrices> };
 
 export type PlanContent = {
   /** Who this tier is for, one sentence. */

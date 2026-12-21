@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import AppLink from "@/components/AppLink";
 import EditorialPlanCard from "@/components/pricing/EditorialPlanCard";
 import { CountryFlag } from "@/components/pricing/CountryFlag";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
-import type { PricingPlan } from "@/config/pricing.config";
+import { annualSaving, type PricingPlan } from "@/config/pricing.config";
 import { taxNoteForRegion } from "@/config/tax-copy";
 import { getPricingLocationLabel, type PricingRegion } from "@/lib/pricing-region";
 
@@ -68,12 +68,17 @@ export default function EditorialPlansGrid({
   plans,
   region,
   countryCode = null,
+  currency,
+  countryLine,
   showFooter = true,
   perks = [],
 }: {
   plans: PricingPlan[];
   region: PricingRegion;
   countryCode?: string | null;
+  currency?: string;
+  /** /pricing's own line about the country, in place of the small label. */
+  countryLine?: ReactNode;
   /** Trust signals in the footer row, from the published pricing (the server page passes them). */
   perks?: string[];
   /** The perks row and Creators link. Off on the homepage, which has its own CTA. */
@@ -91,15 +96,22 @@ export default function EditorialPlansGrid({
   const [localAnnual, setLocalAnnual] = useState(false);
   const annual = shared ? shared.annual : localAnnual;
   const setAnnual = shared ? shared.setAnnual : setLocalAnnual;
+  // Worked out from the prices on the cards: a country with its own can save more, less or nothing.
+  const saving = annualSaving(plans);
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
-        <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#EAE4DC] bg-white px-3 py-1 text-[12px] font-medium text-[#4A4350]">
-          <CountryFlag countryCode={countryCode} size={16} />
-          <span className="truncate">{getPricingLocationLabel(region, countryCode)}</span>
-        </span>
-      </div>
+      {countryLine ?? (
+        <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#EAE4DC] bg-white px-3 py-1 text-[12px] font-medium text-[#4A4350]">
+            <CountryFlag countryCode={countryCode} size={16} />
+            {/* The browser and the server can spell a country differently. */}
+            <span className="truncate" suppressHydrationWarning>
+              {getPricingLocationLabel(region, countryCode, currency)}
+            </span>
+          </span>
+        </div>
+      )}
 
       <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
         <Segment
@@ -111,12 +123,15 @@ export default function EditorialPlansGrid({
             { label: "Yearly", value: "y" },
           ]}
         />
-        <span
-          className="text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#F5184C]"
-          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
-        >
-          Save 17%
-        </span>
+        {saving ? (
+          <span
+            className="text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#F5184C]"
+            style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
+          >
+            Save {saving.everyPlan ? "" : "up to "}
+            {saving.percent}%
+          </span>
+        ) : null}
       </div>
 
       {/*
@@ -192,9 +207,13 @@ export default function EditorialPlansGrid({
           wording now comes from `tax-copy.ts` so both views state the Terms.
         */}
         <span>{taxNoteForRegion(region)}</span>
-        <span>
-          Annual billing is a flat 17% saving on every tier, roughly two months free.
-        </span>
+        {saving ? (
+          <span>
+            {saving.everyPlan
+              ? `Annual billing is a flat ${saving.percent}% saving on every tier${Math.round((saving.percent * 12) / 100) === 2 ? ", roughly two months free" : ""}.`
+              : `Annual billing saves up to ${saving.percent}%, depending on the plan.`}
+          </span>
+        ) : null}
       </div>
 
       {showFooter ? (

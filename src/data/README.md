@@ -36,6 +36,17 @@ types; change both together and bump `schemaVersion` on a breaking change. The
 site validates every document (`findPricingProblems` in `src/lib/pricing-data.ts`)
 before rendering it.
 
+## Prices by country
+
+The document may carry a `countries` block: countries with a price of their own, India
+aside (`regions.india`). `getPricingPlans(data, region, countryCode)` puts those prices
+on the global cards, so always pass the whole pricing context, never the region alone. A
+document without the block shows everybody the global price, as before. This file has
+none, so local development shows the global prices.
+
+The visitor's country is only a hint. What is paid follows the country picked at signup.
+`/pricing?country=CA` looks at another country's prices and stores nothing.
+
 ## If pricing is wrong
 
 - **A price or bullet is wrong:** fix the package in the admin panel (Packages).

@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import { FEATURE_SALE_TRACKING } from "@/config/feature-flags";
 import Footer from "@/components/Footer";
 import { PricingBottomCta } from "@/components/PricingPlansGrid";
+import { CountryPrices } from "@/components/pricing/CountryPrices";
 import EditorialPlansGrid from "@/components/pricing/EditorialPlansGrid";
 import PricingLadder from "@/components/pricing/PricingLadder";
 import PricingComparisonSection from "@/components/pricing/PricingComparisonSection";
@@ -12,17 +14,39 @@ import SectionHead from "@/components/pricing/SectionHead";
 import { BillingIntervalProvider } from "@/components/pricing/BillingInterval";
 import { SiteFaqSection } from "@/components/faq/SiteFaqSection";
 import { getPricingDetailedFaqCategories } from "@/config/faq.config";
+import { getCountryName, resolvePricingView } from "@/lib/pricing-region";
 import { getPricingContext } from "@/lib/pricing-region.server";
 import { fetchMarketingPlansContext, fetchPricingFaqOverrides } from "@/lib/marketing-plans.server";
 import { loadPricingData } from "@/lib/pricing-data.server";
-import { getComparisonColumns, getComparisonMatrix, getPricingPerks } from "@/lib/pricing-data";
+import { getComparisonColumns, getComparisonMatrix, getPricingPerks, getPricingPlans } from "@/lib/pricing-data";
 import { metaCopy } from "@/config/meta-copy";
-import { pageSeo } from "@/config/seo.config";
+import { isZeroPrice } from "@/config/pricing.config";
+import { pageSeo, pricingSeo } from "@/config/seo.config";
 import { BreadcrumbJsonLd, FaqPageJsonLd, SoftwareApplicationJsonLd } from "@/lib/seo/json-ld";
 import { TechBadge } from "@/components/TechBadge";
 import { SITE_URL } from "@/config/site.config";
 
-export const metadata = pageSeo.pricing;
+type PricingPageProps = { searchParams: Promise<{ country?: string | string[] }> };
+
+/** The country these prices are for: the visitor's, or the one asked for with `?country=`. */
+async function pricingView(searchParams: PricingPageProps["searchParams"]) {
+  const [{ countryCode }, { country }] = await Promise.all([getPricingContext(), searchParams]);
+  return resolvePricingView(countryCode, country);
+}
+
+/**
+ * The title names the lowest paid price, so it comes from the published pricing like every other
+ * price here. The canonical address is /pricing whatever `?country=` or campaign tag was used.
+ */
+export async function generateMetadata({ searchParams }: PricingPageProps): Promise<Metadata> {
+  const view = await pricingView(searchParams);
+  const pricing = await loadPricingData();
+  const from = (region: "global" | "india", country?: string | null) =>
+    getPricingPlans(pricing, region, country).find((p) => !isZeroPrice(p.monthly))?.monthly;
+  const dollars = from("global", view.countryCode);
+  const rupees = from("india");
+  return dollars && rupees ? pricingSeo(dollars, rupees) : pageSeo.pricing;
+}
 
 /**
  * Pricing is read through Next's data cache (src/lib/pricing-data.server.ts);
@@ -91,12 +115,13 @@ function PricingUnavailable() {
   );
 }
 
-export default async function PricingPage() {
-  const { region, countryCode } = await getPricingContext();
-  const { plans } = await fetchMarketingPlansContext(region);
+export default async function PricingPage({ searchParams }: PricingPageProps) {
+  const view = await pricingView(searchParams);
+  const { region, countryCode, visitorCountry, looking } = view;
+  const { plans, currency } = await fetchMarketingPlansContext(view);
   const pricing = await loadPricingData();
   const hasPricing = plans.length > 0;
-  const faqCategories = getPricingDetailedFaqCategories(region, await fetchPricingFaqOverrides(region));
+  const faqCategories = getPricingDetailedFaqCategories(region, await fetchPricingFaqOverrides(view));
 
   return (
     <>
@@ -180,6 +205,16 @@ export default async function PricingPage() {
                   region={region}
                   countryCode={countryCode}
                   perks={getPricingPerks(pricing)}
+                  countryLine={
+                    <CountryPrices
+                      countryCode={countryCode}
+                      countryName={countryCode && getCountryName(countryCode)}
+                      currency={currency}
+                      visitorCountry={visitorCountry}
+                      visitorCountryName={visitorCountry && getCountryName(visitorCountry)}
+                      looking={looking}
+                    />
+                  }
                 />
               </div>
 

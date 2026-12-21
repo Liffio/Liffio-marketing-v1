@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getCountryCodeFromHeaders, resolvePricingRegion } from "@/lib/pricing-region";
+import { knownCountryCode } from "@/lib/auth/country-codes";
+import { PRICING_COUNTRY_HEADER, getCountryCodeFromHeaders, resolvePricingRegion } from "@/lib/pricing-region";
 import { resolveConsentRequirement } from "@/lib/consent/regions";
 
 export const CONSENT_REQUIREMENT_HEADER = "x-consent-required";
@@ -13,6 +14,8 @@ export function proxy(request: NextRequest) {
   // This keeps responses cacheable: no Set-Cookie means Vercel edge cache can serve them.
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pricing-region", region);
+  // Always set, so a header of this name sent by the visitor never gets through.
+  requestHeaders.set(PRICING_COUNTRY_HEADER, knownCountryCode(country) ?? "");
 
   /*
     Whether this visitor has to be asked before a referral cookie is set.

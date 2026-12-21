@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  annualSavingPercent,
   currencySymbolOf,
   formatMoneyPrecise,
   isZeroPrice,
@@ -97,13 +98,15 @@ function priceSubline(plan: PricingPlan, annual: boolean): ReactNode {
     return `${perWorkspace} per workspace per month`;
   }
 
-  if (!plan.annualTotal) return null;
+  // No yearly price here: say so under the yearly toggle, where the headline is the monthly price.
+  if (!plan.annualTotal) return annual ? "Monthly billing only" : null;
+  const saving = annualSavingPercent(plan);
   // The headline number is already the per-month equivalent on annual, so the
   // subline states the figure it is NOT showing, the amount actually charged.
   // V4 could say "Effective $7.50/mo" because its headline was the yearly total.
   return annual
-    ? `Billed ${plan.annualTotal}/year · 17% saving`
-    : `Or ${plan.annualTotal}/year, a 17% saving`;
+    ? `Billed ${plan.annualTotal}/year${saving ? ` · ${saving}% saving` : ""}`
+    : `Or ${plan.annualTotal}/year${saving ? `, a ${saving}% saving` : ""}`;
 }
 
 export default function EditorialPlanCard({

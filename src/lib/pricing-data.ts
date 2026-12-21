@@ -19,11 +19,14 @@
  * being updated" state.
  * A typed price in this repo is a second source, and a second source drifts.
  */
-import type { PricingPlan } from "@/config/pricing.config";
+import { annualSaving, isZeroPrice, parseDisplayAmount, type PricingPlan } from "@/config/pricing.config";
+import { knownCountryCode } from "@/lib/auth/country-codes";
 import type { PricingRegion } from "@/lib/pricing-region";
 import {
   PRICING_SCHEMA_VERSION,
+  type CardPrices,
   type ComparisonCategory,
+  type CountryPricing,
   type FaqEntry,
   type PlanCard,
   type PlanContent,
@@ -81,6 +84,42 @@ function checkPlan(plan: unknown, where: string, problems: Problems) {
     problems.push(`${where}.cta: expected { text, url } strings`);
   } else if (!isAllowedCtaUrl(cta.url)) {
     problems.push(`${where}.cta.url: "${cta.url}" is not on liffio.com or app.liffio.com`);
+  }
+}
+
+/**
+ * One country's own prices. A bad entry refuses the whole file, on purpose: dropping it would show
+ * that country the global price, which is not what it pays. Refused, the last good file stays up.
+ */
+function checkCountry(entry: unknown, where: string, seen: Set<string>, problems: Problems) {
+  if (!isObject(entry) || !isObject(entry.plans)) {
+    problems.push(`${where}: expected { country, currency, plans }`);
+    return;
+  }
+  const { country, currency } = entry;
+  if (!isString(country) || knownCountryCode(country) !== country || country === "IN") {
+    problems.push(`${where}.country: expected a country code other than IN`);
+  } else if (seen.has(country)) {
+    problems.push(`${where}.country: ${country} is listed twice`);
+  } else {
+    seen.add(country);
+  }
+  if (!isString(currency) || !/^[A-Z]{3}$/.test(currency)) problems.push(`${where}.currency: expected a currency code`);
+  for (const [id, prices] of Object.entries(entry.plans)) {
+    const at = `${where}.plans.${id}`;
+    if (!isObject(prices)) {
+      problems.push(`${at}: not an object`);
+      continue;
+    }
+    for (const key of ["monthly", "annual"] as const) {
+      if (!isString(prices[key]) || !parseDisplayAmount(prices[key])) problems.push(`${at}.${key}: expected a price above zero`);
+    }
+    for (const key of ["annualTotal", "introPrice"] as const) {
+      if (prices[key] !== null && (!isString(prices[key]) || !parseDisplayAmount(prices[key]))) {
+        problems.push(`${at}.${key}: expected a price above zero or null`);
+      }
+    }
+    if (!isStringOrNull(prices.introPriceLabel)) problems.push(`${at}.introPriceLabel: expected a string or null`);
   }
 }
 
@@ -165,6 +204,15 @@ export function findPricingProblems(raw: unknown): string[] {
     }
   }
 
+  if (raw.countries !== undefined) {
+    if (!Array.isArray(raw.countries)) {
+      problems.push("countries: expected an array");
+    } else {
+      const seen = new Set<string>();
+      raw.countries.forEach((c, i) => checkCountry(c, `countries[${i}]`, seen, problems));
+    }
+  }
+
   if (!Array.isArray(raw.comparisonMatrix) || raw.comparisonMatrix.length === 0) {
     problems.push("comparisonMatrix: expected a non-empty array");
   } else {
@@ -220,8 +268,25 @@ export function stripEmphasis(feature: string): string {
 
 const byOrder = (a: PlanCard, b: PlanCard) => a.sortOrder - b.sortOrder;
 
-function regionCards(data: PricingData, region: PricingRegion): PlanCard[] {
-  return [...(data?.regions[region]?.plans ?? [])].sort(byOrder);
+/** The country's entry, when it has prices of its own. India's are `regions.india`. */
+function countryPricing(data: PricingData, countryCode: string | null | undefined): CountryPricing | null {
+  return (countryCode && data?.countries?.find((c) => c.country === countryCode)) || null;
+}
+
+/**
+ * The cards for a region, with a country's own prices in place of the global ones. The five price
+ * fields are replaced together, so a country without a yearly price never keeps the global one.
+ */
+function regionCards(data: PricingData, region: PricingRegion, countryCode?: string | null): PlanCard[] {
+  const own = region === "global" ? countryPricing(data, countryCode) : null;
+  return (data?.regions[region]?.plans ?? [])
+    .map((card) => {
+      const prices: CardPrices | undefined = own?.plans[card.id];
+      if (!prices) return card;
+      const { monthly, annual, annualTotal, introPrice, introPriceLabel } = prices;
+      return { ...card, monthly, annual, annualTotal, introPrice, introPriceLabel };
+    })
+    .sort(byOrder);
 }
 
 /**
@@ -237,9 +302,16 @@ function planFeatureList(content: PlanContent | null) {
 
 // ── Getters ──────────────────────────────────────────────────────────────────
 
-/** The plan cards for one region, in display order. [] when there is no usable pricing. */
-export function getPricingPlans(data: PricingData, region: PricingRegion): PricingPlan[] {
-  return regionCards(data, region).map((card) => ({
+/**
+ * The plan cards for one region, in display order, at `countryCode`'s own prices when it has any.
+ * [] when there is no usable pricing.
+ */
+export function getPricingPlans(
+  data: PricingData,
+  region: PricingRegion,
+  countryCode?: string | null,
+): PricingPlan[] {
+  return regionCards(data, region, countryCode).map((card) => ({
     id: card.id,
     name: card.name,
     monthly: card.monthly,
@@ -291,14 +363,113 @@ export function getComparisonColumns(data: PricingData): ComparisonColumn[] {
   }));
 }
 
-/** The price-bearing FAQ answers for one region. */
-export function getPricingFaqs(data: PricingData, region: PricingRegion): FaqEntry[] {
-  return data?.faqs[region] ?? [];
+/** The currency a visitor is shown, "USD" or "INR" today. */
+export function getPricingCurrency(data: PricingData, region: PricingRegion, countryCode?: string | null): string {
+  if (region === "india") return "INR";
+  return countryPricing(data, countryCode)?.currency ?? "USD";
+}
+
+/** The countries with a price of their own, for structured data. */
+export function getCountryPricing(data: PricingData): CountryPricing[] {
+  return data?.countries ?? [];
+}
+
+/** How the publisher writes a plan's price into a sentence, "$9/mo or $7.50/mo billed annually". */
+const priceInWords = (p: Pick<PlanCard, "monthly" | "annual">) =>
+  p.annual !== p.monthly ? `${p.monthly}/mo or ${p.annual}/mo billed annually` : `${p.monthly}/mo`;
+
+/**
+ * The price-bearing FAQ answers for one region. The publisher writes them with the global prices, so
+ * a country with its own gets them swapped in. An answer that still quotes a price the country doesn't
+ * pay is left out: no answer beats a wrong one.
+ */
+export function getPricingFaqs(data: PricingData, region: PricingRegion, countryCode?: string | null): FaqEntry[] {
+  const faqs = data?.faqs[region] ?? [];
+  const own = region === "global" ? countryPricing(data, countryCode) : null;
+  if (!own) return faqs;
+  const swaps = regionCards(data, region).flatMap((card) => {
+    const prices = own.plans[card.id];
+    return prices ? [{ card, prices }] : [];
+  });
+  return faqs.flatMap((faq) => {
+    let answer = faq.a;
+    let rest = faq.a;
+    const swap = (from: string, to: string) => {
+      answer = answer.replaceAll(from, () => to);
+      rest = rest.replaceAll(from, "");
+    };
+    for (const { card, prices } of swaps) {
+      swap(`${card.name} (${priceInWords(card)}`, `${card.name} (${priceInWords(prices)}`);
+      swap(`${card.name} plan (${card.monthly}/mo`, `${card.name} plan (${prices.monthly}/mo`);
+    }
+    const quotes = (price: string | null) =>
+      price !== null && new RegExp(`${price.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|[.,]\\d)`).test(rest);
+    const stale = swaps.some(({ card }) => [card.monthly, card.annual, card.annualTotal].some(quotes));
+    return stale ? [] : [{ ...faq, a: answer }];
+  });
 }
 
 /** One FAQ answer by id ("plans-offered"), or null. */
-export function getPricingFaqAnswer(data: PricingData, region: PricingRegion, id: string): string | null {
-  return getPricingFaqs(data, region).find((faq) => faq.id === id)?.a ?? null;
+export function getPricingFaqAnswer(
+  data: PricingData,
+  region: PricingRegion,
+  id: string,
+  countryCode?: string | null,
+): string | null {
+  return getPricingFaqs(data, region, countryCode).find((faq) => faq.id === id)?.a ?? null;
+}
+
+/**
+ * "Can I pay monthly or annually?" for a country with its own prices, where the site's usual "10
+ * months instead of 12" may not hold. null for everybody else: the usual answer stands.
+ */
+export function getBillingCycleAnswer(
+  data: PricingData,
+  region: PricingRegion,
+  countryCode?: string | null,
+): string | null {
+  if (region !== "global" || !countryPricing(data, countryCode)) return null;
+  const paid = getPricingPlans(data, region, countryCode).filter((p) => !isZeroPrice(p.monthly));
+  const yearly = paid.filter((p) => p.annualTotal);
+  if (yearly.length === 0) return "Paid plans are billed monthly. Payments are handled via Razorpay.";
+  const saving = annualSaving(paid);
+  const saves = saving ? `, and saves ${saving.everyPlan ? "" : "up to "}${saving.percent}%` : "";
+  return yearly.length === paid.length
+    ? `Yes. All paid plans are available on monthly or annual billing. Annual billing is one payment a year${saves}. Payments are handled via Razorpay.`
+    : `All paid plans can be billed monthly. Annual billing is available on ${yearly.map((p) => p.name).join(", ")}: one payment a year${saves}. Payments are handled via Razorpay.`;
+}
+
+/** Plan id to name and monthly price, per country: what a form needs to quote the picked country. */
+export type PlanPriceTable = {
+  regions: Record<PricingRegion, Record<string, { name: string; monthly: string }>>;
+  countries: Record<string, Record<string, string>>;
+};
+
+export function getPlanPriceTable(data: PricingData): PlanPriceTable {
+  const names = (region: PricingRegion) =>
+    Object.fromEntries(regionCards(data, region).map((c) => [c.id, { name: c.name, monthly: c.monthly }]));
+  return {
+    regions: { global: names("global"), india: names("india") },
+    countries: Object.fromEntries(
+      getCountryPricing(data).map((c) => [
+        c.country,
+        Object.fromEntries(Object.entries(c.plans).map(([id, prices]) => [id, prices.monthly])),
+      ]),
+    ),
+  };
+}
+
+/** One plan in one country, by name in any case. null when it isn't sold there. */
+export function planInCountry(
+  table: PlanPriceTable,
+  planName: string,
+  countryCode: string,
+): { name: string; monthly: string } | null {
+  const plans = table.regions[countryCode === "IN" ? "india" : "global"];
+  const hit = Object.entries(plans).find(([, p]) => p.name.toUpperCase() === planName.toUpperCase());
+  if (!hit) return null;
+  const [id, plan] = hit;
+  return { name: plan.name, monthly: table.countries[countryCode]?.[id] ?? plan.monthly };
 }
 
 /** Trust signals under the plan grid. */

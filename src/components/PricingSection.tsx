@@ -20,9 +20,10 @@ type PricingSectionProps = {
   plans: PricingPlan[];
   region: PricingRegion;
   countryCode?: string | null;
+  currency?: string;
 };
 
-export default function PricingSection({ plans, region, countryCode = null }: PricingSectionProps) {
+export default function PricingSection({ plans, region, countryCode = null, currency }: PricingSectionProps) {
   return (
     <section id="pricing" className="section-py relative overflow-hidden bg-[#FBF9F5]">
       <div
@@ -53,6 +54,7 @@ export default function PricingSection({ plans, region, countryCode = null }: Pr
           plans={plans}
           region={region}
           countryCode={countryCode}
+          currency={currency}
           showFooter={false}
         />
 

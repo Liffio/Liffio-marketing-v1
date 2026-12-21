@@ -3,7 +3,7 @@ import { SITE_URL, siteConfig } from "@/config/site.config";
 import { FEATURE_WELCOME_DM } from "@/config/feature-flags";
 import { USD_TAX_NOTE } from "@/config/tax-copy";
 import { isZeroPrice, parseDisplayAmount } from "@/config/pricing.config";
-import { getPricingPlans, type PricingData } from "@/lib/pricing-data";
+import { getCountryPricing, getPricingPlans, type PricingData } from "@/lib/pricing-data";
 import { loadPricingData } from "@/lib/pricing-data.server";
 
 function JsonLdScript({ data }: { data: object | object[] }) {
@@ -195,13 +195,31 @@ const OFFER_CURRENCIES = [
   { code: "INR", region: "india", taxIncluded: true, taxNote: "Price includes GST." },
 ] as const;
 
+/**
+ * A country with prices of its own gets its own Offers, named by `eligibleRegion`, and the general
+ * Offer says it isn't for that country. Every reader still gets the same data.
+ */
 function pricingOffers(pricing: PricingData) {
-  return OFFER_CURRENCIES.flatMap(({ code, region, taxIncluded, taxNote }) =>
-    getPricingPlans(pricing, region).flatMap((plan) => {
+  const ownPrices = getCountryPricing(pricing);
+  const ladders = [
+    ...OFFER_CURRENCIES.map((ladder) => ({ ...ladder, country: null })),
+    ...ownPrices.map((c) => ({
+      code: c.currency,
+      region: "global" as const,
+      taxIncluded: false,
+      taxNote: USD_TAX_NOTE,
+      country: c,
+    })),
+  ];
+  return ladders.flatMap(({ code, region, taxIncluded, taxNote, country }) =>
+    getPricingPlans(pricing, region, country?.country).flatMap((plan) => {
+      if (country && !country.plans[plan.id]) return [];
+      const elsewhere =
+        region === "global" && !country ? ownPrices.filter((c) => c.plans[plan.id]).map((c) => c.country) : [];
       const amount = parseDisplayAmount(plan.monthly);
       if (amount === null) return [];
       // "9.00" in dollars, "499" in rupees, as schema.org prices were before.
-      const price = amount === 0 ? "0" : code === "USD" ? amount.toFixed(2) : String(amount);
+      const price = amount === 0 ? "0" : code === "INR" ? String(amount) : amount.toFixed(2);
       const free = isZeroPrice(plan.monthly);
       const describe = OFFER_DESCRIPTIONS[plan.id];
       const base = describe
@@ -213,6 +231,8 @@ function pricingOffers(pricing: PricingData) {
           name: plan.name,
           price,
           priceCurrency: code,
+          ...(country ? { eligibleRegion: country.country } : {}),
+          ...(elsewhere.length > 0 ? { ineligibleRegion: elsewhere } : {}),
           // A provisional tier is shown but cannot be bought. An Offer with no
           // availability reads as purchasable, which is right for every other tier.
           ...(plan.provisional ? { availability: "https://schema.org/OutOfStock" } : {}),
