@@ -200,3 +200,22 @@ test("Umami never receives a code, in url or referrer, after ? or #", () => {
     for (const code of CODES) assert.ok(!text.includes(code), `${code} leaked from ${url}`);
   }
 });
+
+/*
+  Signing in for a connected app (Claude, ChatGPT): /oauth/consent?request=<id> rides inside
+  `redirect`, on the login, sign-up and email pages. Any other redirect stays as it was.
+*/
+test("a connected app's request id never reaches Umami, and the recorder stays off", () => {
+  const back = encodeURIComponent("/oauth/consent?request=lfr_secret");
+  for (const path of ["login", "register", "confirm-email", "complete-signup"]) {
+    const url = `https://liffio.com/${path}?redirect=${back}&utm_source=ig`;
+    const { hook, appended } = run(url);
+    const out = hook("event", { url, referrer: url });
+    assert.equal(out.url, `https://liffio.com/${path}?utm_source=ig`);
+    assert.equal(out.referrer, `https://liffio.com/${path}?utm_source=ig`);
+    assert.equal(appended.length, 0);
+  }
+  const other = run("https://liffio.com/login?redirect=%2Fbio-link");
+  assert.equal(other.hook("event", { url: "https://liffio.com/login?redirect=%2Fbio-link" }).url, "https://liffio.com/login?redirect=%2Fbio-link");
+  assert.equal(other.appended.length, 1);
+});

@@ -35,6 +35,10 @@ export const umamiPrivacyScript = (websiteId: string) => `(function(){
   // so both are dropped from the query and from the fragment, on any path; anything else in the
   // fragment is left alone.
   var DROP_ANYWHERE = ["t", "code"];
+  // Signing in for a connected app (Claude, ChatGPT): the app's request id rides inside redirect.
+  function forConsent(params) {
+    return /^\\/oauth\\/consent(\\/|\\?|$)/i.test(params.get("redirect") || "");
+  }
   function hashParams(hash) {
     var raw = hash.charAt(0) === "#" ? hash.slice(1) : hash;
     return raw.indexOf("=") === -1 ? null : new URLSearchParams(raw);
@@ -54,6 +58,10 @@ export const umamiPrivacyScript = (websiteId: string) => `(function(){
             url.searchParams.delete(DROP_PARAMS[i]);
             changed = true;
           }
+        }
+        if (forConsent(url.searchParams)) {
+          url.searchParams.delete("redirect");
+          changed = true;
         }
         var hp = hashParams(url.hash);
         for (var k = 0; k < DROP_ANYWHERE.length; k++) {
@@ -92,6 +100,7 @@ export const umamiPrivacyScript = (websiteId: string) => `(function(){
   try {
     var params = new URLSearchParams(location.search);
     for (var j = 0; j < DROP_PARAMS.length; j++) if (params.has(DROP_PARAMS[j])) carriesDropped = true;
+    if (forConsent(params)) carriesDropped = true;
     var landingHash = hashParams(location.hash || "");
     for (var m = 0; m < DROP_ANYWHERE.length; m++) {
       if (params.has(DROP_ANYWHERE[m]) || (landingHash && landingHash.has(DROP_ANYWHERE[m]))) carriesDropped = true;
