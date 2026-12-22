@@ -250,8 +250,7 @@ test("the register form keeps what was typed for a refresh, never the password",
   assert.deepEqual(readRegisterDraft(), {});
 });
 
-test('connect gates read in plain words, the same as the app (22.4c, 22.4o)', async () => {
-  const { problemForReason } = await import('../src/lib/onboarding/connect-errors.ts');
+test('connect gates read in plain words, the same as the app (22.4c, 22.4o)', () => {
   assert.equal(problemForReason('platform_paused').title, 'New connections are paused');
   assert.equal(problemForReason('platform_not_open').title, 'Not available yet');
   assert.match(problemForReason('platform_limit').text, /no room for another platform/);
