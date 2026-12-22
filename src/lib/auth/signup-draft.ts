@@ -40,6 +40,43 @@ export function clearSignupDraft(): void {
   }
 }
 
+/**
+ * The register form's own copy: the email and the step 2 fields, never the password. A refresh
+ * goes back to step 1, where only the password has to be typed again.
+ */
+export type RegisterDraft = SignupDraft & { email: string };
+const REGISTER_KEY = 'liffio:register-form';
+
+export function saveRegisterDraft(draft: RegisterDraft): void {
+  try {
+    // Field by field: nothing else that rides along on the object is kept.
+    const kept = Object.fromEntries([...FIELDS, 'email' as const].map((f) => [f, draft[f]]));
+    sessionStorage.setItem(REGISTER_KEY, JSON.stringify(kept));
+  } catch {
+    /* storage blocked: a refresh starts over */
+  }
+}
+
+export function readRegisterDraft(): Partial<RegisterDraft> {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(REGISTER_KEY) ?? 'null') as Record<string, unknown> | null;
+    if (!raw || typeof raw !== 'object') return {};
+    return Object.fromEntries(
+      [...FIELDS, 'email' as const].filter((f) => typeof raw[f] === 'string').map((f) => [f, raw[f]]),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function clearRegisterDraft(): void {
+  try {
+    sessionStorage.removeItem(REGISTER_KEY);
+  } catch {
+    /* nothing kept */
+  }
+}
+
 /** "Nina de Souza" is Nina and de Souza. One word leaves the last name for them to add. */
 export function splitName(name: string): { firstName: string; lastName: string } {
   const [firstName = '', ...rest] = name.trim().split(/\s+/);

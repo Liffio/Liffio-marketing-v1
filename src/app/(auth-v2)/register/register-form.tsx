@@ -17,6 +17,7 @@ import { holdFromSearch, isHoldId, partnerClaimPath, rememberPendingHold } from 
 import { holdCode, NOT_APPLIED, type AppliedCode } from './have-a-code';
 import { DetailsFields, detailsProblems, EMPTY_DETAILS, withoutFixed, type Details, type DetailsErrors } from './details-fields';
 import { forgetPendingPlan, rememberPendingPlan } from '@/lib/auth/pending-plan';
+import { clearRegisterDraft, readRegisterDraft, saveRegisterDraft } from '@/lib/auth/signup-draft';
 import { useHydrated } from '@/lib/auth/use-hydrated';
 import { isKnownCountryCode } from '@/lib/auth/countries';
 import { planInCountry, type PlanPriceTable } from '@/lib/pricing-data';
@@ -114,6 +115,8 @@ export default function RegisterForm({
   const [error, setError] = useState('');
   const [partnerCode, setPartnerCode] = useState<AppliedCode>({ status: 'empty' });
   const [partnerCodeError, setPartnerCodeError] = useState<string | null>(null);
+  /** True once the copy kept for a refresh has been read back: saving starts only then. */
+  const draftRead = useRef(false);
   const mounted = useHydrated();
   // Already carrying a perk from a claim page: the code row would only offer a second one.
   const carriesHold = holdFromSearch(params) !== null;
@@ -148,11 +151,22 @@ export default function RegisterForm({
     */
     const captured = urlRef ? readReferralCodeFromSearch(`?ref=${encodeURIComponent(urlRef)}`) : null;
     const stored = captured ?? getStoredReferralCode();
-    if (stored) {
-      setDetails((d) => ({ ...d, referralCode: stored }));
-    }
+    // What they typed before a refresh, without the password. A code from the link wins.
+    const { email: draftEmail, partnerCode: draftCode, ...draft } = readRegisterDraft();
+    if (draftEmail) setEmail(draftEmail);
+    if (draftCode) setPartnerCode({ status: 'pending', code: draftCode });
+    const known = (v: string | undefined) => (v ? { country: isKnownCountryCode(v) ? v : '' } : {});
+    setDetails((d) => ({ ...d, ...draft, ...known(draft.country), ...(stored ? { referralCode: stored } : {}) }));
+    draftRead.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!draftRead.current) return;
+    const { firstName, lastName, country, referralCode: ref } = details;
+    const code = partnerCode.status === 'empty' ? '' : partnerCode.code;
+    saveRegisterDraft({ email, firstName, lastName, country, referralCode: ref, partnerCode: code });
+  }, [email, details, partnerCode]);
 
   useEffect(() => {
     function onPageHide() {
@@ -272,6 +286,7 @@ export default function RegisterForm({
         attribution: attributionForSignup(),
       });
       clearStoredReferralCode();
+      clearRegisterDraft();
       authStore.setSession({ accessToken: result.accessToken });
       const authMe = await getAuthMe({ token: result.accessToken });
       authStore.setAuthMe(authMe);
@@ -507,6 +522,7 @@ export default function RegisterForm({
                   ? undefined
                   : {
                       error: partnerCodeError,
+                      initial: partnerCode.status === 'pending' ? partnerCode.code : undefined,
                       onChange: (c) => {
                         setPartnerCode(c);
                         setPartnerCodeError(null);

@@ -239,3 +239,13 @@ test("the starting points come in every order, five of them, and each keyword st
     assert.ok(t.demoCaption.includes(t.displayKeyword));
   }
 });
+
+test("the register form keeps what was typed for a refresh, never the password", async () => {
+  const { saveRegisterDraft, readRegisterDraft, clearRegisterDraft } = await import("@/lib/auth/signup-draft");
+  const draft = { email: "nina@company.com", firstName: "Nina", lastName: "Shah", country: "IN", referralCode: "", partnerCode: "" };
+  saveRegisterDraft({ ...draft, password: "Sunrise2026" } as typeof draft);
+  assert.deepEqual(readRegisterDraft(), draft);
+  assert.doesNotMatch(g.sessionStorage.getItem("liffio:register-form") ?? "", /Sunrise/);
+  clearRegisterDraft();
+  assert.deepEqual(readRegisterDraft(), {});
+});
