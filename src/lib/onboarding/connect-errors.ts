@@ -41,6 +41,19 @@ const IG_ERRORS: Record<string, ConnectProblem> = {
     title: 'Almost there.',
     text: "Instagram said yes, but we couldn't save it. Connect once more.",
   },
+  // Connect gates (22.4o), same words as the app's instagram-connect-error.ts.
+  platform_paused: {
+    title: 'New connections are paused',
+    text: 'New connections are paused for now. Try again later.',
+  },
+  platform_not_open: {
+    title: 'Not available yet',
+    text: "Connecting this platform isn't available yet.",
+  },
+  platform_limit: {
+    title: 'No room for another platform',
+    text: 'Your plan has no room for another platform. Disconnect one or upgrade.',
+  },
   invalid_platform_app: OUR_SIDE,
   redirect_uri_mismatch: OUR_SIDE,
 };
