@@ -1,20 +1,22 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { AuthStoryPanel } from './AuthStoryPanel';
+import { AuthStoryPanel, type Beat, type Story } from './AuthStoryPanel';
 
 /**
- * The two-column shell shared by register, confirm-email and login
- * (`auth-design-reference.html`). Onboarding, forgot-password and
- * complete-signup keep the old `(auth)/layout.tsx` card shell untouched.
+ * The two-column shell shared by register, confirm-email, login, complete-signup and onboarding
+ * (`auth-design-reference.html`). Only forgot-password keeps the old `(auth)/layout.tsx` card.
  */
 export function AuthShell({
   topRight,
   storyHeadline,
+  story,
   glow,
   children,
 }: {
   topRight: ReactNode;
   storyHeadline: string;
+  /** The page's own story in the panel, instead of the sample one. */
+  story?: { story: Story; beat: Beat };
   glow?: 'err' | 'ok';
   children: ReactNode;
 }) {
@@ -43,7 +45,7 @@ export function AuthShell({
           </div>
         </div>
 
-        <AuthStoryPanel headline={storyHeadline} />
+        <AuthStoryPanel {...(story ?? { headline: storyHeadline })} />
       </div>
     </div>
   );

@@ -130,7 +130,7 @@ const faqCategories: FaqCategory[] = [
         id: "is-comment-to-dm-free",
         question: "Can I do comment-to-DM for free?",
         answer:
-          "Yes. Liffio's free plan includes comment keyword triggers on feed posts and Reels, public comment auto-replies, and unlimited automated DMs, with no credit card and no trial expiry. The free plan runs 3 automation workflows at a time, which covers one keyword each on three posts. Paid plans start at $9 a month (Rs.499 in India) and raise that to 50 workflows, then unlimited from Growth up.",
+          "Yes. Liffio's free plan includes comment keyword triggers on feed posts and Reels, public comment auto-replies, and unlimited automated DMs, with no credit card and no trial expiry. The free plan runs 3 automation workflows at a time, which covers one keyword each on three posts. Paid plans raise that to 50 workflows on Starter, then unlimited from Growth up. The price for your country is at liffio.com/pricing.",
       },
       {
         id: "does-it-work-on-reels",
@@ -745,9 +745,12 @@ export default function InstagramCommentToDmPage() {
                 the free plan.
               </p>
               <p>
-                Paid plans start at $9 a month, or Rs.499 with native INR billing and GST-friendly
-                invoices through Razorpay. The free plan is not a trial: it has no expiry and asks
-                for no card.
+                Starter is the first paid plan.{" "}
+                <a href="/pricing" className="text-[#b20d8f] font-semibold hover:underline">
+                  See the price in your country
+                </a>
+                . In India it is billed in rupees, with GST-friendly invoices through Razorpay. The
+                free plan is not a trial: it has no expiry and asks for no card.
               </p>
               <p>
                 Unlimited DMs on a free plan is unusual enough to be worth checking against whatever

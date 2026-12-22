@@ -44,7 +44,7 @@ const faqCategories: FaqCategory[] = [
         id: "liffio-vs-chatfuel",
         question: "How does Liffio compare to Chatfuel for Instagram?",
         answer:
-          "Chatfuel is a multi-platform chatbot builder that supports Instagram, Facebook Messenger, WhatsApp, and Telegram. Liffio is built specifically for Instagram. Chatfuel does cover the Instagram triggers you would expect: its pricing page lists comment-to-DM from a keyword in a comment, from a story reply, or from any comment, and says Reels are covered. The real difference is the shape of the bill. As of November 2026, chatfuel.com/pricing has no free plan, only a free trial, and its cheapest tier is Business S at US$18/month billed yearly or US$20/month billed monthly, for one business, with usage credits metered on top for AI replies, WhatsApp templates and lead events. Liffio's paid plans start at $9/month flat, with unlimited automated DMs on every plan, Free included, and the free plan is a plan rather than a trial.",
+          "Chatfuel is a multi-platform chatbot builder that supports Instagram, Facebook Messenger, WhatsApp, and Telegram. Liffio is built specifically for Instagram. Chatfuel does cover the Instagram triggers you would expect: its pricing page lists comment-to-DM from a keyword in a comment, from a story reply, or from any comment, and says Reels are covered. The real difference is the shape of the bill. As of November 2026, chatfuel.com/pricing has no free plan, only a free trial, and its cheapest tier is Business S at US$18/month billed yearly or US$20/month billed monthly, for one business, with usage credits metered on top for AI replies, WhatsApp templates and lead events. Liffio's paid plans are one flat price a month, with unlimited automated DMs on every plan, Free included, and the free plan is a plan rather than a trial. The price for your country is at liffio.com/pricing.",
       },
       {
         id: "chatfuel-instagram-dms",
@@ -56,7 +56,7 @@ const faqCategories: FaqCategory[] = [
         id: "chatfuel-pricing-2026",
         question: "How does Chatfuel's pricing work in 2026?",
         answer:
-          "As of November 2026, chatfuel.com/pricing prices per bot and then meters usage on top. There are two ladders. Business covers one business and runs from US$18/month billed yearly (US$216 for the year) or US$20/month billed monthly, through US$40.50, US$81 and US$153 yearly per month, to US$366.67. Agency starts at US$90/month billed yearly (US$1,080 for the year) or US$100 monthly and covers 3 companies, with Agency M and above covering unlimited companies. Each tier includes a usage balance, from US$20 of credits on Business S to US$500 on Business XXL, and Chatfuel states that unused credits do not roll over. AI replies, WhatsApp templates and lead events reported to Meta all draw down that balance, Meta's own WhatsApp fees are billed separately from the same wallet, and setup through Coworker is a one-time US$10. No contact cap is stated. Liffio's paid plans start at $9/month flat with unlimited automated DMs on every plan, Free included, and no metered credits to top up.",
+          "As of November 2026, chatfuel.com/pricing prices per bot and then meters usage on top. There are two ladders. Business covers one business and runs from US$18/month billed yearly (US$216 for the year) or US$20/month billed monthly, through US$40.50, US$81 and US$153 yearly per month, to US$366.67. Agency starts at US$90/month billed yearly (US$1,080 for the year) or US$100 monthly and covers 3 companies, with Agency M and above covering unlimited companies. Each tier includes a usage balance, from US$20 of credits on Business S to US$500 on Business XXL, and Chatfuel states that unused credits do not roll over. AI replies, WhatsApp templates and lead events reported to Meta all draw down that balance, Meta's own WhatsApp fees are billed separately from the same wallet, and setup through Coworker is a one-time US$10. No contact cap is stated. Liffio's paid plans are one flat price a month with unlimited automated DMs on every plan, Free included, and no metered credits to top up.",
       },
       {
         id: "chatfuel-free-plan",
@@ -153,9 +153,7 @@ const chatfuelRows = [
 //   Business XXL's yearly figure is inconsistent with the stated 10% discount,
 //   so it may be a page error.
 //
-// Liffio's own figures come from src/config/pricing.config.ts: Free $0 / ₹0,
-// Starter $9 / ₹499, Growth $29 / ₹1,499, Business $59 / ₹2,499, Agency
-// $549 / ₹22,999. Do not retype them from memory when they move.
+// Liffio's own prices are never typed here: they differ by country, see /pricing.
 const competitorPricing: {
   name: string;
   free: boolean | string;
@@ -164,7 +162,7 @@ const competitorPricing: {
   instagramOnly: boolean;
   source: string | null;
 }[] = [
-  { name: "Liffio", free: true, paidFrom: "$9/month", model: "Flat rate", instagramOnly: true, source: null },
+  { name: "Liffio", free: true, paidFrom: "See liffio.com/pricing", model: "Flat rate", instagramOnly: true, source: null },
   {
     name: "Chatfuel",
     free: false,
@@ -278,7 +276,7 @@ export default function ChatfuelAlternativePage() {
                 US$18/month billed yearly (US$20 monthly), as of November 2026
               </a>
               , with usage credits metered on top. Liffio is built for Instagram only, has a
-              free plan rather than a trial, and paid plans start at $9/month flat.
+              free plan rather than a trial, and paid plans are one flat price a month.
             </p>
             <p className="mt-4 text-sm text-gray-500">Last updated: November 2026</p>
             <div className="mt-8 flex flex-wrap gap-4 justify-center">
@@ -344,13 +342,13 @@ export default function ChatfuelAlternativePage() {
                 </a>
                 , or US$20/month billed monthly, with US$20 of usage credits included and
                 more to buy once those run out. Liffio&apos;s
-                Starter is $9/month flat, and Liffio&apos;s free plan covers real
+                Starter is one flat price a month, and Liffio&apos;s free plan covers real
                 comment-to-DM automations before paying anything.
               </p>
               <ul className="mt-4 space-y-2 list-none">
                 <li className="flex gap-3">
                   <span className="text-[#f5184c] font-bold mt-0.5">→</span>
-                  <span><strong className="text-gray-900">Metered usage on top of the plan:</strong> Chatfuel&apos;s plan price buys the bot, and AI replies, WhatsApp templates and lead events are metered against a credit balance that does not roll over, with Meta&apos;s WhatsApp fees billed separately from the same wallet (as of November 2026). Liffio starts at $9/month flat, with no per-DM, per-contact, or usage fees.</span>
+                  <span><strong className="text-gray-900">Metered usage on top of the plan:</strong> Chatfuel&apos;s plan price buys the bot, and AI replies, WhatsApp templates and lead events are metered against a credit balance that does not roll over, with Meta&apos;s WhatsApp fees billed separately from the same wallet (as of November 2026). Liffio is one flat price a month, with no per-DM, per-contact, or usage fees.</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="text-[#f5184c] font-bold mt-0.5">→</span>
@@ -457,11 +455,12 @@ export default function ChatfuelAlternativePage() {
                 trial.
               </p>
               <p>
-                Liffio&apos;s Starter plan is $9/month flat, with unlimited DMs, unlimited chatbot
+                Liffio&apos;s Starter plan is one flat price a month (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see it for your country</a>),
+                with unlimited DMs, unlimited chatbot
                 conversations, no quota, and 5 live chatbots with questions, conditions and media.
-                Growth at $29/month adds ice breakers, story reply and story mention triggers, and
-                15 live chatbots. Business at $59/month adds chatbot lead capture, the webhook step
-                and unlimited live chatbots. Agency at $549/month bundles 20 workspaces, one
+                Growth adds ice breakers, story reply and story mention triggers, and
+                15 live chatbots. Business adds chatbot lead capture, the webhook step
+                and unlimited live chatbots. Agency bundles 20 workspaces, one
                 Instagram account each, into a single subscription. All plans include INR pricing
                 for Indian users through Razorpay.
               </p>
@@ -495,9 +494,8 @@ export default function ChatfuelAlternativePage() {
                 in India, or $9/month internationally, both on annual billing (₹499 or $11 month
                 to month). Its paid tiers carry unlimited DMs. So in this table Chatfuel and
                 ManyChat are the dollar-only options, while SendDM and Liffio both publish rupee
-                prices. Liffio&apos;s rupee card runs Free ₹0, Starter ₹499/month, Growth
-                ₹1,499/month, Business ₹2,499/month and Agency ₹22,999/month incl. GST, against
-                $0, $9, $29, $59 and $549 internationally.
+                prices. Liffio&apos;s rupee prices include GST, and <a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">the pricing page</a>
+                shows the ones for your country.
               </p>
             </div>
           </div>
@@ -576,8 +574,7 @@ export default function ChatfuelAlternativePage() {
                   rupees is handling the conversion itself. And the agency ladder starts at
                   US$90/month billed yearly, US$100 monthly, covering 3 companies, with
                   unlimited companies from Agency M at US$202.50/month yearly.
-                  Liffio&apos;s Agency plan, ₹22,999/month incl. GST in India or $549/month
-                  internationally as of November 2026, includes 20 workspaces, one Instagram
+                  Liffio&apos;s Agency plan (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see the price</a>) includes 20 workspaces, one Instagram
                   account each, on a single subscription, with INR invoices via Razorpay from an
                   Indian entity. For agencies billing clients in INR who have been absorbing the
                   currency conversion cost on a dollar subscription, switching to Liffio removes

@@ -4,20 +4,13 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { authStore } from '@/lib/auth/store';
-import { verifyEmailCode, resendEmailVerification, getAuthMe, appHandoffUrl } from '@/lib/auth/api';
+import { verifyEmailCode, resendEmailVerification, getAuthMe } from '@/lib/auth/api';
+import { forgetPendingPlan } from '@/lib/auth/pending-plan';
+import { stepAfterSignup } from '@/lib/auth/signup-steps';
 import { MailIcon, OtpInput, type OtpState } from '@/lib/auth/ui';
 import { useHydrated } from '@/lib/auth/use-hydrated';
 import { AuthShell } from '@/components/auth-v2/AuthShell';
-import { pendingHold, takeHandoffRedirect } from '@/lib/partner-claim';
-
-// PRO is retired: non-public in `packages`, hidden in `plan_catalog`, and not
-// sold by any path, so it can never legitimately be a pending plan.
-//
-// ⚠️ GROWTH is deliberately NOT added here yet. It belongs, but the Free card's
-// CTA is `?plan=STARTER` (see planSignupUrl in pricing.config), so this list
-// cannot be widened to the real set of paid tiers until Free stops signing up
-// as STARTER, otherwise every Free signup gets routed to checkout.
-const PAID_PLANS = ['BUSINESS', 'AGENCY'];
+import { takeHandoffRedirect } from '@/lib/partner-claim';
 
 function SuccessScreen() {
   return (
@@ -120,32 +113,18 @@ function ConfirmEmailPageInner() {
     return () => clearTimeout(t);
   }, [resendIn]);
 
-  async function handleVerified() {
-    const { accessToken, isOnboarded } = authStore.getState();
+  function handleVerified() {
+    const { accessToken } = authStore.getState();
     if (!accessToken) return;
-    const pendingPlan = localStorage.getItem('pending_plan');
-    // A partner perk hold outranks a plan picked on the pricing page: the perk is the free version
-    // of the same plan, and checkout is still one click away from it.
-    if (pendingHold()) {
-      if (pendingPlan) localStorage.removeItem('pending_plan');
-      if (!isOnboarded) {
-        router.replace('/onboarding');
-        return;
-      }
-      window.location.href = appHandoffUrl(accessToken, takeHandoffRedirect(redirectPath));
+    const next = stepAfterSignup({ ...authStore.getState(), emailVerified: true }, accessToken, redirectPath);
+    forgetPendingPlan();
+    if (next.kind === 'site') {
+      router.replace(next.path);
       return;
     }
-    if (pendingPlan && PAID_PLANS.includes(pendingPlan)) {
-      localStorage.removeItem('pending_plan');
-      window.location.href = appHandoffUrl(accessToken, `/checkout?plan=${pendingPlan}`);
-      return;
-    }
-    if (pendingPlan) localStorage.removeItem('pending_plan');
-    if (!isOnboarded) {
-      router.replace('/onboarding');
-      return;
-    }
-    window.location.href = appHandoffUrl(accessToken, takeHandoffRedirect(redirectPath));
+    // The perk's hold leaves with them: the app keeps its own copy.
+    takeHandoffRedirect(redirectPath);
+    window.location.href = next.url;
   }
 
   async function sendCode(userTriggered = false) {

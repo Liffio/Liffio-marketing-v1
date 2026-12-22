@@ -561,33 +561,6 @@ export function getFeaturesFaqCategories(): FaqCategory[] {
   ];
 }
 
-export function getPricingFaqCategories(
-  region: PricingRegion,
-  overrides?: MarketingFaqOverrides,
-): FaqCategory[] {
-  return [
-    plansCategory(region, overrides),
-    {
-      id: "pricing-overview",
-      label: "Pricing",
-      items: [
-        {
-          id: "how-much",
-          question: "How much does Liffio cost?",
-          answer:
-            "Liffio has five plans: Free ($0/mo), Starter ($9/mo), Growth ($29/mo), Business ($59/mo), and Agency ($549/mo). Every plan connects one Instagram account per workspace, includes chatbots, and sends unlimited automated DMs, Free included. Annual billing charges 10 months instead of 12, so two months are free.",
-        },
-        {
-          id: "india-pricing",
-          question: "Does Liffio support Indian pricing?",
-          answer:
-            "Yes. Liffio auto-detects your country and shows INR pricing for India and USD pricing elsewhere. Every plan, in either currency, is billed via Razorpay.",
-        },
-      ],
-    },
-  ];
-}
-
 export function getCreatorsFaqCategories(
   region: PricingRegion,
   overrides?: MarketingFaqOverrides,

@@ -7,6 +7,8 @@ export type AuthUser = {
   name: string;
   email: string;
   country?: string | null;
+  /** Null until they picked the country their prices come from. */
+  displayCurrency?: string | null;
 };
 
 export type AuthorizationModule = {

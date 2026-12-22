@@ -2,9 +2,8 @@ import type { ReactNode } from 'react';
 import Logo from '@/components/Logo';
 import { authPageMetadata } from '@/lib/auth/metadata';
 
-// `robots` used to be the only field set here. None of the routes in this
-// group (onboarding, forgot-password, complete-signup) exports metadata of
-// its own (all are client components), so Next.js's shallow per-field merge
+// `robots` used to be the only field set here. The route in this
+// group (forgot-password) exports no metadata of its own, so Next.js's shallow per-field merge
 // hands every unset field down from the ROOT layout, which spreads `rootSeo`
 // (src/config/seo.config.ts). Noindexed auth screens therefore served the
 // homepage's title, description, `alternates.canonical` (resolving to "/"),
@@ -12,7 +11,7 @@ import { authPageMetadata } from '@/lib/auth/metadata';
 // card) and twitter card.
 //
 // `authPageMetadata` (shared with the (auth-v2) layout, which covers
-// register, login and confirm-email) replaces the two fields that describe
+// every other sign-up and sign-in screen) replaces the two fields that describe
 // the page itself; one pair covers the whole group. Canonical and the
 // openGraph/twitter block are still inherited from root and still describe
 // the homepage, deliberately left alone here, since `robots: 'noindex'`

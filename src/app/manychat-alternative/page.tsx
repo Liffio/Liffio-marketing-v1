@@ -57,7 +57,7 @@ const faqCategories: FaqCategory[] = [
         id: "free-trial",
         question: "Does Liffio have a free trial?",
         answer:
-          "Liffio has a free plan, not a time-limited free trial. There is no credit card required and no trial period that expires. The free plan includes unlimited DMs, comment keyword triggers on posts and Reels, public comment auto-replies, 2 live chatbots, a bio link page at bio.liffio.com, and overview analytics. It is intended to run in production, not as a demo that locks you out after 14 days. It connects one Instagram account, the same as every workspace on any tier. If you outgrow the free plan's 3 automations, paid plans start at $9/month and add more automations and chatbots.",
+          "Liffio has a free plan, not a time-limited free trial. There is no credit card required and no trial period that expires. The free plan includes unlimited DMs, comment keyword triggers on posts and Reels, public comment auto-replies, 2 live chatbots, a bio link page at bio.liffio.com, and overview analytics. It is intended to run in production, not as a demo that locks you out after 14 days. It connects one Instagram account, the same as every workspace on any tier. If you outgrow the free plan's 3 automations, paid plans add more automations and chatbots, and the price for your country is at liffio.com/pricing.",
       },
       {
         id: "manychat-flows-switch",
@@ -87,7 +87,7 @@ const competitorPricing: {
 }[] = [
   // Liffio's own figures come from src/config/pricing.config.ts. Never retype
   // them from memory. Both rate cards are real, so both are shown.
-  { name: "Liffio", free: true, startingPrice: "₹0 / $0 per month", paidFrom: "₹499/month in India, $9/month internationally", perContact: false, instagramOnly: true },
+  { name: "Liffio", free: true, startingPrice: "₹0 / $0 per month", paidFrom: "See liffio.com/pricing", perContact: false, instagramOnly: true },
   // MANYCHAT, read from https://manychat.com/pricing, verified 2026-11-13 in a
   // real browser.
   // 🚩 manychat.com blocks automated fetching: a domain-wide Cloudflare bot
@@ -322,9 +322,8 @@ export default function ManyChatAlternativePage() {
                 on the $14 plan are small numbers for anyone running comment-to-DM on a Reel that
                 performs, because every person who comments your keyword is a contact. Clear the
                 cap and the bill starts moving with your reach, which is the wrong way round for
-                a creator. Watch the $29 collision too, because the two plans are not the same
-                deal: ManyChat Pro at $29/month caps at 2,500 active contacts with overage
-                beyond, while Liffio Growth at $29/month, or ₹1,499/month in India, has no
+                a creator. Compare the ceiling as well as the price: ManyChat Pro at $29/month caps at 2,500 active
+                contacts with overage beyond, while Liffio Growth (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see the price</a>) has no
                 contact ceiling at all. No Liffio plan meters DMs or contacts, Free included.
               </p>
               <p>
@@ -337,8 +336,7 @@ export default function ManyChatAlternativePage() {
               </p>
               <p>
                 Liffio charges a flat monthly rate regardless of how many automated DMs you send or
-                how many contacts you accumulate. The Starter plan, $9/month internationally or
-                ₹499/month in India as of November 2026, covers unlimited DMs whether you are
+                how many contacts you accumulate. The Starter plan (<a href="/pricing" className="font-semibold text-[#b20d8f] hover:underline">see the price for your country</a>) covers unlimited DMs whether you are
                 sending to 500 people or 50,000. That predictability matters when
                 you are scaling a launch campaign and cannot afford a surprise overage charge.
               </p>

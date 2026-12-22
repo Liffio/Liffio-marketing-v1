@@ -2,23 +2,63 @@
 
 import { useState } from 'react';
 import { API_BASE } from '@/lib/auth/api';
-import { BOX_ERRORS, codeInput, codeOutcome, codeReady, CODE_INPUT_MAX, lookupCode } from '@/lib/partner-claim';
+import {
+  BOX_ERRORS,
+  checkClaim,
+  codeInput,
+  codeOutcome,
+  codeReady,
+  CODE_INPUT_MAX,
+  lookupCode,
+  rememberPendingHold,
+} from '@/lib/partner-claim';
 
 /**
  * What the sign-up form needs from the row: nothing typed, a found code (with the partner to
  * /check it against on Create account), or a typed code that hasn't been applied.
  */
-export type AppliedCode = { status: 'empty' } | { status: 'pending' } | { status: 'found'; slug: string; code: string };
+export type AppliedCode = { status: 'empty' } | { status: 'pending'; code: string } | { status: 'found'; slug: string; code: string };
+
+export const NOT_APPLIED = 'Press Apply to use this code, or clear it to sign up without one.';
+
+/**
+ * Holds an applied code for this signup, exactly as Claim on /claim/<slug> does, and remembers the
+ * hold for the way to the app. `error` is ready to show under the field.
+ */
+export async function holdCode(found: { slug: string; code: string }): Promise<{ holdId: string } | { error: string }> {
+  try {
+    const checked = await checkClaim(API_BASE, found.slug, { code: found.code });
+    if (checked.state === 'valid' && checked.holdId) {
+      rememberPendingHold(new URLSearchParams({ hold: checked.holdId }));
+      return { holdId: checked.holdId };
+    }
+    const out = codeOutcome(checked, null);
+    if (out.kind === 'box') return { error: `${out.message} Remove it to sign up without one.` };
+    if (out.kind === 'notice') return { error: `${out.notice.title}. Remove the code to sign up without it.` };
+  } catch (err) {
+    if (err instanceof Error && err.message === 'rate_limited') return { error: BOX_ERRORS.tooMany };
+  }
+  return { error: `${BOX_ERRORS.failed} Or remove it to sign up without one.` };
+}
 
 /*
   "Have a code?" on liffio.com/register (partner rewards SPEC 9.5, designs/claim-redeem.html). The
   same public lookup and rate limit as /redeem. Apply only looks the code up; the 30-minute hold
-  is made on Create account (register-form.tsx), then rides the same pending-hold path a
+  is made on Create account (`holdCode`), then rides the same pending-hold path a
   /claim/<slug> code does: ?redirect= to confirm-email, sessionStorage through onboarding and the
   Instagram connect, then the app's /partner-claim attach route.
 */
-export function HaveACode({ onChange, error }: { onChange: (c: AppliedCode) => void; error: string | null }) {
-  const [value, setValue] = useState('');
+export function HaveACode({
+  onChange,
+  error,
+  initial = '',
+}: {
+  onChange: (c: AppliedCode) => void;
+  error: string | null;
+  /** Typed before a refresh: it still has to be applied. */
+  initial?: string;
+}) {
+  const [value, setValue] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [found, setFound] = useState<string | null>(null);
@@ -77,7 +117,7 @@ export function HaveACode({ onChange, error }: { onChange: (c: AppliedCode) => v
             const v = codeInput(e.target.value);
             setValue(v);
             setMessage(null);
-            onChange(v ? { status: 'pending' } : { status: 'empty' });
+            onChange(v ? { status: 'pending', code: v } : { status: 'empty' });
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {

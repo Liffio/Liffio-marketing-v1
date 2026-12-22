@@ -163,7 +163,11 @@ export default async function Home() {
                 <a href="/is-instagram-dm-automation-safe" className="font-semibold text-[#f5184c] underline decoration-[#ffc2cf] underline-offset-4 transition-colors hover:text-[#b20d8f] hover:decoration-[#f5184c]">
                   Meta&apos;s permitted use guidelines
                 </a>
-                . Pricing starts at $0 and scales to $549 per month for{" "}
+                . The free plan has no expiry, the{" "}
+                <a href="/pricing" className="font-semibold text-[#f5184c] underline decoration-[#ffc2cf] underline-offset-4 transition-colors hover:text-[#b20d8f] hover:decoration-[#f5184c]">
+                  paid plans
+                </a>{" "}
+                go up to one for{" "}
                 <a href="/instagram-automation-for-agencies" className="font-semibold text-[#f5184c] underline decoration-[#ffc2cf] underline-offset-4 transition-colors hover:text-[#b20d8f] hover:decoration-[#f5184c]">
                   agencies managing multiple accounts
                 </a>
