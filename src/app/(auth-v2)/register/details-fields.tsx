@@ -99,7 +99,7 @@ export function DetailsFields({
             id="fn"
             autoComplete="given-name"
             placeholder="Alex"
-            maxLength={80}
+            maxLength={60}
             className={`a2-input${badName(value.firstName)}`}
             value={value.firstName}
             onFocus={onStart}
@@ -112,7 +112,7 @@ export function DetailsFields({
             id="ln"
             autoComplete="family-name"
             placeholder="Morgan"
-            maxLength={80}
+            maxLength={60}
             className={`a2-input${badName(value.lastName)}`}
             value={value.lastName}
             onFocus={onStart}
