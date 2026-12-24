@@ -136,7 +136,9 @@ test("annual is ten months charged, never a 20% discount", () => {
     for (const plan of getPricingPlans(DATA, region)) {
       if (isZeroPrice(plan.monthly)) continue;
       const monthly = Number(plan.monthly.replace(/[^0-9.]/g, ""));
-      const annual = Number(plan.annual.replace(/[^0-9.]/g, ""));
+      // The yearly price as set (annualTotal); `annual` is the card's per-month figure (AG.9a exception).
+      if (!plan.annualTotal) continue;
+      const annual = Number(plan.annualTotal.replace(/[^0-9.]/g, ""));
 
       // The yearly price covers at least ten months.
       assert.ok(annual >= monthly * 10, `${plan.name} annual under-quotes the yearly charge`);

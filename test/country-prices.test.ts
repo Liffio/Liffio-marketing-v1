@@ -52,7 +52,8 @@ test("a file without the block gives every country exactly what it gave before",
 test("a country with its own price gets it whole; the plans it doesn't list stay global", () => {
   assert.deepEqual(findPricingProblems(NEW), []);
   const { monthly, annual, annualTotal } = plan(NEW, "CA", "starter");
-  assert.deepEqual([monthly, annual, annualTotal], ["$7", "$70", "$70"]);
+  // AG.9a card rule: the big number is the per-month figure (70 / 12 = 5.833 -> 5.84 rounded up); the exact yearly price stays $70.
+  assert.deepEqual([monthly, annual, annualTotal], ["$7", "$5.84", "$70"]);
   assert.deepEqual(plan(NEW, "CA", "growth"), plan(OLD, null, "growth"));
   // Not sold yearly there: the global yearly price must not shine through.
   assert.equal(plan(NEW, "CA", "business").annualTotal, null);

@@ -56,7 +56,7 @@ test("agency: the per-workspace line uses the monthly price only, on both toggle
   const agency = plan({ id: "agency10", name: "Agency 10", monthly: "$249.99", annual: "$208.34", annualTotal: "$2,499.99", workspacesIncluded: 10 });
   for (const annual of [false, true]) {
     const lines = priceSublines(agency, annual);
-    assert.equal(lines[0], "$25.00 per workspace per month"); // 249.99 / 10 = 24.999
+    assert.equal(lines[0], "$25 per workspace per month"); // 24999 / 10 = 2499.9 -> 2500 half up, shown whole (P5 money rule)
     assert.ok(lines.some((l) => l.includes("$2,499.99")), "the exact yearly price is on the card");
   }
 });
