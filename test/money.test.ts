@@ -114,6 +114,9 @@ const CASES = {
     ["999999999999.99", "INR", 99999999999999],
     ["1.005", "INR", null], // more decimals than paise: refused, never rounded
     ["10.5", "JPY", null],
+    ["1499", "CLP", 1499], // CLP and UGX have no decimals, like JPY
+    ["10.5", "CLP", null],
+    ["25000", "UGX", 25000],
     ["0", "INR", null],
     ["-5", "INR", null],
     ["1,499", "INR", null],
@@ -128,6 +131,7 @@ const CASES = {
     [71235, "INR", "712.35"],
     [149900, "INR", "1499.00"],
     [1499, "JPY", "1499"],
+    [1499, "CLP", "1499"],
     [2500, "KWD", "2.500"],
     [0, "INR", "0.00"],
     [MAX, "INR", "90071992547409.91"],
