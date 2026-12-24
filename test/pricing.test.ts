@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
+  displayMinor,
+  formatMoney,
   getPlanColumnValue,
   parseDisplayAmount,
   isZeroPrice,
@@ -54,14 +56,13 @@ const EXPECTED_MONTHLY = {
 } as const;
 
 /**
- * Annual per-month = the catalogue ANNUAL TOTAL / 12, rounded up.
- * NOT monthly * 10 / 12: USD yearly is exactly monthly * 10, but every INR
- * yearly is charm-priced Rs 9 above it (Rs 499/mo bills at Rs 4,999/yr), so
- * deriving under-quotes INR. `npm run check:prices` enforces this live.
+ * What the yearly toggle shows: the catalogue's yearly price exactly as set
+ * (display rule, 24 Dec), never a per-month figure worked out from it. Free
+ * has no yearly price, so it shows its monthly one.
  */
 const EXPECTED_ANNUAL = {
-  global: { Free: "$0", Starter: "$7.50", Growth: "$24.17", Business: "$49.17", Agency: "$457.50" },
-  india: { Free: "₹0", Starter: "₹417", Growth: "₹1,250", Business: "₹2,084", Agency: "₹19,167" },
+  global: { Free: "$0", Starter: "$90", Growth: "$290", Business: "$590", Agency: "$5,490" },
+  india: { Free: "₹0", Starter: "₹4,999", Growth: "₹14,999", Business: "₹24,999", Agency: "₹2,29,999" },
 } as const;
 
 const planNamed = (plans: PricingPlan[], name: string): PricingPlan => {
@@ -137,10 +138,10 @@ test("annual is ten months charged, never a 20% discount", () => {
       const monthly = Number(plan.monthly.replace(/[^0-9.]/g, ""));
       const annual = Number(plan.annual.replace(/[^0-9.]/g, ""));
 
-      // Never under-quote: 12 advertised months must cover the real yearly bill.
-      assert.ok(annual * 12 >= monthly * 10, `${plan.name} annual under-quotes the yearly charge`);
+      // The yearly price covers at least ten months.
+      assert.ok(annual >= monthly * 10, `${plan.name} annual under-quotes the yearly charge`);
       // And it must be the 10-month model, not 0.8x.
-      assert.notEqual(annual, Math.round(monthly * 0.8), `${plan.name} still uses the 20% multiplier`);
+      assert.notEqual(annual, Math.round(monthly * 0.8 * 12), `${plan.name} still uses the 20% multiplier`);
     }
   }
 });
@@ -231,10 +232,9 @@ test("only India's Starter advertises an intro price, and it is a real discount"
 
 // ── The authored annual total ────────────────────────────────────────────────
 //
-// `annual` is derived, a twelfth of the real price, shown for comparability.
-// `annualTotal` is the price itself. The distinction is the whole point of the
-// change: the API served a figure nobody authored ($7 = monthly * 0.8, floored)
-// and the page presented it as if someone had.
+// `annualTotal` is the price itself, and `annual` (what the yearly toggle shows)
+// is the same text: the API once served a figure nobody authored ($7 = monthly
+// * 0.8, floored), and later a twelfth of the yearly price; neither is shown now.
 
 const EXPECTED_ANNUAL_TOTAL = {
   global: { Free: null, Starter: "$90", Growth: "$290", Business: "$590", Agency: "$5,490" },
@@ -251,40 +251,37 @@ test("every tier carries the authored annual total, and Free carries none", () =
   }
 });
 
-test("the per-month annual figure is the total's twelfth, rounded UP, never down", () => {
+test("the yearly toggle shows the yearly price as set, never a per-month figure", () => {
   for (const region of REGIONS) {
     for (const plan of getPricingPlans(DATA, region)) {
-      if (!plan.annualTotal) continue;
-      const total = Number(plan.annualTotal.replace(/[^0-9.]/g, ""));
-      const perMonth = Number(plan.annual.replace(/[^0-9.]/g, ""));
-
-      // Never under-quote: twelve advertised months must cover the real bill.
-      assert.ok(perMonth * 12 >= total, `${plan.name} (${region}) under-quotes: ${plan.annual} x12 < ${plan.annualTotal}`);
-
-      // And it is genuinely the ceiling, not some other rounding.
-      const step = region === "india" ? 1 : 0.01;
-      const expected = Math.ceil((total / 12) / step) * step;
-      assert.ok(
-        Math.abs(perMonth - expected) < 1e-9,
-        `${plan.name} (${region}): expected ${expected}, got ${perMonth}`,
-      );
+      assert.equal(plan.annual, plan.annualTotal ?? plan.monthly, `${plan.name} (${region})`);
     }
   }
 });
 
-test("Business INR rounds up to 2084, because 2083 would under-quote by Rs 36 a year", () => {
-  const business = planNamed(getPricingPlans(DATA, "india"), "Business");
-  assert.equal(business.annualTotal, "₹24,999");
-  assert.equal(business.annual, "₹2,084");
-  assert.equal(Math.round(24999 / 12), 2083, "nearest-rounding is the trap");
-  assert.ok(2083 * 12 < 24999, "and it under-quotes");
+test("a file published before the rule never shows its per-month figure", () => {
+  const old = structuredClone(DATA)!;
+  const starter = old.regions.india.plans.find((p) => p.id === "starter")!;
+  starter.annual = "₹417";
+  const plan = planNamed(getPricingPlans(old, "india"), "Starter");
+  assert.equal(plan.annual, "₹4,999");
+  assert.equal(plan.annualTotal, "₹4,999");
 });
 
-test("USD annual always shows two decimals, so $7.50 never renders as $7.5", () => {
-  for (const plan of getPricingPlans(DATA, "global")) {
-    if (!plan.annualTotal) continue;
-    assert.match(plan.annual, /^\$\d+\.\d{2}$/, `${plan.name}: ${plan.annual}`);
-  }
+test("a whole price shows whole, and a price set with paise or cents keeps them", () => {
+  assert.equal(formatMoney(499900, "₹"), "₹4,999");
+  assert.equal(formatMoney(499950, "₹"), "₹4,999.50");
+  assert.equal(formatMoney(41658, "₹"), "₹416.58");
+  assert.equal(formatMoney(22999900, "₹"), "₹2,29,999");
+  assert.equal(formatMoney(900, "$"), "$9");
+  assert.equal(formatMoney(750, "$"), "$7.50");
+  assert.equal(formatMoney(175525, "$"), "$1,755.25");
+  // Reading a shown price back is exact, never through a float.
+  assert.equal(displayMinor("₹4,999.50"), 499950);
+  assert.equal(displayMinor("₹2,29,999"), 22999900);
+  assert.equal(displayMinor("$19.99"), 1999);
+  assert.equal(displayMinor("$0"), 0);
+  assert.equal(displayMinor("Custom"), null);
 });
 
 // ── The comparison matrix ────────────────────────────────────────────────────
@@ -540,7 +537,7 @@ test("the calculator hardcodes no tier price and no crossover", () => {
   // hardcode this test exists to prevent. Assert the derivation is present.
   assert.match(code, /parity\s*=\s*agencyPrice\s*\/\s*businessUnit/, "parity must be derived from the two prices");
   assert.match(code, /firstWinningCount\s*=\s*Math\.floor\(parity\)\s*\+\s*1/, "crossover must be derived from parity");
-  assert.match(code, /perWorkspace\s*=\s*agencyPrice\s*\/\s*MAX_ACCOUNTS/, "per-workspace must be derived");
+  assert.match(code, /perWorkspace\s*=\s*mulDivHalfUp\(agencyPrice,\s*1,\s*MAX_ACCOUNTS\)/, "per-workspace must be derived");
 });
 
 test("workspace display strings derive from the numbers", () => {

@@ -315,7 +315,9 @@ export function getPricingPlans(
     id: card.id,
     name: card.name,
     monthly: card.monthly,
-    annual: card.annual,
+    // The yearly price exactly as set. A file published before the display rule (24 Dec) carries a
+    // per-month figure worked out from it in `annual` ("₹417"); that figure is never shown.
+    annual: card.annualTotal ?? card.monthly,
     annualTotal: card.annualTotal,
     introPrice: card.introPrice,
     introPriceLabel: card.introPriceLabel,
@@ -374,8 +376,12 @@ export function getCountryPricing(data: PricingData): CountryPricing[] {
   return data?.countries ?? [];
 }
 
-/** How the publisher writes a plan's price into a sentence, "$9/mo or $7.50/mo billed annually". */
-const priceInWords = (p: Pick<PlanCard, "monthly" | "annual">) =>
+/** How the publisher writes a plan's price into a sentence, "$9/mo or $90/year". */
+const priceInWords = (p: Pick<PlanCard, "monthly" | "annualTotal">) =>
+  p.annualTotal ? `${p.monthly}/mo or ${p.annualTotal}/year` : `${p.monthly}/mo`;
+
+/** The same sentence as a file published before the display rule (24 Dec) wrote it, with a per-month figure. */
+const oldPriceInWords = (p: Pick<PlanCard, "monthly" | "annual">) =>
   p.annual !== p.monthly ? `${p.monthly}/mo or ${p.annual}/mo billed annually` : `${p.monthly}/mo`;
 
 /**
@@ -400,6 +406,7 @@ export function getPricingFaqs(data: PricingData, region: PricingRegion, country
     };
     for (const { card, prices } of swaps) {
       swap(`${card.name} (${priceInWords(card)}`, `${card.name} (${priceInWords(prices)}`);
+      swap(`${card.name} (${oldPriceInWords(card)}`, `${card.name} (${priceInWords(prices)}`);
       swap(`${card.name} plan (${card.monthly}/mo`, `${card.name} plan (${prices.monthly}/mo`);
     }
     const quotes = (price: string | null) =>

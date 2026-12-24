@@ -28,7 +28,7 @@ const CANADA: CountryPricing = {
   country: "CA",
   currency: "USD",
   plans: {
-    starter: { monthly: "$7", annual: "$5.84", annualTotal: "$70", introPrice: null, introPriceLabel: null },
+    starter: { monthly: "$7", annual: "$70", annualTotal: "$70", introPrice: null, introPriceLabel: null },
     business: { monthly: "$47", annual: "$47", annualTotal: null, introPrice: null, introPriceLabel: null },
   },
 };
@@ -52,7 +52,7 @@ test("a file without the block gives every country exactly what it gave before",
 test("a country with its own price gets it whole; the plans it doesn't list stay global", () => {
   assert.deepEqual(findPricingProblems(NEW), []);
   const { monthly, annual, annualTotal } = plan(NEW, "CA", "starter");
-  assert.deepEqual([monthly, annual, annualTotal], ["$7", "$5.84", "$70"]);
+  assert.deepEqual([monthly, annual, annualTotal], ["$7", "$70", "$70"]);
   assert.deepEqual(plan(NEW, "CA", "growth"), plan(OLD, null, "growth"));
   // Not sold yearly there: the global yearly price must not shine through.
   assert.equal(plan(NEW, "CA", "business").annualTotal, null);
@@ -78,7 +78,7 @@ test("the FAQ answers quote the country's price, or say nothing", () => {
   const starter = plan(OLD, null, "starter");
   const business = plan(OLD, null, "business");
   const plans = getPricingFaqAnswer(NEW, "global", "plans-offered", "CA")!;
-  assert.match(plans, /Starter \(\$7\/mo or \$5\.84\/mo billed annually\)/);
+  assert.match(plans, /Starter \(\$7\/mo or \$70\/year\)/);
   assert.match(plans, /Business \(\$47\/mo\)/);
   assert.equal(plans.includes(`Starter (${starter.monthly}/`), false);
   assert.match(getPricingFaqAnswer(NEW, "global", "creators-program", "CA")!, /Business plan \(\$47\/mo value\)/);

@@ -2,11 +2,12 @@ import type { ReactNode } from "react";
 import {
   annualSavingPercent,
   currencySymbolOf,
-  formatMoneyPrecise,
+  displayMinor,
+  formatMoney,
   isZeroPrice,
-  parseDisplayAmount,
   type PricingPlan,
 } from "@/config/pricing.config";
+import { mulDivHalfUp } from "@/lib/money";
 import { taxNoteForPrice } from "@/config/tax-copy";
 
 /**
@@ -91,21 +92,22 @@ function priceSubline(plan: PricingPlan, annual: boolean): ReactNode {
   }
 
   const workspaces = plan.workspacesIncluded;
-  const shown = parseDisplayAmount(annual ? plan.annual : plan.monthly);
+  const yearly = annual && plan.annualTotal != null;
+  const shown = displayMinor(yearly ? plan.annualTotal : plan.monthly);
 
   if (workspaces > 1 && shown) {
-    const perWorkspace = formatMoneyPrecise(shown / workspaces, currencySymbolOf(plan.monthly));
-    return `${perWorkspace} per workspace per month`;
+    // A share of the price the headline shows, rounded once to the paisa or cent.
+    const perWorkspace = formatMoney(mulDivHalfUp(shown, 1, workspaces), currencySymbolOf(plan.monthly));
+    return `${perWorkspace} per workspace per ${yearly ? "year" : "month"}`;
   }
 
   // No yearly price here: say so under the yearly toggle, where the headline is the monthly price.
   if (!plan.annualTotal) return annual ? "Monthly billing only" : null;
   const saving = annualSavingPercent(plan);
-  // The headline number is already the per-month equivalent on annual, so the
-  // subline states the figure it is NOT showing, the amount actually charged.
-  // V4 could say "Effective $7.50/mo" because its headline was the yearly total.
+  // On annual the headline IS the yearly price as set, so the subline only says how it is billed.
+  // No per-month figure is worked out from a yearly price (display rule, 24 Dec).
   return annual
-    ? `Billed ${plan.annualTotal}/year${saving ? ` · ${saving}% saving` : ""}`
+    ? `Billed once a year${saving ? ` · ${saving}% saving` : ""}`
     : `Or ${plan.annualTotal}/year${saving ? `, a ${saving}% saving` : ""}`;
 }
 
@@ -136,7 +138,9 @@ export default function EditorialPlanCard({
     the "Then ₹499/month" subline, the offer is legible without overclaiming.
   */
   const intro = !annual && plan.introPrice ? plan.introPrice : null;
-  const price = intro ?? (annual ? plan.annual : plan.monthly);
+  // The yearly price as set on the yearly toggle; the monthly one where the tier has no yearly price.
+  const yearlyHeadline = annual && plan.annualTotal != null;
+  const price = intro ?? (yearlyHeadline ? plan.annualTotal! : plan.monthly);
   const symbol = currencySymbolOf(price);
   const amount = price.slice(symbol.length);
   const showPer = !isZeroPrice(plan.monthly);
@@ -214,7 +218,7 @@ export default function EditorialPlanCard({
             className="ml-1 text-[12px] font-medium text-[#8B8391]"
             style={{ fontFamily: "var(--font-inter, sans-serif)" }}
           >
-            {intro ? plan.introPriceLabel : "/month"}
+            {intro ? plan.introPriceLabel : yearlyHeadline ? "/year" : "/month"}
           </span>
         ) : null}
         {intro ? (

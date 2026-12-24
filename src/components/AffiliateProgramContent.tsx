@@ -14,11 +14,12 @@ import {
 } from "@/config/affiliate.config";
 import {
   currencySymbolOf,
-  formatMoneyPrecise,
+  displayMinor,
+  formatMoney,
   isZeroPrice,
-  parseDisplayAmount,
   type PricingPlan,
 } from "@/config/pricing.config";
+import { mulDivHalfUp } from "@/lib/money";
 
 const RATE_LABEL = `${Math.round(COMMISSION_RATE * 100)}%`;
 const DISCOUNT_LABEL = `${Math.round(REFERRED_USER_FIRST_PAYMENT_DISCOUNT * 100)}%`;
@@ -144,9 +145,10 @@ export default function AffiliateProgramContent({ plans }: { plans: PricingPlan[
   const example = paidPlans.find((plan) => plan.name === "Business") ?? paidPlans.at(-1);
   const commissionOn = (plan: PricingPlan | undefined) => {
     if (!plan) return null;
-    const amount = parseDisplayAmount(plan.monthly);
+    const amount = displayMinor(plan.monthly);
     if (amount === null) return null;
-    return formatMoneyPrecise(amount * COMMISSION_RATE, currencySymbolOf(plan.monthly));
+    // Minor units, rounded once, half up, to the paisa or cent.
+    return formatMoney(mulDivHalfUp(amount, Math.round(COMMISSION_RATE * 10_000), 10_000), currencySymbolOf(plan.monthly));
   };
   const cheapestCommission = commissionOn(cheapest);
   const exampleCommission = commissionOn(example);
