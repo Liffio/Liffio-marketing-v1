@@ -16,9 +16,14 @@ export function PlanPriceBlock({
   compact = false,
   align = "left",
 }: PlanPriceBlockProps) {
-  const price = annual ? plan.annual : plan.monthly;
+  // On the yearly toggle (AG.9a website exception, Shivam 24 Dec): the per-month figure the publisher
+  // wrote (yearly / 12 rounded UP) as the big number, and the exact yearly price as set right below it.
+  const yearly = annual && plan.annualTotal != null;
+  const price = yearly ? plan.annual : plan.monthly;
+  const per = "/mo";
+  const billedYearly = yearly ? `billed yearly at ${plan.annualTotal}` : null;
   const showIntro = Boolean(plan.introPrice);
-  const followUpPrice = annual ? plan.annual : plan.monthly;
+  const followUpPrice = price;
   const heroSize = compact ? "1.75rem" : isZeroPrice(price) && !showIntro ? "2.5rem" : "2.75rem";
   const regularSize = compact ? "1.35rem" : "2.25rem";
 
@@ -62,12 +67,12 @@ export function PlanPriceBlock({
           <span className={`font-bold ${highlight ? "text-white" : "text-[#0a0a0a]"}`}>
             {followUpPrice}
           </span>
-          /mo
-          {annual && plan.annualTotal ? (
+          {per}
+          {yearly ? (
             <span
               className={`mt-0.5 block text-[10px] font-bold ${highlight ? "text-white/50" : "text-gray-400"}`}
             >
-              billed {plan.annualTotal} annually
+              {billedYearly}
             </span>
           ) : null}
         </p>
@@ -92,10 +97,10 @@ export function PlanPriceBlock({
       </span>
       {showPerMonth ? (
         <span className={`pb-1.5 text-sm ${mutedClass}`}>
-          /mo
-          {annual && plan.annualTotal && !isZeroPrice(plan.monthly) ? (
+          {per}
+          {yearly && !isZeroPrice(plan.monthly) ? (
             <span className={`block text-[10px] font-bold ${highlight ? "text-white/50" : "text-gray-300"}`}>
-              billed {plan.annualTotal} annually
+              {billedYearly}
             </span>
           ) : null}
         </span>

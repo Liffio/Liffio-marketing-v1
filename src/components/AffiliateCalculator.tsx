@@ -3,11 +3,12 @@
 import { useState } from "react";
 import {
   currencySymbolOf,
-  formatMoneyPrecise,
+  displayMinor,
+  formatMoney,
   isZeroPrice,
-  parseDisplayAmount,
   type PricingPlan,
 } from "@/config/pricing.config";
+import { mulDivHalfUp } from "@/lib/money";
 import {
   COMMISSION_MONTHS_COUNT,
   COMMISSION_RATE,
@@ -59,17 +60,18 @@ export default function AffiliateCalculator({ plans }: { plans: PricingPlan[] })
     paidPlans[0];
 
   const symbol = currencySymbolOf(selected.monthly);
-  const price = parseDisplayAmount(selected.monthly) ?? 0;
-  const money = (amount: number) => formatMoneyPrecise(amount, symbol);
+  // Minor units (paise, cents) throughout; each figure is rounded once, half up, to the minor unit.
+  const price = displayMinor(selected.monthly) ?? 0;
+  const money = (minor: number) => formatMoney(minor, symbol);
+  const commissionBps = Math.round(COMMISSION_RATE * 10_000);
+  const firstPaymentBps = Math.round((1 - REFERRED_USER_FIRST_PAYMENT_DISCOUNT) * 10_000);
 
   // Section 2.3: the referred user's first payment is 10% off, and commission
   // is calculated on the discounted amount, so month one is smaller than every
   // month after it. That is a policy rule, not a rounding artefact.
-  const perReferralOngoing = price * COMMISSION_RATE;
-  const perReferralFirst = price * (1 - REFERRED_USER_FIRST_PAYMENT_DISCOUNT) * COMMISSION_RATE;
-
-  const firstPayments = referrals * perReferralFirst;
-  const ongoingMonthly = referrals * perReferralOngoing;
+  const perReferralOngoing = mulDivHalfUp(price, commissionBps, 10_000);
+  const firstPayments = mulDivHalfUp(price * referrals, firstPaymentBps * commissionBps, 100_000_000);
+  const ongoingMonthly = mulDivHalfUp(price * referrals, commissionBps, 10_000);
   // Their discounted first payment, then the rest of the term at the ongoing
   // rate. Nothing here assumes a second cohort arrives, because nothing in the
   // policy predicts one.

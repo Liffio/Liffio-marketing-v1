@@ -2,7 +2,8 @@ import type { FaqCategory } from "@/config/faq.config";
 import { SITE_URL, siteConfig } from "@/config/site.config";
 import { FEATURE_WELCOME_DM } from "@/config/feature-flags";
 import { USD_TAX_NOTE } from "@/config/tax-copy";
-import { isZeroPrice, parseDisplayAmount } from "@/config/pricing.config";
+import { displayMinor, isZeroPrice } from "@/config/pricing.config";
+import { minorToDecimalString } from "@/lib/money";
 import { getCountryPricing, getPricingPlans, type PricingData } from "@/lib/pricing-data";
 import { loadPricingData } from "@/lib/pricing-data.server";
 
@@ -169,19 +170,22 @@ export function WebSiteJsonLd() {
  * Only the one-line description per tier is written here; every figure in it
  * is filled in from the plan. A tier with no line here gets a plain one.
  */
-const OFFER_DESCRIPTIONS: Record<string, (monthly: string, annualPerMonth: string) => string> = {
+/** ", or ₹4,999/year": the yearly price exactly as set, never a per-month figure worked out from it. */
+const yearlyWords = (annualTotal: string | null) => (annualTotal ? `, or ${annualTotal}/year` : "");
+
+const OFFER_DESCRIPTIONS: Record<string, (monthly: string, annualTotal: string | null) => string> = {
   free: () => "Free plan. Unlimited DMs, 3 automations and 2 live chatbots. No credit card required.",
-  starter: (monthly, annualPerMonth) =>
-    `Starter plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, 50 automations and 5 live chatbots.`,
-  growth: (monthly, annualPerMonth) =>
-    `Growth plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Ice breakers, story triggers, 15 live chatbots, and post, video and profile analytics.`,
-  business: (monthly, annualPerMonth) =>
-    `Business plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. Flat rate: unlimited DMs and contacts, unlimited live chatbots with lead capture, up to 15 team members.`,
+  starter: (monthly, annualTotal) =>
+    `Starter plan. ${monthly}/month${yearlyWords(annualTotal)}. Flat rate: unlimited DMs and contacts, 50 automations and 5 live chatbots.`,
+  growth: (monthly, annualTotal) =>
+    `Growth plan. ${monthly}/month${yearlyWords(annualTotal)}. Ice breakers, story triggers, 15 live chatbots, and post, video and profile analytics.`,
+  business: (monthly, annualTotal) =>
+    `Business plan. ${monthly}/month${yearlyWords(annualTotal)}. Flat rate: unlimited DMs and contacts, unlimited live chatbots with lead capture, up to 15 team members.`,
   // 🚩 Agency is 20 full Business workspaces on one subscription, plus agency
   // branding and hide Liffio branding. No wider white label: describe that, and
   // nothing more.
-  agency: (monthly, annualPerMonth) =>
-    `Agency plan. ${monthly}/month, or ${annualPerMonth}/month billed annually. 20 workspaces, each a full Business workspace: unlimited automations, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
+  agency: (monthly, annualTotal) =>
+    `Agency plan. ${monthly}/month${yearlyWords(annualTotal)}. 20 workspaces, each a full Business workspace: unlimited automations, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
 };
 
 /**
@@ -216,15 +220,17 @@ function pricingOffers(pricing: PricingData) {
       if (country && !country.plans[plan.id]) return [];
       const elsewhere =
         region === "global" && !country ? ownPrices.filter((c) => c.plans[plan.id]).map((c) => c.country) : [];
-      const amount = parseDisplayAmount(plan.monthly);
-      if (amount === null) return [];
-      // "9.00" in dollars, "499" in rupees, as schema.org prices were before.
-      const price = amount === 0 ? "0" : code === "INR" ? String(amount) : amount.toFixed(2);
+      const minor = displayMinor(plan.monthly);
+      if (minor === null) return [];
+      // "9.00" in dollars, "499" in rupees as before, and "499.50" when a rupee price is set with paise:
+      // exact, from minor units, never rounded.
+      const decimal = minorToDecimalString(minor, code);
+      const price = minor === 0 ? "0" : code === "INR" && decimal.endsWith(".00") ? decimal.slice(0, -3) : decimal;
       const free = isZeroPrice(plan.monthly);
       const describe = OFFER_DESCRIPTIONS[plan.id];
       const base = describe
-        ? describe(plan.monthly, plan.annual)
-        : `${plan.name} plan. ${plan.monthly}/month, or ${plan.annual}/month billed annually.`;
+        ? describe(plan.monthly, plan.annualTotal)
+        : `${plan.name} plan. ${plan.monthly}/month${yearlyWords(plan.annualTotal)}.`;
       return [
         {
           "@type": "Offer",

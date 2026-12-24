@@ -19,7 +19,7 @@
  * being updated" state.
  * A typed price in this repo is a second source, and a second source drifts.
  */
-import { annualSaving, isZeroPrice, parseDisplayAmount, type PricingPlan } from "@/config/pricing.config";
+import { annualSaving, currencySymbolOf, displayMinor, formatMoney, isZeroPrice, parseDisplayAmount, type PricingPlan } from "@/config/pricing.config";
 import { knownCountryCode } from "@/lib/auth/country-codes";
 import type { PricingRegion } from "@/lib/pricing-region";
 import {
@@ -315,7 +315,11 @@ export function getPricingPlans(
     id: card.id,
     name: card.name,
     monthly: card.monthly,
-    annual: card.annual,
+    // AG.9a website exception (Shivam 24 Dec): on the cards the yearly toggle's big number is the
+    // per-month figure the publisher wrote (the yearly price / 12 rounded UP to the cent or paisa);
+    // the exact yearly price is `annualTotal`, shown beside it. A file written while `annual` held
+    // the yearly total (P5, before the exception) gets the figure worked out here the same way.
+    annual: cardPerMonth(card),
     annualTotal: card.annualTotal,
     introPrice: card.introPrice,
     introPriceLabel: card.introPriceLabel,
@@ -374,8 +378,20 @@ export function getCountryPricing(data: PricingData): CountryPricing[] {
   return data?.countries ?? [];
 }
 
-/** How the publisher writes a plan's price into a sentence, "$9/mo or $7.50/mo billed annually". */
-const priceInWords = (p: Pick<PlanCard, "monthly" | "annual">) =>
+/** The card's per-month figure: the publisher's, or the yearly price / 12 rounded UP when it wrote the total. */
+function cardPerMonth(card: Pick<PlanCard, "monthly" | "annual" | "annualTotal">): string {
+  if (!card.annualTotal) return card.monthly;
+  if (card.annual && card.annual !== card.annualTotal) return card.annual;
+  const total = displayMinor(card.annualTotal);
+  return total === null ? card.annualTotal : formatMoney(Math.ceil(total / 12), currencySymbolOf(card.annualTotal));
+}
+
+/** How the publisher writes a plan's price into a sentence, "$9/mo or $90/year". */
+const priceInWords = (p: Pick<PlanCard, "monthly" | "annualTotal">) =>
+  p.annualTotal ? `${p.monthly}/mo or ${p.annualTotal}/year` : `${p.monthly}/mo`;
+
+/** The same sentence as a file published before the display rule (24 Dec) wrote it, with a per-month figure. */
+const oldPriceInWords = (p: Pick<PlanCard, "monthly" | "annual">) =>
   p.annual !== p.monthly ? `${p.monthly}/mo or ${p.annual}/mo billed annually` : `${p.monthly}/mo`;
 
 /**
@@ -400,6 +416,7 @@ export function getPricingFaqs(data: PricingData, region: PricingRegion, country
     };
     for (const { card, prices } of swaps) {
       swap(`${card.name} (${priceInWords(card)}`, `${card.name} (${priceInWords(prices)}`);
+      swap(`${card.name} (${oldPriceInWords(card)}`, `${card.name} (${priceInWords(prices)}`);
       swap(`${card.name} plan (${card.monthly}/mo`, `${card.name} plan (${prices.monthly}/mo`);
     }
     const quotes = (price: string | null) =>

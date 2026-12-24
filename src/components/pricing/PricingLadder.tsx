@@ -4,7 +4,6 @@ import SectionHead from "@/components/pricing/SectionHead";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
 import {
   currencySymbolOf,
-  formatMoney,
   isZeroPrice,
   parseDisplayAmount,
   type PricingPlan,
@@ -38,7 +37,7 @@ function agencyNote(agency: PricingPlan): string {
   return `${agency.workspacesIncluded} Business workspaces on one bill`;
 }
 
-/** The figure this tier is billed on the interval currently selected. */
+/** The figure this tier is billed on the interval currently selected, for bar heights and ratios only. */
 function billedAmount(plan: PricingPlan, annual: boolean): number | null {
   if (isZeroPrice(plan.monthly)) return 0;
   return parseDisplayAmount(annual ? plan.annualTotal : plan.monthly);
@@ -137,7 +136,7 @@ export default function PricingLadder({ plans }: { plans: PricingPlan[] }) {
                 >
                   {step.amount === 0
                     ? step.display
-                    : `${formatMoney(step.amount, step.symbol)}${suffix}`}
+                    : `${step.display}${suffix}`}
                 </div>
                 <div className="mt-1.5 text-[11px] leading-[1.35] text-[#8B8391] sm:min-h-[30px]">
                   {step.note}

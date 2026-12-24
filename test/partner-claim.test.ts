@@ -145,6 +145,10 @@ test("discount words match the server's offer label", () => {
   assert.equal(discountLabel({ kind: "amount", percentBps: null, amountMinor: 50000, currency: "INR" }), "₹500 off");
   assert.equal(discountLabel({ kind: "amount", percentBps: null, amountMinor: 500, currency: "USD" }), "$5 off");
   assert.equal(discountLabel(null), "");
+  // AG.9a: paise kept, never "₹499.5 off"; whole stays whole; USD cents kept.
+  assert.equal(discountLabel({ kind: "amount", percentBps: null, amountMinor: 49950, currency: "INR" }), "₹499.50 off");
+  assert.equal(discountLabel({ kind: "amount", percentBps: null, amountMinor: 1999, currency: "USD" }), "$19.99 off");
+  assert.equal(discountLabel({ kind: "amount", percentBps: null, amountMinor: 1990, currency: "USD" }), "$19.90 off");
 });
 
 test("a free offer: Claim 1 month free, and it just stops", () => {

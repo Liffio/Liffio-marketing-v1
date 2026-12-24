@@ -54,9 +54,10 @@ export type PlanCard = {
   /** Formatted monthly price, display-ready: "$9", "₹1,499". */
   monthly: string;
   /**
-   * Per-month equivalent of the authored annual total, rounded UP.
-   * USD two decimals ("$7.50"), INR whole rupees ("₹417"). Equals `monthly`
-   * for a tier with no annual plan (Free).
+   * The big number on the yearly toggle of the pricing CARDS (AG.9a website exception, Shivam 24 Dec):
+   * the yearly price / 12 rounded UP to the cent or paisa, shown whole when whole ("$10", "$7.50",
+   * "₹416.59"), always shown with `annualTotal` (the exact yearly price). Cards only: FAQs and every
+   * other text use `annualTotal`. Equals `monthly` for a tier with no annual plan (Free).
    */
   annual: string;
   /** The authored annual total the customer is billed. null when there is none. */
