@@ -61,7 +61,7 @@ const EXPECTED_MONTHLY = {
  */
 const EXPECTED_ANNUAL = {
   global: { Free: "$0", Starter: "$7.50", Growth: "$24.17", Business: "$49.17", Agency: "$457.50" },
-  india: { Free: "₹0", Starter: "₹417", Growth: "₹1,250", Business: "₹2,084", Agency: "₹19,167" },
+  india: { Free: "₹0", Starter: "₹416.59", Growth: "₹1,249.92", Business: "₹2,083.25", Agency: "₹19,166.59" }, // AG.9a: rounded UP to the paisa (was the rupee)
 } as const;
 
 const planNamed = (plans: PricingPlan[], name: string): PricingPlan => {
@@ -262,8 +262,9 @@ test("the per-month annual figure is the total's twelfth, rounded UP, never down
       assert.ok(perMonth * 12 >= total, `${plan.name} (${region}) under-quotes: ${plan.annual} x12 < ${plan.annualTotal}`);
 
       // And it is genuinely the ceiling, not some other rounding.
-      const step = region === "india" ? 1 : 0.01;
-      const expected = Math.ceil((total / 12) / step) * step;
+      // AG.9a website exception (Shivam 24 Dec): rounded UP to the cent or paisa in both regions (INR was the rupee).
+      const step = 0.01;
+      const expected = Math.ceil(Math.round(total * 100) / 12) / 100;
       assert.ok(
         Math.abs(perMonth - expected) < 1e-9,
         `${plan.name} (${region}): expected ${expected}, got ${perMonth}`,
@@ -275,7 +276,7 @@ test("the per-month annual figure is the total's twelfth, rounded UP, never down
 test("Business INR rounds up to 2084, because 2083 would under-quote by Rs 36 a year", () => {
   const business = planNamed(getPricingPlans(DATA, "india"), "Business");
   assert.equal(business.annualTotal, "₹24,999");
-  assert.equal(business.annual, "₹2,084");
+  assert.equal(business.annual, "₹2,083.25");
   assert.equal(Math.round(24999 / 12), 2083, "nearest-rounding is the trap");
   assert.ok(2083 * 12 < 24999, "and it under-quotes");
 });

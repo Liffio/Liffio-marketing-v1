@@ -55,7 +55,7 @@ export type PlanCard = {
   monthly: string;
   /**
    * Per-month equivalent of the authored annual total, rounded UP.
-   * USD two decimals ("$7.50"), INR whole rupees ("₹417"). Equals `monthly`
+   * Rounded UP to the cent or paisa, shown whole when whole ("$10", "$7.50", "₹416.59"; AG.9a website exception). Equals `monthly`
    * for a tier with no annual plan (Free).
    */
   annual: string;

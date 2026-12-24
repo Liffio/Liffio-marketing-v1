@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
-import {
-  annualSavingPercent,
-  currencySymbolOf,
-  formatMoneyPrecise,
-  isZeroPrice,
-  parseDisplayAmount,
-  type PricingPlan,
-} from "@/config/pricing.config";
+import { currencySymbolOf, isZeroPrice, type PricingPlan } from "@/config/pricing.config";
 import { taxNoteForPrice } from "@/config/tax-copy";
+import { cardHeadline, priceSublines } from "./plan-card-lines";
 
 /**
  * The V4 plan card: flat paper-and-rule, monospaced numerals, a limits panel.
@@ -70,43 +64,15 @@ function FeatureMark() {
   );
 }
 
-/**
- * The line under the price, per the design.
- *
- * Derived from the plan's own figures in every case - nothing here is authored
- * per tier. Agency reads as a per-workspace rate because that is the only frame
- * in which its price is comparable to the rest: it is the one tier whose
- * subscription covers more than one workspace.
- */
+/** The lines under the price (pure, `plan-card-lines.ts`), one per row. */
 function priceSubline(plan: PricingPlan, annual: boolean): ReactNode {
-  if (isZeroPrice(plan.monthly)) return "Forever. One free workspace per login.";
-
-  // With an intro price in the headline, the ONGOING price is the thing the
-  // subline has to state, that is the number the buyer pays every month after
-  // the first, and the headline is deliberately not it.
-  if (!annual && plan.introPrice) {
-    return plan.annualTotal
-      ? `Then ${plan.monthly}/month · or ${plan.annualTotal}/year`
-      : `Then ${plan.monthly}/month`;
-  }
-
-  const workspaces = plan.workspacesIncluded;
-  const shown = parseDisplayAmount(annual ? plan.annual : plan.monthly);
-
-  if (workspaces > 1 && shown) {
-    const perWorkspace = formatMoneyPrecise(shown / workspaces, currencySymbolOf(plan.monthly));
-    return `${perWorkspace} per workspace per month`;
-  }
-
-  // No yearly price here: say so under the yearly toggle, where the headline is the monthly price.
-  if (!plan.annualTotal) return annual ? "Monthly billing only" : null;
-  const saving = annualSavingPercent(plan);
-  // The headline number is already the per-month equivalent on annual, so the
-  // subline states the figure it is NOT showing, the amount actually charged.
-  // V4 could say "Effective $7.50/mo" because its headline was the yearly total.
-  return annual
-    ? `Billed ${plan.annualTotal}/year${saving ? ` · ${saving}% saving` : ""}`
-    : `Or ${plan.annualTotal}/year${saving ? `, a ${saving}% saving` : ""}`;
+  const lines = priceSublines(plan, annual);
+  if (lines.length === 0) return null;
+  return lines.map((line) => (
+    <span key={line} className="block">
+      {line}
+    </span>
+  ));
 }
 
 export default function EditorialPlanCard({
@@ -136,7 +102,7 @@ export default function EditorialPlanCard({
     the "Then ₹499/month" subline, the offer is legible without overclaiming.
   */
   const intro = !annual && plan.introPrice ? plan.introPrice : null;
-  const price = intro ?? (annual ? plan.annual : plan.monthly);
+  const price = cardHeadline(plan, annual);
   const symbol = currencySymbolOf(price);
   const amount = price.slice(symbol.length);
   const showPer = !isZeroPrice(plan.monthly);

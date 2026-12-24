@@ -140,7 +140,7 @@
           "id": "starter",
           "name": "Starter",
           "monthly": "₹499",
-          "annual": "₹417",
+          "annual": "₹416.59",
           "annualTotal": "₹4,999",
           "introPrice": "₹49",
           "introPriceLabel": "first month",
@@ -160,7 +160,7 @@
           "id": "growth",
           "name": "Growth",
           "monthly": "₹1,499",
-          "annual": "₹1,250",
+          "annual": "₹1,249.92",
           "annualTotal": "₹14,999",
           "introPrice": null,
           "introPriceLabel": null,
@@ -180,7 +180,7 @@
           "id": "business",
           "name": "Business",
           "monthly": "₹2,499",
-          "annual": "₹2,084",
+          "annual": "₹2,083.25",
           "annualTotal": "₹24,999",
           "introPrice": null,
           "introPriceLabel": null,
@@ -200,7 +200,7 @@
           "id": "agency",
           "name": "Agency",
           "monthly": "₹22,999",
-          "annual": "₹19,167",
+          "annual": "₹19,166.59",
           "annualTotal": "₹2,29,999",
           "introPrice": null,
           "introPriceLabel": null,
@@ -1505,7 +1505,7 @@
       {
         "id": "plans-offered",
         "q": "What plans does Liffio offer?",
-        "a": "Five tiers: Free (₹0/mo), Starter (₹499/mo - ₹49 first month, then ₹499/mo or ₹417/mo billed annually), Growth (₹1,499/mo or ₹1,250/mo billed annually), Business (₹2,499/mo or ₹2,084/mo billed annually), Agency (₹22,999/mo or ₹19,167/mo billed annually). Rupee prices include GST, so the amount you see is the amount you pay. Every plan, Free included, sends unlimited automated DMs and includes chatbots, and every plan connects one Instagram account per workspace."
+        "a": "Five tiers: Free (₹0/mo), Starter (₹499/mo - ₹49 first month, then ₹499/mo or ₹416.59/mo billed annually), Growth (₹1,499/mo or ₹1,249.92/mo billed annually), Business (₹2,499/mo or ₹2,083.25/mo billed annually), Agency (₹22,999/mo or ₹19,166.59/mo billed annually). Rupee prices include GST, so the amount you see is the amount you pay. Every plan, Free included, sends unlimited automated DMs and includes chatbots, and every plan connects one Instagram account per workspace."
       },
       {
         "id": "creators-program",
