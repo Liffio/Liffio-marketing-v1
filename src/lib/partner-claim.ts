@@ -2,6 +2,7 @@
  * The partner claim page's pure pieces (liffio.com/redeem, /claim and /claim/:slug): the API calls
  * and the small rules and copy the page shows. No React here, so the rules are tested directly.
  */
+import { formatMinor } from '@/lib/money';
 
 export type ProgramState = 'active' | 'not_started' | 'ended' | 'paused' | 'cap_reached' | 'unknown';
 /**
@@ -180,10 +181,8 @@ export const codeReady = (value: string): boolean => {
 export const durationLabel = (d: { value: number; unit: DurationUnit }): string =>
   `${d.value} ${d.unit === 'days' ? (d.value === 1 ? 'day' : 'days') : d.value === 1 ? 'month' : 'months'}`;
 
-const money = (minor: number, currency: 'INR' | 'USD'): string =>
-  currency === 'INR'
-    ? `₹${(minor / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
-    : `$${(minor / 100).toFixed(2).replace(/\.00$/, '')}`;
+/** A discount exactly as set: whole if whole, with the paise when it has them (money.ts formatMinor). */
+const money = (minor: number, currency: 'INR' | 'USD'): string => formatMinor(minor, currency);
 
 /** "20% off", "₹500 off": the same words as the server's offer label. Empty when there's no discount. */
 export function discountLabel(d: PublicOffer['discount']): string {

@@ -180,7 +180,7 @@ export default function EditorialPlanCard({
             className="ml-1 text-[12px] font-medium text-[#8B8391]"
             style={{ fontFamily: "var(--font-inter, sans-serif)" }}
           >
-            {intro ? plan.introPriceLabel : "/month"}
+            {intro ? plan.introPriceLabel : yearlyHeadline ? "/year" : "/month"}
           </span>
         ) : null}
         {intro ? (

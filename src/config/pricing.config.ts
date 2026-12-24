@@ -9,6 +9,7 @@
  */
 
 import type { PlanContent } from "@/types/pricing-schema";
+import { formatMinor, toMinor } from "@/lib/money";
 
 export type PlanFeature = { text: string; included: boolean };
 
@@ -19,14 +20,15 @@ export type PricingPlan = {
   name: string;
   monthly: string;
   /**
-   * Per-month EQUIVALENT of the annual plan, rounded UP by the publisher, and
-   * labelled as derived in the UI.
+   * The price the yearly toggle shows: the AUTHORED yearly price exactly as set,
+   * the same text as `annualTotal`, or `monthly` for a tier with no yearly price.
+   * Never a per-month figure worked out from the yearly price (display rule,
+   * 24 Dec): yearly prices are set on their own.
    */
   annual: string;
   /**
    * The AUTHORED annual price, what the customer is actually billed.
-   * `null` for tiers with no annual plan (Free). This is the anchor; `annual`
-   * is its twelfth.
+   * `null` for tiers with no annual plan (Free).
    */
   annualTotal: string | null;
   /**
@@ -71,12 +73,8 @@ export function isZeroPrice(price: string): boolean {
 }
 
 /**
- * "$2,499" -> 2499. Null when the string is not a plain money amount.
- *
- * 🚩 The break-even calculator parses the SAME strings the cards render, rather
- * than reading a parallel numeric field. A second source could drift from the
- * displayed one, and then the calculator would argue from prices the page does
- * not show. Parsing what is rendered makes that impossible.
+ * "$2,499" -> 2499. Null when the string is not a plain money amount. For checks
+ * only; any sum works in minor units through `displayMinor`.
  */
 export function parseDisplayAmount(display: string | null | undefined): number | null {
   if (!display) return null;
@@ -88,6 +86,25 @@ export function parseDisplayAmount(display: string | null | undefined): number |
 /** The leading currency symbol of a rendered price, for formatting derived figures. */
 export function currencySymbolOf(display: string): string {
   return /^[^0-9]*/.exec(display)?.[0] ?? "";
+}
+
+/** The currency a rendered price is in: "₹" is INR, every other price the site shows is USD. */
+export function currencyForSymbol(symbol: string): "INR" | "USD" {
+  return symbol === "₹" ? "INR" : "USD";
+}
+
+/**
+ * "₹4,999.50" -> 499950: a rendered price back to exact minor units (paise, cents), read from the
+ * text, never through a float. Null when the string is not a plain money amount; "$0" is 0.
+ *
+ * 🚩 The break-even calculator and the commission figures work from the SAME strings the cards
+ * render, rather than a parallel field: a second source could drift from the displayed one. The
+ * publisher prints every price exactly as set, so reading it back is lossless.
+ */
+export function displayMinor(display: string | null | undefined): number | null {
+  if (!display) return null;
+  const numeric = display.replace(/[^0-9.]/g, "");
+  return toMinor(numeric, currencyForSymbol(currencySymbolOf(display)), { allowZero: true });
 }
 
 /**
@@ -124,25 +141,12 @@ export function localeForSymbol(symbol: string): string {
   return symbol === "₹" ? "en-IN" : "en-US";
 }
 
-/** A whole-unit amount in the same currency the page is already rendering. */
-export function formatMoney(amount: number, symbol: string): string {
-  return `${symbol}${Math.round(amount).toLocaleString(localeForSymbol(symbol))}`;
-}
-
 /**
- * A DERIVED amount, a per-workspace rate, a per-account cost, where the
- * fraction is the point. Two decimals for USD, whole units for INR, because
- * ₹416.58 reads badly and paise are not used in Indian price display.
+ * An amount in MINOR units (paise, cents), in the currency the page is already rendering, through the
+ * one shared money formatter: whole when it is whole ("₹4,999", "$9"), with the paise or cents when it
+ * has them ("₹416.58", "$7.50"). Never rounded to the rupee or dollar. A derived figure (per account,
+ * a difference) is worked out in minor units with `mulDivHalfUp` first, rounded once.
  */
-export function formatMoneyPrecise(amount: number, symbol: string): string {
-  return symbol === "₹"
-    ? `${symbol}${Math.round(amount).toLocaleString("en-IN")}`
-    : // Grouped, not `toFixed(2)`. Every caller used to pass a per-workspace or
-      // per-account rate under four figures, where the two read identically;
-      // the affiliate calculator's twelve-month total does not, and "$1755.25"
-      // is a worse number to read than "$1,755.25".
-      `${symbol}${amount.toLocaleString(localeForSymbol(symbol), {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })}`;
+export function formatMoney(amountMinor: number, symbol: string): string {
+  return formatMinor(amountMinor, currencyForSymbol(symbol), localeForSymbol(symbol), { decimals: "auto" });
 }

@@ -1,11 +1,5 @@
-import {
-  annualSavingPercent,
-  currencySymbolOf,
-  formatMoneyPrecise,
-  isZeroPrice,
-  parseDisplayAmount,
-  type PricingPlan,
-} from "@/config/pricing.config";
+import { annualSavingPercent, currencySymbolOf, displayMinor, formatMoney, isZeroPrice, type PricingPlan } from "@/config/pricing.config";
+import { mulDivHalfUp } from "@/lib/money";
 
 /**
  * The price words of a plan card, pure so they are tested without rendering (AG.9a website
@@ -38,10 +32,11 @@ export function priceSublines(plan: PricingPlan, annual: boolean): string[] {
 
   const lines: string[] = [];
   const workspaces = plan.workspacesIncluded;
-  const monthly = parseDisplayAmount(plan.monthly);
+  const monthly = displayMinor(plan.monthly);
   if (workspaces > 1 && monthly) {
     // Always from the MONTHLY price (AG.9a): the yearly per-month figure is never split per workspace.
-    lines.push(`${formatMoneyPrecise(monthly / workspaces, currencySymbolOf(plan.monthly))} per workspace per month`);
+    // A share of the monthly price as set, rounded once to the cent or paisa (P5's shared money function).
+    lines.push(`${formatMoney(mulDivHalfUp(monthly, 1, workspaces), currencySymbolOf(plan.monthly))} per workspace per month`);
   }
 
   if (!plan.annualTotal) {

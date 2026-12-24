@@ -3,11 +3,11 @@
 import { useState } from "react";
 import {
   currencySymbolOf,
+  displayMinor,
   formatMoney,
-  formatMoneyPrecise,
-  parseDisplayAmount,
   type PricingPlan,
 } from "@/config/pricing.config";
+import { mulDivHalfUp } from "@/lib/money";
 import { useSharedBillingInterval } from "@/components/pricing/BillingInterval";
 import SectionHead from "@/components/pricing/SectionHead";
 import { INR_TAX_NOTE, USD_TAX_NOTE } from "@/config/tax-copy";
@@ -63,10 +63,11 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
   const agency = plans.find((p) => p.name === "Agency");
   const growth = plans.find((p) => p.name === "Growth");
 
-  // On yearly the design compares the real annual bills, not their twelfths.
-  const businessUnit = parseDisplayAmount(annual ? business?.annualTotal : business?.monthly);
-  const agencyPrice = parseDisplayAmount(annual ? agency?.annualTotal : agency?.monthly);
-  const growthPrice = parseDisplayAmount(growth?.monthly);
+  // On yearly the design compares the real yearly prices as set, never a per-month figure from them.
+  // Every amount is in minor units (paise, cents), read exactly from the prices the cards show.
+  const businessUnit = displayMinor(annual ? business?.annualTotal : business?.monthly);
+  const agencyPrice = displayMinor(annual ? agency?.annualTotal : agency?.monthly);
+  const growthPrice = displayMinor(annual ? growth?.annualTotal : growth?.monthly);
 
   if (!business || !agency || !businessUnit || !agencyPrice) return null;
 
@@ -74,8 +75,7 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
   const MAX_ACCOUNTS = agency.workspacesIncluded;
 
   const symbol = currencySymbolOf(agency.monthly);
-  const money = (n: number) => formatMoney(n, symbol);
-  const precise = (n: number) => formatMoneyPrecise(n, symbol);
+  const money = (minor: number) => formatMoney(minor, symbol);
   const per = annual ? "/yr" : "/mo";
 
   // Derived, not written down: at parity accounts the two bills are equal, so
@@ -90,8 +90,8 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
   const agencyWins = agencyPrice < businessTotal;
   const difference = Math.abs(businessTotal - agencyPrice);
   const slotsLeft = MAX_ACCOUNTS - accounts;
-  const perWorkspace = agencyPrice / MAX_ACCOUNTS;
-  const perWorkspaceMonthly = annual ? perWorkspace / 12 : perWorkspace;
+  // A share of one price, rounded once, half up, to the paisa or cent.
+  const perWorkspace = mulDivHalfUp(agencyPrice, 1, MAX_ACCOUNTS);
 
   /*
     Scale against the larger of the TWO BARS AT THIS POSITION, not against the
@@ -234,7 +234,7 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
         </div>
 
         <dl className="relative z-[1] mt-6 grid grid-cols-2 gap-[18px] border-t border-[#2C2633] pt-5 sm:grid-cols-4">
-          <Figure term="Cost per account run" value={`${precise(agencyPrice / accounts)}${per}`} />
+          <Figure term="Cost per account run" value={`${money(mulDivHalfUp(agencyPrice, 1, accounts))}${per}`} />
           <Figure term="Difference" value={`${agencyWins ? "−" : "+"}${money(difference)}`} />
           <Figure term="Over a year" value={money(annual ? difference : difference * 12)} />
           <Figure term="Slots left" value={`${slotsLeft} of ${MAX_ACCOUNTS}`} />
@@ -248,7 +248,7 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
           {symbol === "₹" ? `Every figure above is ${INR_TAX_NOTE}.` : USD_TAX_NOTE}
         </p>
 
-        {growthPrice && perWorkspaceMonthly < growthPrice ? (
+        {growthPrice && perWorkspace < growthPrice ? (
           <p className="relative z-[1] mt-6 rounded-xl border border-[#2C2633] bg-white/[0.03] px-[18px] py-[15px] text-[14px] leading-relaxed text-[#D8D2DD]">
             At all {MAX_ACCOUNTS} slots, a full Business workspace inside Agency costs{" "}
             <b
@@ -258,9 +258,11 @@ export default function AgencyBreakEven({ plans }: { plans: PricingPlan[] }) {
                 fontFamily: "var(--font-mono, ui-monospace, monospace)",
               }}
             >
-              {precise(perWorkspaceMonthly)}/month
+              {money(perWorkspace)}
+              {annual ? "/year" : "/month"}
             </b>, less than a single <b className="text-white">Growth</b> subscription at{" "}
-            {money(growthPrice)}.
+            {money(growthPrice)}
+            {annual ? "/year" : "/month"}.
           </p>
         ) : null}
       </div>

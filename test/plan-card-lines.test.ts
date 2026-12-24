@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { cardHeadline, priceSublines } from "@/components/pricing/plan-card-lines";
 import type { PricingPlan } from "@/config/pricing.config";
 import { readFileSync } from "node:fs";
-import { getPricingPlans, validatePricingData } from "@/lib/pricing-data";
+import { getPricingFaqs, getPricingPlans, validatePricingData } from "@/lib/pricing-data";
 
 const DATA = validatePricingData(JSON.parse(readFileSync(new URL("../src/data/pricing.json", import.meta.url), "utf8")));
 
@@ -85,4 +85,18 @@ test("every published plan: the yearly line equals the set yearly price, and the
 test("no em dash in any card line", () => {
   const all = [plan({}), plan({ annualTotal: null }), plan({ workspacesIncluded: 10 })].flatMap((p) => [...priceSublines(p, true), ...priceSublines(p, false)]);
   for (const line of all) assert.doesNotMatch(line, /\u2014/);
+});
+
+test("no text outside the cards uses the per-month figure: FAQs carry the exact yearly price", () => {
+  for (const region of ["global", "india"] as const) {
+    const text = JSON.stringify(getPricingFaqs(DATA, region));
+    assert.doesNotMatch(text, /billed annually/);
+    const plans = getPricingPlans(DATA, region);
+    const setPrices = new Set(plans.flatMap((p) => [p.monthly, p.annualTotal, p.introPrice].filter(Boolean)));
+    for (const p of plans) {
+      if (!p.annualTotal) continue;
+      if (!setPrices.has(p.annual)) assert.ok(!text.includes(p.annual), `${region} ${p.id}: FAQ shows the card figure ${p.annual}`);
+      assert.ok(text.includes(`${p.annualTotal}/year`), `${region} ${p.id}: FAQ lacks ${p.annualTotal}/year`);
+    }
+  }
 });
