@@ -38,7 +38,7 @@ const CASES = {
   ],
   percentOf: [
     // [amountMinor, bps, expected]
-    [159900, 1800, 28782],
+    [139900, 1800, 25182], // Rs 1,399 extra
     [49900, 1000, 4990],
     [4995, 1000, 500], // 499.5 -> 500
     [-4995, 1000, -500],
@@ -47,23 +47,23 @@ const CASES = {
   ],
   prorate: [
     // [amountMinor, daysLeft, daysInCycle, expected]
-    [159900, 15, 30, 79950],
-    [159900, 10, 31, 51581], // 51580.6
+    [139900, 15, 30, 69950],
+    [139900, 10, 31, 45129], // 45129.03
     [100, 1, 3, 33],
     [200, 1, 3, 67], // 66.67
     [5, 1, 2, 3], // 2.5 -> 3
     [-5, 1, 2, -3],
-    [159900, 0, 30, 0],
-    [159900, 30, 30, 159900],
+    [139900, 0, 30, 0],
+    [139900, 30, 30, 139900],
   ],
   splitTaxInclusive: [
     // [amountMinor, rateBps, taxableMinor, taxMinor]
-    [159900, 1800, 135508, 24392], // Rs 1,599 = 1,355.08 + 243.92
+    [139900, 1800, 118559, 21341], // Rs 1,399 extra = 1,185.59 + 213.41
     [1399900, 1800, 1186356, 213544], // Rs 13,999 = 11,863.56 + 2,135.44
     [4410, 1800, 3737, 673], // Rs 44.10 = 37.37 + 6.73
     [71235, 1800, 60369, 10866], // Rs 712.35 = 603.69 + 108.66
-    [10660, 1800, 9034, 1626], // Rs 106.60 = 90.34 + 16.26
-    [9554800, 1800, 8097288, 1457512], // 51 extras Rs 95,548.00 as one line
+    [9327, 1800, 7904, 1423], // 2 days of a Rs 1,399 extra carried: Rs 93.27 = 79.04 + 14.23
+    [8534800, 1800, 7232881, 1301919], // Agency 10 + 51 extras: Rs 13,999 + 51 x 1,399 = Rs 85,348.00 as one line
     [1999, 0, 1999, 0], // export / USD at 0%
     [0, 1800, 0, 0],
     [-4410, 1800, -3737, -673], // credit note mirrors the charge
@@ -71,11 +71,11 @@ const CASES = {
   ],
   splitHalves: [
     // [taxMinor, cgstMinor, sgstMinor]
-    [24392, 12196, 12196],
+    [21341, 10670, 10671], // odd paisa to SGST
     [673, 336, 337], // odd paisa to SGST
     [10866, 5433, 5433],
-    [1626, 813, 813],
-    [1457512, 728756, 728756],
+    [1423, 711, 712],
+    [1301919, 650959, 650960],
     [1, 0, 1],
     [0, 0, 0],
     [-673, -336, -337],
@@ -198,11 +198,11 @@ test("money: allocate adds up exactly", () => {
     assert.deepEqual(got, [...want], `${total} over ${weights.join(",")}`);
     assert.equal(sum(got), total);
   }
-  const extras = allocate(9554800, Array.from({ length: 51 }, () => 1));
+  const extras = allocate(8534800, Array.from({ length: 51 }, () => 1));
   assert.equal(extras.length, 51);
-  assert.equal(extras[0], 187350);
-  assert.ok(extras.slice(1).every((p) => p === 187349));
-  assert.equal(sum(extras), 9554800);
+  assert.equal(extras[0], 167350);
+  assert.ok(extras.slice(1).every((p) => p === 167349));
+  assert.equal(sum(extras), 8534800);
   assert.throws(() => allocate(100, []), RangeError);
   assert.throws(() => allocate(100, [1, -1]), RangeError);
   assert.throws(() => allocate(100, [0, 0]), RangeError);
