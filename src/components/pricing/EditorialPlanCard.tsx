@@ -169,12 +169,16 @@ export default function EditorialPlanCard({
         {content?.audience ?? plan.description}
       </p>
 
+      {/*
+        AG.9a: a figure with paise ("19,166.59") is wider than a whole one, so long amounts step down a
+        size and the unit wraps onto its own line when it doesn't fit; nothing is wider than the card.
+      */}
       <div
-        className="flex items-baseline gap-px font-bold tracking-[-0.03em] text-[#17131A]"
+        className="flex min-w-0 flex-wrap items-baseline gap-px font-bold tracking-[-0.03em] text-[#17131A]"
         style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
       >
         <span className="text-[19px] text-[#4A4350]">{symbol}</span>
-        <span className="text-[37px] leading-none">{amount}</span>
+        <span className={`${amount.length > 7 ? "text-[30px]" : "text-[37px]"} leading-none`}>{amount}</span>
         {showPer ? (
           <span
             className="ml-1 text-[12px] font-medium text-[#8B8391]"
