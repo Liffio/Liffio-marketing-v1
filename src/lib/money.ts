@@ -12,18 +12,20 @@
  * share one test table). Change all three together. Amounts here are integer minor units too: no float money.
  */
 // The currencies and their decimals, the same lists as Backend `config/paymentCurrencies.ts` (ISO 4217:
-// JPY, KRW, VND and IDR have no decimals; BHD, KWD and OMR have three). A currency not on the list throws.
+// JPY, KRW, VND, IDR, CLP and UGX have no decimals; BHD, KWD and OMR have three). A currency not on the list throws.
 const CURRENCIES: readonly string[] = [
   "INR", "USD", "EUR", "GBP", "AED", "SGD", "AUD", "CAD",
   "BDT", "BHD", "BRL", "CHF", "CNY", "CZK", "DKK", "EGP", "HKD", "IDR", "ILS", "JPY", "KES", "KRW", "KWD", "LKR", "MXN",
   "MYR", "NGN", "NOK", "NPR", "NZD", "OMR", "PHP", "PKR", "PLN", "QAR", "SAR", "SEK", "THB", "TRY", "TWD", "VND", "ZAR",
 ];
-const ZERO_DECIMAL = new Set(["JPY", "KRW", "VND", "IDR"]);
+// CLP and UGX have no decimals either. They are not payment currencies; they are known here so an amount
+// stored in them (older Payments rows) is read with the right unit instead of being refused.
+const ZERO_DECIMAL = new Set(["JPY", "KRW", "VND", "IDR", "CLP", "UGX"]);
 const THREE_DECIMAL = new Set(["BHD", "KWD", "OMR"]);
 
 /** Decimals in the currency's smallest unit. Throws for a currency not on the list. */
 export function currencyExponent(code: string): 0 | 2 | 3 {
-  if (!CURRENCIES.includes(code)) throw new Error(`Unsupported currency: ${code}`);
+  if (!CURRENCIES.includes(code) && !ZERO_DECIMAL.has(code)) throw new Error(`Unsupported currency: ${code}`);
   if (ZERO_DECIMAL.has(code)) return 0;
   if (THREE_DECIMAL.has(code)) return 3;
   return 2;
