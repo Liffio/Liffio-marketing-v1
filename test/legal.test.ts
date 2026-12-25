@@ -175,3 +175,14 @@ test("the tables that exist are rectangular", () => {
     }
   }
 });
+
+// PC.6 B (Shivam, 25 Dec 01:34): the price-change line in the Terms, word for word.
+test("the Terms say how a price change reaches paying customers, in Shivam's exact words", () => {
+  const terms = loadPolicy("terms-and-conditions");
+  assert.ok(
+    terms.includes(
+      "We may change our prices. Paying customers get at least 14 days' notice by email (30 days for yearly plans) before a higher price applies, and a lower price applies from their next renewal.",
+    ),
+  );
+  assert.ok(!/keep (their|your) price/i.test(terms));
+});
