@@ -83,6 +83,8 @@ You may only connect Instagram accounts that you own or are authorised to manage
 
 **7.6** If a payment fails, we may limit paid features until the payment is made.
 
+**7.7** We may change our prices. Paying customers get at least 14 days' notice by email (30 days for yearly plans) before a higher price applies, and a lower price applies from their next renewal.
+
 ## 8. Acceptable use
 
 You must follow our Acceptable Use Policy. It sets out what you must not send or do on Liffio, and the Meta messaging rules that apply to your automations.
