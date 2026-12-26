@@ -14,7 +14,7 @@ const footerLinks = {
     // but nowhere in the nav or footer has no internal weight pointing at it.
     { label: "Comment to DM", href: "/instagram-comment-to-dm" },
     { label: "Unlimited DMs", href: "/unlimited-instagram-dms" },
-    { label: "Is DM automation safe?", href: "/is-instagram-dm-automation-safe" },
+    { label: "Are Auto DMs safe?", href: "/is-instagram-dm-automation-safe" },
     { label: "Blog", href: "/blog" },
     { label: "Help Center", href: "/help" },
   ],
@@ -105,7 +105,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Logo theme="dark" />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-400">
-              The smartest way to automate your Instagram DMs. Grow your audience and convert followers into
+              The smartest way to put your Instagram DMs on autopilot. Grow your audience and convert followers into
               customers on autopilot.
             </p>
             <div className="mt-6 flex items-center gap-4">

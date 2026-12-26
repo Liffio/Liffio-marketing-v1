@@ -104,7 +104,7 @@ export default function HeroSection() {
               <span className="font-semibold text-gray-800">Auto DMs</span> from comments, stories & messages.
               Liffio is the <span className="font-semibold text-gray-800">Instagram auto DM</span> software with{" "}
               <span className="font-semibold text-gray-800">auto comment reply</span>, keyword triggers, and{" "}
-              <span className="font-semibold text-gray-800">DM automation</span> - running{" "}
+              <span className="font-semibold text-gray-800">Auto DMs</span> - running{" "}
               <span className="font-semibold text-gray-800">24/7</span> on autopilot.
             </p>
 

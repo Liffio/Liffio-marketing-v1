@@ -9,11 +9,11 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 export const metadata: Metadata = {
   title: "About Liffio: Built in India, Made for Creators Worldwide",
   description:
-    "Liffio is a small team from India building Instagram DM automation for creators, coaches, and agencies worldwide.",
+    "Liffio is a small team from India building Instagram Auto DMs for creators, coaches, and agencies worldwide.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Liffio",
-    description: "A small team from India building Instagram DM automation for creators worldwide.",
+    description: "A small team from India building Instagram Auto DMs for creators worldwide.",
     url: `${SITE_URL}/about`,
     siteName: siteConfig.brand.name,
     images: [{ url: `${SITE_URL}${siteConfig.meta.ogImagePath}`, width: 1200, height: 630 }],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "About Liffio",
-    description: "A small team from India building Instagram DM automation for creators worldwide.",
+    description: "A small team from India building Instagram Auto DMs for creators worldwide.",
     images: [`${SITE_URL}${siteConfig.meta.ogImagePath}`],
   },
 };

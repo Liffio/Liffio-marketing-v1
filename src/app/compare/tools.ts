@@ -71,15 +71,15 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     name: "Liffio",
     pricingUrl: "/pricing",
     verified: "13 November 2026",
-    freePlan: "Yes, $0 or ₹0, 3 automations, 2 chatbots",
+    freePlan: "Yes, $0 or ₹0, 3 Auto DMs, 2 chatbots",
     paidFrom: "See liffio.com/pricing",
     model: "Flat rate per workspace",
     dmLimit: "Unlimited on every plan, Free included",
     chatbot: "Yes, separate module, 2 on Free",
-    bestFor: "Instagram-only automation at a bill that does not move, with rupee billing.",
+    bestFor: "Instagram-only Auto DMs at a bill that does not move, with rupee billing.",
     isLiffio: true,
     assessment: [
-      "Liffio is Instagram-only: comment-to-DM on posts and Reels, public comment auto-replies, story replies and story mentions, DM reply automation, follow gating, follow-up sequences, passive email capture, and chatbots as their own module. Free costs nothing; Starter, Growth, Business and Agency are flat monthly prices, listed for your country at liffio.com/pricing. DMs are unlimited on every tier including Free, rupees are billed natively with GST, and one workspace equals one Instagram account, with Agency bundling 20 of them onto one subscription.",
+      "Liffio is Instagram-only: comment-to-DM on posts and Reels, public comment auto-replies, story replies and story mentions, auto replies to DMs, follow gating, follow-up sequences, passive email capture, and chatbots as their own module. Free costs nothing; Starter, Growth, Business and Agency are flat monthly prices, listed for your country at liffio.com/pricing. DMs are unlimited on every tier including Free, rupees are billed natively with GST, and one workspace equals one Instagram account, with Agency bundling 20 of them onto one subscription.",
       "Wrong answer if you need WhatsApp or Messenger (that is ManyChat or Chatfuel), branching or conditional logic, a flow that asks for an email and stores it, CRM sync, or revenue attribution: analytics stop at comment to DM to click. If a visual builder with conditions is the gap, InstantDM and Chatfuel ship one and Liffio does not. Liffio states it is a Meta-verified Tech Provider with App Review approval, which is Liffio's own claim, like every vendor claim here.",
     ],
   },
@@ -104,7 +104,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     bestFor: "One campaign across Instagram, Messenger and WhatsApp at once.",
     assessment: [
       "ManyChat popularised comment-to-DM and is still the default. Multi-channel by design, the most mature flow builder here, and more tutorial content than everything else on this page combined. If Instagram is one of three channels rather than the only one, nothing Instagram-only here replaces it.",
-      "Its pricing comes with a caveat: manychat.com returns a 403 to automated requests, so no figure could be read off their own page in November 2026, and this roundup publishes none rather than repeat a number from someone else's comparison post. Check it yourself. ManyChat does state the shape publicly: per contact, so cost tracks how many people interacted with your automations, not how many messages you sent. That meter reacts hardest when one Reel travels. Inro prices the same way.",
+      "Its pricing comes with a caveat: manychat.com returns a 403 to automated requests, so no figure could be read off their own page in November 2026, and this roundup publishes none rather than repeat a number from someone else's comparison post. Check it yourself. ManyChat does state the shape publicly: per contact, so cost tracks how many people your bots interacted with, not how many messages you sent. That meter reacts hardest when one Reel travels. Inro prices the same way.",
     ],
     internalLink: {
       lead: "For the whole field in long form, see",
@@ -134,7 +134,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
       "Chatfuel is a chatbot platform, not a comment-to-DM utility, and its AI agent work is the most serious here after ManyChat. As of November 2026: Business S at US$18 per month billed yearly or US$20 billed monthly, Agency S at US$90 billed yearly, no free plan and a 7-day trial. You pay per bot, then spend credits on AI replies, WhatsApp templates and lead events, and those credits do not roll over, so a busy month can run dry. That is why $18 here is not comparable to $19 elsewhere. USD only, official Graph API stated. Buy it if the conversation is the product.",
     ],
     internalLink: {
-      lead: "On keyword automation versus a bot builder, see",
+      lead: "On keyword Auto DMs versus a bot builder, see",
       href: "/chatfuel-alternative",
       label: "the Liffio versus Chatfuel comparison",
     },
@@ -159,7 +159,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     chatbot: "No chatbot layer",
     bestFor: "Managers already buying scheduling and analytics for several brands.",
     assessment: [
-      "Metricool is a scheduling and analytics suite that grew DM automation, which changes who it suits. As of November 2026, Starter covers 5 brands at $20 per month billed annually or $25 billed monthly, cheap per brand if you wanted a scheduler anyway. Two footnotes matter more than the headline: the free plan exists but comment-to-DM is not on it, and on paid plans it needs the Flows add-on at an extra $12 per month for 2,500 executions. The real price is two line items with an execution ceiling. The site does not state that it uses an official Meta API, which every other tool here claims.",
+      "Metricool is a scheduling and analytics suite that added auto DMs, which changes who it suits. As of November 2026, Starter covers 5 brands at $20 per month billed annually or $25 billed monthly, cheap per brand if you wanted a scheduler anyway. Two footnotes matter more than the headline: the free plan exists but comment-to-DM is not on it, and on paid plans it needs the Flows add-on at an extra $12 per month for 2,500 executions. The real price is two line items with an execution ceiling. The site does not state that it uses an official Meta API, which every other tool here claims.",
     ],
   },
 
@@ -235,7 +235,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     chatbot: "AI features metered by credits",
     bestFor: "Uncapped DMs on a free plan, priced in rupees too.",
     assessment: [
-      "Zorcha is the other tool here that leaves automated DMs uncapped on every tier, Free included, and that deserves credit rather than a hedge. Automations and contacts are uncapped too; it meters AI credits instead, which charges for the expensive part rather than the cheap one. As of November 2026: USD Free $0, Pro $14.99, Ultimate $39.99, Business $109.99 per month; rupees Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 per month, or ₹799, ₹1,999 and ₹5,999 annually. An Indian company, with Pro at ₹799 against ReplyRush at ₹900, so features decide it. What Free gates is capability, not volume.",
+      "Zorcha is the other tool here that leaves automated DMs uncapped on every tier, Free included, and that deserves credit rather than a hedge. Workflows and contacts are uncapped too; it meters AI credits instead, which charges for the expensive part rather than the cheap one. As of November 2026: USD Free $0, Pro $14.99, Ultimate $39.99, Business $109.99 per month; rupees Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 per month, or ₹799, ₹1,999 and ₹5,999 annually. An Indian company, with Pro at ₹799 against ReplyRush at ₹900, so features decide it. What Free gates is capability, not volume.",
     ],
     internalLink: {
       lead: "A longer look at where the two diverge is on",
@@ -273,7 +273,7 @@ export const ROUNDUP_TOOLS: RoundupTool[] = [
     chatbot: "Yes, visual flow builder and AI agent",
     bestFor: "A cheap flow builder and AI agent, paid yearly.",
     assessment: [
-      "InstantDM is the cheapest way here to get a visual flow builder and an AI agent in one product. Its page geo-localizes behind a currency selector, so as of November 2026 the rupee card reads Free ₹0, Legend Pro ₹833 a month, Trendsetter ₹1,666 and Trendsetter Pro ₹4,165, against $0, $9.99, $24.99 and $49.99 internationally. Multi Pro covers ten accounts at ₹79,999 a year or $990. Worth noting that ₹833 against $9.99 is roughly $9.90, so this rupee card is a conversion rather than an India discount. Free gives 500 DM automations per month, 1 account and 3 trigger words.",
+      "InstantDM is the cheapest way here to get a visual flow builder and an AI agent in one product. Its page geo-localizes behind a currency selector, so as of November 2026 the rupee card reads Free ₹0, Legend Pro ₹833 a month, Trendsetter ₹1,666 and Trendsetter Pro ₹4,165, against $0, $9.99, $24.99 and $49.99 internationally. Multi Pro covers ten accounts at ₹79,999 a year or $990. Worth noting that ₹833 against $9.99 is roughly $9.90, so this rupee card is a conversion rather than an India discount. Free gives 500 automated DMs per month, 1 account and 3 trigger words.",
       "One catch belongs in bold: every paid price is billed yearly and no monthly price is published at all, so ₹833 is really a commitment of about ₹10,000. Three trigger words is the limit you hit before the 500 DMs.",
     ],
   },

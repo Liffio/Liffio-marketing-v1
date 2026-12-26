@@ -63,7 +63,7 @@ const steps = [
     border: "rgba(178, 13, 143,0.18)",
     title: "Launch Your Auto DMs",
     detail:
-      "Set your keyword triggers, choose your auto DM type (comment, story, or DM reply), write your template, and go live. Liffio's DM automation handles the rest - 24/7. Most users send their first auto DM within 5 minutes.",
+      "Set your keyword triggers, choose your auto DM type (comment, story, or DM reply), write your template, and go live. Liffio's Auto DMs handle the rest, 24/7. Most users send their first auto DM within 5 minutes.",
     note: "First auto DM in under 5 minutes",
     icon: (
       <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" strokeWidth="1.6" stroke="currentColor">
@@ -345,7 +345,7 @@ function LaunchSim({ animKey }: { animKey: number }) {
           >
             <div className="flex items-center gap-1.5 mb-2">
               <LiffioLogoMark theme="light" size="xs" className="!h-4" />
-              <p className="text-[10px] font-bold text-gray-900">New Automation</p>
+              <p className="text-[10px] font-bold text-gray-900">New Auto DM</p>
             </div>
 
             <label className="text-[8px] font-semibold text-gray-400 uppercase">Trigger keyword</label>
@@ -378,7 +378,7 @@ function LaunchSim({ animKey }: { animKey: number }) {
             {live && (
               <div className="mt-2 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[8px] font-bold text-green-600">Automation active</span>
+                <span className="text-[8px] font-bold text-green-600">Auto DM active</span>
               </div>
             )}
           </div>
@@ -553,7 +553,7 @@ export default function HowItWorksSection() {
               <span className="text-foreground">in minutes.</span>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
-              No developer, no tech skills, no complicated setup - if you can send a DM, you can automate one.
+              No developer, no tech skills, no complicated setup - if you can send a DM, you can set up an Auto DM.
             </p>
             <p className="mt-4 text-sm font-medium text-gray-500" aria-live="polite">
               {steps.map((step, i) => (

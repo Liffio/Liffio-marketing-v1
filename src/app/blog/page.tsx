@@ -29,9 +29,9 @@ export default function BlogPage() {
             "@type": "Blog",
             "@id": `${SITE_URL}/blog#blog`,
             url: `${SITE_URL}/blog`,
-            name: "Instagram DM Automation Blog",
+            name: "Instagram Auto DM Blog",
             description:
-              "Guides on comment-to-DM setup, story automation, DM scripts and automation mistakes to avoid.",
+              "Guides on comment-to-DM setup, story Auto DMs, DM scripts and Auto DM mistakes to avoid.",
             publisher: { "@id": `${SITE_URL}/#organization` },
             blogPost: BLOG_POSTS.map((post) => ({
               "@type": "BlogPosting",
@@ -54,7 +54,7 @@ export default function BlogPage() {
               Blog
             </h1>
             <p className="mt-4 text-lg text-gray-600">
-              Tips, guides, and insights on Instagram DM automation
+              Tips, guides, and insights on Instagram Auto DMs
             </p>
           </div>
         </section>

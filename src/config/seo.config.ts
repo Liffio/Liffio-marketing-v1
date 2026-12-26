@@ -148,9 +148,9 @@ export function buildPageMetadata({
 }
 
 export const rootSeo = buildPageMetadata({
-  title: "Liffio: Instagram DM Automation for Creators and Brands",
+  title: "Liffio: Instagram Auto DMs for Creators and Brands",
   description:
-    "Comment to DM automation and Instagram chatbots on the official Instagram API. Unlimited DMs on every plan. Free plan with 2 live chatbots, no card needed.",
+    "Comment to DM Auto DMs and Instagram chatbots on the official Instagram API. Unlimited DMs on every plan. Free plan with 2 live chatbots, no card needed.",
   pathname: "/",
   ogImagePath: siteConfig.meta.ogImagePath,
   ogImageAlt: siteConfig.meta.ogImageAlt,
@@ -166,21 +166,21 @@ export const rootSeo = buildPageMetadata({
  */
 export const pricingSeo = (dollars: string, rupees: string): Metadata =>
   buildPageMetadata({
-    title: `Instagram DM Automation Pricing: Free Plan, ${dollars} or ${rupees}/mo`,
+    title: `Instagram Auto DM Pricing: Free Plan, ${dollars} or ${rupees}/mo`,
     description: `Free plan with 2 live chatbots, no credit card. From ${dollars}/mo, or ${rupees}/mo in India, GST included. Unlimited DMs and chatbots on every plan.`,
     pathname: "/pricing",
   });
 
 export const pageSeo = {
   features: buildPageMetadata({
-    title: "Instagram DM & Comment Automation Features | Liffio",
+    title: "Instagram Auto DM and Comment Reply Features | Liffio",
     description:
-      "Comment-to-DM, chatbots, story reply, DM sequences, follow gating, and more. Every automation type in one place. Built on Instagram’s official API.",
+      "Comment-to-DM, chatbots, story reply, DM sequences, follow gating, and more. Every Auto DM type in one place. Built on Instagram’s official API.",
     pathname: "/features",
   }),
   // Used only while there is no published pricing: no price is ever typed here. See pricingSeo().
   pricing: buildPageMetadata({
-    title: "Instagram DM Automation Pricing: Free and Paid Plans",
+    title: "Instagram Auto DM Pricing: Free and Paid Plans",
     description:
       "Free plan with 2 live chatbots, no credit card. Flat monthly prices, GST included in India. Unlimited DMs and chatbots on every plan.",
     pathname: "/pricing",
@@ -188,9 +188,9 @@ export const pageSeo = {
   blog: buildPageMetadata({
     // 630px -> 537px. "and Tutorials" dropped; "Guides" already covers it and
     // the description spells out the tutorial topics.
-    title: "Instagram DM Automation Blog: Guides and Scripts | Liffio",
+    title: "Instagram Auto DM Blog: Guides and Scripts | Liffio",
     description:
-      "How-to guides on comment-to-DM setup, story automation, DM scripts that convert, and common automation mistakes to avoid.",
+      "How-to guides on comment-to-DM setup, story Auto DMs, DM scripts that convert, and common Auto DM mistakes to avoid.",
     pathname: "/blog",
   }),
   help: buildPageMetadata({
@@ -206,7 +206,7 @@ export const pageSeo = {
     // "recurring commissions" is still the first thing the description says.
     title: "Liffio Affiliate Program: Earn on Instagram DM Tool Referrals",
     description:
-      "Earn recurring commissions promoting Liffio, the Instagram DM automation and auto comment tool for creators and agencies.",
+      "Earn recurring commissions promoting Liffio, the Instagram auto DM and auto comment tool for creators and agencies.",
     pathname: "/affiliate",
   }),
   creatorsProgram: buildPageMetadata({

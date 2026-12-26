@@ -50,7 +50,7 @@ function getBenefits(businessPlanValue: string) {
   return [
     {
       title: "Free Business Plan",
-      description: `Our ${businessPlanValue ? `${businessPlanValue} ` : ""}Business plan at zero cost. Every Business feature unlocked from day one, with up to 250 automations and Liffio branding kept on.`,
+      description: `Our ${businessPlanValue ? `${businessPlanValue} ` : ""}Business plan at zero cost. Every Business feature unlocked from day one, with up to 250 Auto DMs and Liffio branding kept on.`,
       tag: businessPlanValue ? `Worth ${businessPlanValue}` : "Program benefit",
     },
     {
@@ -60,9 +60,9 @@ function getBenefits(businessPlanValue: string) {
       tag: "Unlimited live chatbots",
     },
     {
-      title: "Up to 250 Automations",
+      title: "Up to 250 Auto DMs",
       description:
-        "Everything in Business, with up to 250 comment-to-DM automations across your posts. Every one sends unlimited automated DMs, with no throttling and no hidden per-message fees.",
+        "Everything in Business, with up to 250 comment-to-DM Auto DMs across your posts. Every one sends unlimited automated DMs, with no throttling and no hidden per-message fees.",
       tag: "Up to 250 workflows",
     },
     ...STATIC_BENEFITS,
@@ -85,7 +85,7 @@ const REQUIREMENTS = [
   },
   {
     label: "Activity",
-    text: "Keep at least 2 active automation campaigns running every 30 days",
+    text: "Keep at least 2 active Auto DM campaigns running every 30 days",
   },
   {
     label: "Branding",
@@ -107,7 +107,7 @@ const HOW_STEPS = [
   {
     num: "3",
     title: "Start for Free",
-    desc: "Accepted creators get immediate Business plan access, chatbots included, at zero cost from day one, with up to 250 automations. Liffio branding stays on.",
+    desc: "Accepted creators get immediate Business plan access, chatbots included, at zero cost from day one, with up to 250 Auto DMs. Liffio branding stays on.",
   },
 ];
 
@@ -275,7 +275,7 @@ export default function CreatorsProgramContent({ businessPlanValue }: { business
               Everything Included. No Strings.
             </h2>
             <p className="text-gray-500 max-w-xl mx-auto text-sm sm:text-base">
-              Accepted creators get the Business plan, chatbots included. Not a trial: every Business feature from day one, with up to 250 automations and Liffio branding kept on.
+              Accepted creators get the Business plan, chatbots included. Not a trial: every Business feature from day one, with up to 250 Auto DMs and Liffio branding kept on.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -11,7 +11,7 @@ import { TechBadge } from "@/components/TechBadge";
 import { siteConfig } from "@/config/site.config";
 
 const HIGHLIGHTS = [
-  { value: String(FEATURES.length), label: "Automation types" },
+  { value: String(FEATURES.length), label: "Auto DM types" },
   { value: "10 to 60s", label: "Custom DM delay" },
   { value: "24/7", label: "Autopilot mode" },
   { value: "1", label: "Dashboard for all" },
@@ -91,7 +91,7 @@ export default function FeaturesPageContent() {
             className="font-extrabold leading-tight text-[#0a0a0a]"
             style={{ fontFamily: "var(--font-outfit,sans-serif)", fontSize: "clamp(2.25rem,5vw,3.75rem)" }}
           >
-            Powerful Automations.{" "}
+            Powerful Auto DMs.{" "}
             <span className="gradient-text">One Dashboard.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
@@ -262,7 +262,7 @@ export default function FeaturesPageContent() {
             >
               Plus everything else in one workspace
             </h2>
-            <p className="mt-2 text-gray-500">DM automation is the core - the rest helps you measure and scale.</p>
+            <p className="mt-2 text-gray-500">Auto DMs are the core. The rest helps you measure and scale.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PLATFORM_EXTRAS.map((item) => (
@@ -281,7 +281,7 @@ export default function FeaturesPageContent() {
             className="text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
             style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
           >
-            Ready to automate every touchpoint?
+            Ready to put every touchpoint on autopilot?
           </h2>
           <p className="mt-3 text-gray-600">Connect Instagram and go live in minutes. No credit card required.</p>
           <a href={siteConfig.urls.appSignup} className="btn-primary mt-6 inline-flex items-center gap-2">

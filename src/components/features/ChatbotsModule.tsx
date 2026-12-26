@@ -80,7 +80,7 @@ export default function ChatbotsModule() {
         </div>
         <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
           {[
-            { label: "Separate from automations", color: "#ff7c49" },
+            { label: "Separate from Auto DMs", color: "#ff7c49" },
             { label: "2 live chatbots free", color: "#f5184c" },
             { label: "Leads straight to your list", color: "#b20d8f" },
           ].map((chip) => (

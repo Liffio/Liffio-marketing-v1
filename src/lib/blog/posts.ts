@@ -61,9 +61,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "instagram-dm-automation-pricing-india",
     category: "Pricing",
-    title: "Instagram DM Automation Pricing in India (2026)",
+    title: "Instagram Auto DM Pricing in India (2026)",
     excerpt:
-      "What Instagram DM automation actually costs in India, which tools discount for India rather than just converting, what GST and a tax invoice change about the comparison, and why the sticker price is rarely what you pay.",
+      "What Instagram Auto DMs actually cost in India, which tools discount for India rather than just converting, what GST and a tax invoice change about the comparison, and why the sticker price is rarely what you pay.",
     readTime: "12 min read",
     date: "October 21, 2026",
     author: "Liffio Team",
@@ -80,8 +80,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The sticker price is not the price",
         paragraphs: [
-          "Shopping for Instagram DM automation in India is confusing for a reason that has nothing to do with the rupee amount on the pricing page. Three pricing models are competing in this market, and they produce wildly different bills from similar-looking headline numbers.",
-          "The first is flat monthly pricing: you pay a fixed amount and the usage is included. The second is per-contact pricing, where the bill is driven by how many unique people your automations messaged that month. The third, common among platforms that sell Instagram alongside WhatsApp, is a base plan plus per-message charges plus paid add-ons. Only the first lets you know in advance what you will pay. The other two are priced on things you want more of, which is an odd thing to agree to when the point of the tool is handling more conversations.",
+          "Shopping for Instagram Auto DMs in India is confusing for a reason that has nothing to do with the rupee amount on the pricing page. Three pricing models are competing in this market, and they produce wildly different bills from similar-looking headline numbers.",
+          "The first is flat monthly pricing: you pay a fixed amount and the usage is included. The second is per-contact pricing, where the bill is driven by how many unique people your Auto DMs messaged that month. The third, common among platforms that sell Instagram alongside WhatsApp, is a base plan plus per-message charges plus paid add-ons. Only the first lets you know in advance what you will pay. The other two are priced on things you want more of, which is an odd thing to agree to when the point of the tool is handling more conversations.",
           "Everything priced below was read from the vendor's own pricing page on 13 November 2026, and every one of those pages is linked under Sources at the end. Nothing is copied from another comparison article. Where a vendor does not publish a price, this post says so instead of guessing.",
         ],
       },
@@ -94,20 +94,20 @@ export const BLOG_POSTS: BlogPost[] = [
              instantdm.com were read with curl. Both publish full rupee rate
              cards when loaded in an India-geolocated browser. The real count,
              verified 2026-11-13, is SIX of twelve. Do not revert it. */
-          "Twelve Instagram DM automation tools were checked on 13 November 2026. Six publish a price in rupees: Liffio, SendDM, InstantDM, ReplyRush, SuperProfile and Zorcha. That is half the market, so if you came here expecting \"has an INR price\" to narrow the field down to one or two tools, it does not. It is table stakes now.",
+          "Twelve Instagram auto DM tools were checked on 13 November 2026. Six publish a price in rupees: Liffio, SendDM, InstantDM, ReplyRush, SuperProfile and Zorcha. That is half the market, so if you came here expecting \"has an INR price\" to narrow the field down to one or two tools, it does not. It is table stakes now.",
           "There is a catch worth knowing before you read any of those numbers, because it caught us. These pricing pages geo-localize. Fetch senddm.ai/pricing from a server outside India and it serves dollars; load it on a connection in India and it serves a full rupee rate card with the same tier names. So a currency claim is only as good as where the browser was sitting. Every rupee figure below was read on an Indian connection, and every dollar figure alongside it was read on the international view of the same page.",
           /* https://instantdm.com/pricing, verified 2026-11-13 in BOTH views:
              curl for the international card, an India-geolocated browser for the
              rupee card. An earlier pass claimed the INR selector showed no INR
              prices. False: there is a full rupee card.
-             India: Free ₹0 (500 DM automations/mo), Legend Pro ₹833/mo billed
+             India: Free ₹0 (500 automated DMs/mo), Legend Pro ₹833/mo billed
              yearly, Trendsetter ₹1,666/mo billed yearly, Trendsetter Pro
              ₹4,165/mo billed yearly, Multi Pro ₹667 per account per month or
              ₹79,999/yr for 10 accounts. Multi Starter not captured in INR.
              International: Free $0, Legend Pro $9.99/mo billed yearly,
              Trendsetter $24.99, Trendsetter Pro $49.99, Multi Pro $990/yr for
              10 accounts, Multi Starter $160/yr for 3 accounts. */
-          "InstantDM is one of the two we had wrong. Its pricing page does carry a USD and INR selector, and switched to INR on an Indian connection it prints real amounts as of November 2026 (instantdm.com/pricing): Free at ₹0 with 500 DM automations a month, Legend Pro at ₹833 a month billed yearly, Trendsetter at ₹1,666, Trendsetter Pro at ₹4,165, and Multi Pro at ₹667 per account per month or ₹79,999 a year for ten accounts. Internationally the same ladder is $0, $9.99, $24.99 and $49.99 a month billed yearly, with Multi Pro at $990 a year for ten accounts and a Multi Starter at $160 a year for three.",
+          "InstantDM is one of the two we had wrong. Its pricing page does carry a USD and INR selector, and switched to INR on an Indian connection it prints real amounts as of November 2026 (instantdm.com/pricing): Free at ₹0 with 500 automated DMs a month, Legend Pro at ₹833 a month billed yearly, Trendsetter at ₹1,666, Trendsetter Pro at ₹4,165, and Multi Pro at ₹667 per account per month or ₹79,999 a year for ten accounts. Internationally the same ladder is $0, $9.99, $24.99 and $49.99 a month billed yearly, with Multi Pro at $990 a year for ten accounts and a Multi Starter at $160 a year for three.",
           /* https://senddm.ai/pricing, verified 2026-11-13 in BOTH views: curl
              for the international card, an India-geolocated browser for the
              rupee card. Tier names identical in both regions.
@@ -139,9 +139,9 @@ export const BLOG_POSTS: BlogPost[] = [
           /* https://instantdm.com/pricing, verified 2026-11-13 in both regional
              views. Annual billing only on the paid tiers. Multi Starter was not
              captured in INR, so it is quoted in USD only. */
-          "InstantDM: Free ₹0 with 500 DM automations a month, Legend Pro ₹833 a month billed yearly, Trendsetter ₹1,666, Trendsetter Pro ₹4,165, and Multi Pro ₹667 per account per month or ₹79,999 a year for ten accounts, against $0, $9.99, $24.99, $49.99 and $990 a year for ten accounts internationally, all as of November 2026. A Multi Starter at $160 a year for three accounts appears on the international card; we did not capture a rupee figure for it.",
+          "InstantDM: Free ₹0 with 500 automated DMs a month, Legend Pro ₹833 a month billed yearly, Trendsetter ₹1,666, Trendsetter Pro ₹4,165, and Multi Pro ₹667 per account per month or ₹79,999 a year for ten accounts, against $0, $9.99, $24.99, $49.99 and $990 a year for ten accounts internationally, all as of November 2026. A Multi Starter at $160 a year for three accounts appears on the international card; we did not capture a rupee figure for it.",
           /* zorcha.com/in/pricing/ and zorcha.com/pricing/, verified 2026-11-13. */
-          "Zorcha: Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 a month in India, or ₹799, ₹1,999 and ₹5,999 a month on annual billing, against $0, $14.99, $39.99 and $109.99 monthly internationally, as of November 2026. Automations, DMs and contacts are unlimited on every tier including Free. What it meters instead is AI: credits of 15K, 150K, 1.5M and 7.5M by tier, and AI FAQs capped at 20, 40, 80 and 80.",
+          "Zorcha: Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999 a month in India, or ₹799, ₹1,999 and ₹5,999 a month on annual billing, against $0, $14.99, $39.99 and $109.99 monthly internationally, as of November 2026. Workflows, DMs and contacts are unlimited on every tier including Free. What it meters instead is AI: credits of 15K, 150K, 1.5M and 7.5M by tier, and AI FAQs capped at 20, 40, 80 and 80.",
           /* replyrush.com/pricing, verified 2026-11-13. Monthly billing only, no
              annual option published. Both currencies print on ONE page. */
           "ReplyRush: Free ₹0, Lite ₹900, Boost ₹2,100, MAX ₹8,400 a month, against $0, $10, $25 and $100, monthly billing only, as of November 2026. It prints both currencies on the same page rather than geo-switching. The axis here is DM caps: 1,500, 7,500, 40,000 and 400,000 a month, with 1, 1, 3 and 5 Instagram accounts. No AI chatbot.",
@@ -154,22 +154,22 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Why per-contact pricing behaves badly for creators",
         paragraphs: [
           "Per-contact billing counts unique people reached, usually resetting monthly. That sounds proportionate until you notice what it is indexed to: reach. The best thing that can happen to a creator is a Reel that finds twenty thousand people who have never heard of them. Under per-contact pricing, that is also the thing that moves the invoice.",
-          "The practical result is a decision nobody should have to make. A post performs, the comments arrive, and instead of serving the people asking you are working out which tier you are about to cross. Some people turn the automation off halfway through a campaign, which means switching off the thing answering their customers because answering them costs money.",
+          "The practical result is a decision nobody should have to make. A post performs, the comments arrive, and instead of serving the people asking you are working out which tier you are about to cross. Some people turn their Auto DMs off halfway through a campaign, which means switching off the thing answering their customers because answering them costs money.",
           /* inro.social/pricing, verified 2026-11-13: Free is 100 activated contacts/month; Pro bills on contacts activated that month. */
           /* manychat.com/pricing, verified 2026-11-13 in a real browser; see the source comment in the rupee-price section above for the full ladder and the fetch-blocking note. */
-          "Two tools here are openly on that model, and both publish the caps. ManyChat prices by Active Contact, which it defines as one real person your automations interacted with during a monthly billing period, counted once for that month: 25 of them on the free plan, 250 on Essential at $14 a month, 2,500 on Pro at $29, 7,500 on Business at $69 and 25,000 on Advanced at $139, all as of November 2026 (manychat.com/pricing). Crossing a cap does not switch your automations off, it adds a small overage fee for each extra Active Contact, and annual plans still count contacts monthly and bill the overage monthly. Inro is on the same model: its free tier allows 100 activated contacts a month, and Pro, from EUR 12.99 a month as of November 2026 (inro.social/pricing), bills on the contacts you activate that month.",
+          "Two tools here are openly on that model, and both publish the caps. ManyChat prices by Active Contact, which it defines as one real person your bots interacted with during a monthly billing period, counted once for that month: 25 of them on the free plan, 250 on Essential at $14 a month, 2,500 on Pro at $29, 7,500 on Business at $69 and 25,000 on Advanced at $139, all as of November 2026 (manychat.com/pricing). Crossing a cap does not switch your bots off, it adds a small overage fee for each extra Active Contact, and annual plans still count contacts monthly and bill the overage monthly. Inro is on the same model: its free tier allows 100 activated contacts a month, and Pro, from EUR 12.99 a month as of November 2026 (inro.social/pricing), bills on the contacts you activate that month.",
           "So ask one question of every tool: does the price change if a post does ten times better than planned? That single answer separates the models faster than any feature table.",
         ],
       },
       {
         heading: "The add-on trap on base-plus-usage plans",
         paragraphs: [
-          "The third model catches Indian buyers most often, because the headline number genuinely is low. A base plan looks affordable, then keyword automation turns out to be a separate paid module, the AI assistant is another line, extra seats are priced per user, and messages are billed per delivery on top.",
+          "The third model catches Indian buyers most often, because the headline number genuinely is low. A base plan looks affordable, then keyword auto replies turn out to be a separate paid module, the AI assistant is another line, extra seats are priced per user, and messages are billed per delivery on top.",
           /* metricool.com/pricing/ (note: /prices/ 404s), verified 2026-11-13. Flows add-on $12/EUR 10 per month for 2,500 executions; Flows absent from the Free plan's feature list. */
           "Metricool is the cleanest illustration, and not because it is doing anything underhand. Starter is $20 a month on annual billing or $25 monthly for up to 5 brands, and Advanced is $53 annual or $67 monthly for 15 brands, as of November 2026 (metricool.com/pricing). But comment-to-DM lives in the Flows add-on, an extra $12 or EUR 10 a month for 2,500 executions, and Flows is not available on the Free plan at all. Comparing Metricool's $20 against another tool's $20 overstates the parity by exactly the price of the add-on you came for.",
           /* chatfuel.com/pricing, verified 2026-11-13: no free plan, trial only; per-bot plus metered credits; unused credits do not roll over. */
           "Chatfuel is the metered-credit version of the same shape. Business S is US$18 a month billed yearly, US$216 a year, or US$20 monthly, as of November 2026 (chatfuel.com/pricing). There is no free plan, only a trial. AI replies, WhatsApp templates and lead events all draw down credits, and unused credits do not roll over.",
-          "There is nothing dishonest about any of that, as long as you add it up before you commit. The mistake is comparing a base plan against an all-in plan and concluding the base plan is cheaper. Write down the four numbers you will actually pay each month: base, the add-on that unlocks the automation you came for, seats, and expected volume. If basic keyword automation is not in the plan you are quoting, you are not quoting the price of the product you want.",
+          "There is nothing dishonest about any of that, as long as you add it up before you commit. The mistake is comparing a base plan against an all-in plan and concluding the base plan is cheaper. Write down the four numbers you will actually pay each month: base, the add-on that unlocks the feature you came for, seats, and expected volume. If basic keyword auto replies are not in the plan you are quoting, you are not quoting the price of the product you want.",
         ],
       },
       {
@@ -177,7 +177,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           /* src/config/pricing.config.ts indiaPricingPlans, read 2026-11-13. Do not retype these from memory. */
           "Liffio prices flat, in rupees, through Razorpay. Free costs nothing, and the prices of Starter, Growth, Business and Agency are at liffio.com/pricing. Annual billing charges ten months instead of twelve, so two months are free.",
-          "Automated DMs are not metered on any of those plans, Free included, and there is no per-contact fee. What the plan decides is how many automation workflows you can run at once: 3 on Free, 50 on Starter, and unlimited on Growth, Business and Agency. Free also includes 2 live chatbots. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login, so you authorise on Instagram's own consent screen and never hand over a password.",
+          "Automated DMs are not metered on any of those plans, Free included, and there is no per-contact fee. What the plan decides is how many Auto DMs you can run at once: 3 on Free, 50 on Starter, and unlimited on Growth, Business and Agency. Free also includes 2 live chatbots. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login, so you authorise on Instagram's own consent screen and never hand over a password.",
           "Rupee prices include GST, so the amount shown is the amount charged, and a GST tax invoice is issued for every payment.",
           "Two honest caveats, because unmetered DMs are the main reason Indian buyers pick Liffio and the claim is not unique. Zorcha gives unlimited DMs on every tier including its free one, and publishes rupee prices, so against Zorcha it is a straight tie. SendDM gives unlimited DMs on every paid tier too, and publishes rupee prices, so against SendDM the only DM-volume difference is the free plan, where SendDM stops at 300 a month and Liffio stops nowhere. Anyone telling you that unlimited DMs is what separates Liffio from SendDM has not read SendDM's pricing page.",
           "What does separate them, in India specifically, is the combination rather than any single line: a rupee price list, a GST tax invoice from an Indian entity, no DM ceiling on any plan including Free, and chatbots as their own module. The decision against Zorcha and SendDM moves to AI metering, the chatbot layer, workflow limits, the invoice and support, not to scarcity.",
@@ -214,7 +214,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "What this costs a creator, a shop and an agency",
         paragraphs: [
           "Run the numbers on the month you hope for, not the month you expect. A Reel that reaches 200,000 people and turns 2 percent of them into trigger comments is 4,000 comments and 4,000 DMs in a few days. On a tool capped at 1,500 DMs a month you stopped answering buyers before lunch on day one. On a per-contact plan you crossed a tier. On a flat plan with unmetered DMs nothing happened to the bill. Same Reel, three different invoices.",
-          "For a shop doing 30 to 50 price comments a day, every free tier in this market is enough on raw volume. What will bite is how many automation workflows you can keep running at once, because a shop wants one keyword per product, not one keyword per shop. On Liffio that is 3 at a time on Free and 50 on Starter.",
+          "For a shop doing 30 to 50 price comments a day, every free tier in this market is enough on raw volume. What will bite is how many Auto DMs you can keep running at once, because a shop wants one keyword per product, not one keyword per shop. On Liffio that is 3 at a time on Free and 50 on Starter.",
           "For an agency the cost driver is accounts, not messages. Price the number of Instagram accounts you must connect before you look at a single feature, and be ready for the answers to be far apart. As of November 2026: SendDM's Scale tier covers 20 accounts at ₹1,439 a month on annual billing, InstantDM's Multi Pro covers ten at ₹79,999 a year, ReplyRush covers 5 accounts at ₹8,400 a month, LinkDM covers 10 at $99 a month, and Liffio's Agency plan is 20 workspaces at the price on liffio.com/pricing. On headline price per account SendDM wins that list outright, and we are not going to pretend otherwise. What differs is what an account gets you: a Liffio workspace is a full Business workspace with chatbots, isolated per client, on one GST invoice. Price the shape you need, not the row that looks cheapest.",
           "One requirement is specific to India and almost no pricing page mentions it: people comment in Hinglish and they misspell. Price, priice, prize, kitna, price kya hai. If keyword matching is exact-match only you will miss real buyers who raised their hand. Liffio matches on contains, so GUIDE also catches \"guide please\", though contains matching does not fix a misspelling. SuperProfile states that its keyword intent matching handles typos and Hinglish. Ask any other vendor directly, because the pricing page will not tell you.",
         ],
@@ -236,19 +236,19 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     faq: [
       {
-        question: "How much does Instagram DM automation cost in India?",
+        question: "How much do Instagram Auto DMs cost in India?",
         answer:
           "It ranges from free to tens of thousands of rupees a month, and the spread is mostly about the pricing model rather than the feature set. Among the other five tools that publish rupee prices, as of November 2026, paid plans start at ₹399 a month on SendDM's Creator tier on annual billing, ₹499 on SuperProfile after a ₹99 first month, ₹833 on InstantDM billed yearly, ₹900 on ReplyRush and ₹1,199 on Zorcha. Tools that bill per contact or per message can start lower and end much higher, because the bill moves with volume. Liffio's Indian prices, GST included, are at liffio.com/pricing, with automated DMs not metered on any of them.",
       },
       {
-        question: "Which Instagram DM automation tools publish INR pricing?",
+        question: "Which Instagram auto DM tools publish INR pricing?",
         answer:
           "Six of the twelve checked on 13 November 2026: Liffio, SendDM, InstantDM, ReplyRush, SuperProfile and Zorcha. That is half the market, so a rupee price is no longer a differentiator. Worth knowing that several of these pages geo-localize, so a fetch from outside India shows dollars even when a rupee card exists; SendDM and InstantDM both look dollar-only until you load them on an Indian connection. The six that publish no rupee price, re-checked in an Indian browser on the same date: ManyChat, Chatfuel, LinkDM and CreatorFlow in USD, Metricool in USD and EUR, Inro in EUR. ManyChat's ladder runs from $0 to $139 a month as of November 2026 and shows no rupee price even with the billing country set to India (manychat.com/pricing). The sharper question is whether a rupee price is a real India discount or a conversion: SendDM's ₹399 is about $4.75 against its own $9, while InstantDM's ₹833 is about $9.90 against $9.99.",
       },
       {
         question: "Is there a free Instagram comment-to-DM tool in India?",
         answer:
-          "Yes, several, though what is free varies a lot. Check whether the free plan includes keyword comment-to-DM at all, whether it is capped by contacts or messages, and whether it expires. As of November 2026, Metricool's free plan excludes the Flows add-on that contains comment-to-DM, Chatfuel has no free plan at all, ReplyRush's free tier allows 1,500 DMs a month and Inro's allows 100 activated contacts. Liffio's free plan includes keyword triggers on posts and Reels, public comment auto-replies and unmetered automated DMs, limited to 3 automation workflows at a time and 2 live chatbots, with no card and no expiry.",
+          "Yes, several, though what is free varies a lot. Check whether the free plan includes keyword comment-to-DM at all, whether it is capped by contacts or messages, and whether it expires. As of November 2026, Metricool's free plan excludes the Flows add-on that contains comment-to-DM, Chatfuel has no free plan at all, ReplyRush's free tier allows 1,500 DMs a month and Inro's allows 100 activated contacts. Liffio's free plan includes keyword triggers on posts and Reels, public comment auto-replies and unmetered automated DMs, limited to 3 Auto DMs at a time and 2 live chatbots, with no card and no expiry.",
       },
       {
         question: "Do Indian prices include GST?",
@@ -256,7 +256,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "On Liffio, yes: rupee prices are GST-inclusive, the amount shown is the amount charged, and a GST tax invoice is issued for every payment. This is not universal, so check. Some platforms quote rupee prices excluding GST and add it at checkout, and some only mention GST in the context of KYC rather than invoicing.",
       },
       {
-        question: "Can I claim GST input credit on an Instagram automation subscription?",
+        question: "Can I claim GST input credit on an Instagram Auto DM subscription?",
         answer:
           "If you are GST-registered and the supplier is Indian, a tax invoice carrying a GSTIN is what your accountant needs, and Liffio issues one for every payment. A dollar subscription from a foreign vendor is an import of service and is treated differently: in most cases the liability sits with you under the reverse charge mechanism and has to be reported in your returns. Confirm the treatment with your CA, not with a blog post.",
       },
@@ -385,7 +385,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Linking to the homepage instead of the product. Making someone search your catalogue after they told you which item they wanted is the opposite of helpful.",
           "A link that breaks on mobile. Everyone who reads this DM is on a phone. Test it on a phone.",
           "Not testing at all before promoting the post. Comment from a second account first and check three things: the DM lands, the link opens, and the public reply reads the way you meant it.",
-          "Letting the keyword outlive the product. When the item sells out, either update the DM to say so with an alternative, or turn the automation off. A DM confidently selling something you no longer have is worse than silence.",
+          "Letting the keyword outlive the product. When the item sells out, either update the DM to say so with an alternative, or turn the Auto DM off. A DM confidently selling something you no longer have is worse than silence.",
         ],
       },
     ],
@@ -393,7 +393,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Can I use a different keyword for every product?",
         answer:
-          "Yes, and for a shop it is usually the better setup. Each automation watches one post for one keyword, so a keyword per product lets each DM carry that product's real price and link. How many you can have at once depends on the plan: 3 on Liffio's free plan, 50 on Starter, and unlimited on Growth, Business and Agency.",
+          "Yes, and for a shop it is usually the better setup. Each Auto DM watches one post for one keyword, so a keyword per product lets each DM carry that product's real price and link. How many you can have at once depends on the plan: 3 on Liffio's free plan, 50 on Starter, and unlimited on Growth, Business and Agency.",
       },
       {
         question: "Should I put the price in the DM or just the link?",
@@ -403,7 +403,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "What if someone replies to the automated DM?",
         answer:
-          "Then you have a conversation, which is the point. The automation gets them the number; a person takes it from there. If the same follow-up questions keep arriving, a chatbot can handle the first round of them, which is a separate module from comment-to-DM.",
+          "Then you have a conversation, which is the point. The Auto DM gets them the number; a person takes it from there. If the same follow-up questions keep arriving, a chatbot can handle the first round of them, which is a separate module from comment-to-DM.",
       },
       {
         question: "Does this work on Reels as well as feed posts?",
@@ -417,14 +417,14 @@ export const BLOG_POSTS: BlogPost[] = [
         url: "https://liffio.com/blog/how-to-turn-instagram-comments-into-dms",
       },
       {
-        label: "Instagram comment-to-DM automation on Liffio",
+        label: "Instagram comment-to-DM Auto DMs on Liffio",
         url: "https://liffio.com/instagram-comment-to-dm",
       },
     ],
   },
   {
     slug: "how-to-turn-instagram-comments-into-dms",
-    category: "Automation",
+    category: "Auto DMs",
     title: "How to Turn Instagram Comments Into DMs Automatically",
     excerpt:
       "A practical walkthrough for comment-to-DM setup: picking keywords, writing messages people actually open, and testing before a post goes viral.",
@@ -448,14 +448,14 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Short words win. LINK, GUIDE, PRICE, and YES work because they are easy to spell on a phone and easy to remember from a five-second Reel hook.",
           "Match the word to what you said in the video. If you say \"comment MENU for the meal plan,\" do not set the trigger to DOWNLOAD. People comment what they heard, not what is in your head.",
-          "One post, one keyword is a good rule when you are starting. You can always clone the automation for the next post once you know the open rate and click rate on the link.",
+          "One post, one keyword is a good rule when you are starting. You can always clone the Auto DM for the next post once you know the open rate and click rate on the link.",
         ],
       },
       {
         heading: "Set it up in Liffio (about five minutes)",
         paragraphs: [
           "Connect Instagram through Instagram Login so you are on the official API, not a grey-market login that risks the account.",
-          "Create a Comment automation, choose the post or Reel, and type the trigger exactly as you want it matched. Most teams use \"contains\" matching so GUIDE also catches \"guide please\".",
+          "Create a Comment Auto DM, choose the post or Reel, and type the trigger exactly as you want it matched. Most teams use \"contains\" matching so GUIDE also catches \"guide please\".",
           "Write the DM in two or three short lines. Put the link on its own line or use a DM button. Set the delay to something between 15 and 45 seconds. Instant DMs can feel abrupt; a short pause gives the reply a natural conversational rhythm.",
           "Turn on a public reply if you want social proof under the comment. Something like \"Sent you a DM with the link\" stops the same person from commenting twelve times because they think it broke.",
           "Before you promote the post, comment from a second account and confirm the DM lands, the link opens on mobile, and the public reply looks right.",
@@ -474,7 +474,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "When manual replies stop scaling",
         paragraphs: [
           "Past roughly fifty comments in an hour, you will miss people. Missed comments mean missed sales and annoyed followers who think you are ignoring them.",
-          "Automation does not replace a real conversation when someone has a specific problem. It replaces the repetitive \"here is the link\" work so you can spend inbox time on people who are ready to buy or need support.",
+          "Auto DMs do not replace a real conversation when someone has a specific problem. They replace the repetitive \"here is the link\" work so you can spend inbox time on people who are ready to buy or need support.",
           "Track two numbers per post: how many trigger comments you got and how many unique clicks the DM link got. If comments are high and clicks are low, the DM copy or the offer is the bottleneck, not the tool.",
         ],
       },
@@ -492,7 +492,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Can I use more than one keyword on the same post?",
         answer:
-          "You can run separate automations per keyword, or use trigger blocks on Starter and up if you want different messages for LINK vs PRICE on one post.",
+          "You can run separate Auto DMs per keyword, or use trigger blocks on Starter and up if you want different messages for LINK vs PRICE on one post.",
       },
     ],
     references: [
@@ -511,7 +511,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Strategy",
     title: "ManyChat Alternatives for Instagram: 12 Tools Compared (2026)",
     excerpt:
-      "Twelve Instagram DM automation tools, with prices read from their own pricing pages in November 2026, an honest best-for line on each, and a section on who should not buy Liffio.",
+      "Twelve Instagram auto DM tools, with prices read from their own pricing pages in November 2026, an honest best-for line on each, and a section on who should not buy Liffio.",
     readTime: "15 min read",
     date: "November 13, 2026",
     author: "Liffio Team",
@@ -548,7 +548,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "The default, and for good reason: Instagram, Messenger, WhatsApp and SMS in one flow builder, the longest track record in the category, and still the obvious choice if you run ads into a Messenger bot. It describes itself as an official Meta-approved partner and an Official Meta Business Partner, which is its own claim and not something verified here.",
           /* https://manychat.com/pricing, verified 2026-11-13 in a real browser. manychat.com blocks automated fetching: a domain-wide Cloudflare bot check returns HTTP 403 to curl, WebFetch and headless engines, and the interstitial clears after about 8 seconds in a real signed-in Chrome. Refresh in a REAL browser, never with curl, and do not swap these figures back for "not publicly listed" because an automated fetch failed. Monthly / annual / active contacts: Free $0, 25; Essential $14, $168/yr (18% off), 250; Pro $29, $348/yr (25% off), 2,500; Business $69, $828/yr (30% off), 7,500; Advanced $139, $1,668/yr, 25,000. Channels 2/2/3/unlimited/unlimited, users 1/2/3/5/10. Prices exclude tax and depend on billing country. USD only: /pricing?country=IN still showed $29/mo with no rupee symbol. */
           "Free is $0 with 25 active contacts, 2 channels and 1 user. Essential is $14 a month, or $168 for the year at 18 percent off, with 250 active contacts. Pro is $29 a month, $348 a year at 25 percent off, with 2,500. Business is $69 a month, $828 a year at 30 percent off, with 7,500 contacts and unlimited channels. Advanced is $139 a month, $1,668 a year, with 25,000. All as of November 2026 (manychat.com/pricing). Prices exclude tax and depend on your billing country, and the page lists dollars only: loading it with the billing country set to India still shows $29 a month and no rupee price.",
-          "The unit is the Active Contact: one real person your automations interacted with during a monthly billing period, counted once for that month. Crossing the cap does not switch your automations off, it adds a small overage fee for each additional Active Contact, and an annual plan still counts contacts monthly and bills the overage monthly. Free needs no card but carries Manychat branding and allows up to 4 live triggers; Essential and above drop the branding, and there is a 14-day trial on Essential or Pro.",
+          "The unit is the Active Contact: one real person your bots interacted with during a monthly billing period, counted once for that month. Crossing the cap does not switch your bots off, it adds a small overage fee for each additional Active Contact, and an annual plan still counts contacts monthly and bills the overage monthly. Free needs no card but carries Manychat branding and allows up to 4 live triggers; Essential and above drop the branding, and there is a 14-day trial on Essential or Pro.",
           "Read those caps against the thing you actually want to happen. For an Instagram-only creator the best possible month is a Reel finding twenty thousand strangers, and 25 contacts on Free or 250 on the $14 plan is one afternoon of a post that works. A bill indexed to reach points the wrong way, whatever the sticker says.",
           "Best for: multi-channel teams who need Messenger, WhatsApp and Instagram in one builder, and who can forecast their monthly contact count.",
         ],
@@ -576,7 +576,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Inro",
         paragraphs: [
           /* inro.social/pricing, verified 2026-11-13. Per-contact-activated model stated on the page. EUR only. */
-          "Inro bills per contact and says so on the page, which is more than most manage. Free is EUR 0 with 100 activated contacts a month and 3 automations. Pro starts at EUR 12.99 a month and bills on the contacts you activate that month. Annual Pro is EUR 1,249 a year, and a managed plan starts from EUR 249 a month. All as of November 2026 (inro.social/pricing).",
+          "Inro bills per contact and says so on the page, which is more than most manage. Free is EUR 0 with 100 activated contacts a month and 3 automated flows. Pro starts at EUR 12.99 a month and bills on the contacts you activate that month. Annual Pro is EUR 1,249 a year, and a managed plan starts from EUR 249 a month. All as of November 2026 (inro.social/pricing).",
           "It is fuller than the single-trigger tools: an AI agent, a CRM where stored contacts are not billed, campaigns and folders. The page states that all plans run on Meta's official API and shows a Meta Tech Provider badge, both the vendor's own claims. Euros only, which is a second conversion problem for anyone outside the eurozone.",
           "Best for: businesses with steady, predictable contact volume that want a CRM and an AI agent on one subscription and are comfortable with a bill that tracks reach.",
         ],
@@ -603,7 +603,7 @@ export const BLOG_POSTS: BlogPost[] = [
              card. India: Free ₹0, Legend Pro ₹833/mo, Trendsetter ₹1,666,
              Trendsetter Pro ₹4,165, Multi Pro ₹667 per account per month or
              ₹79,999/yr for 10 accounts. Multi Starter not captured in INR. */
-          "Free is ₹0 or $0 forever, with 500 DM automations a month, one Instagram account and 3 trigger words, which is a usable tier rather than a demo. Legend Pro is ₹833 a month in India, or $9.99 internationally; Trendsetter is ₹1,666 or $24.99; Trendsetter Pro is ₹4,165 or $49.99. All are billed yearly, as of November 2026 (instantdm.com/pricing). Multi-account plans are quoted per year: Multi Pro at ₹79,999 or $990 for 10 accounts, or ₹667 per account per month, and a Multi Starter at $160 for 3 accounts on the international card.",
+          "Free is ₹0 or $0 forever, with 500 automated DMs a month, one Instagram account and 3 trigger words, which is a usable tier rather than a demo. Legend Pro is ₹833 a month in India, or $9.99 internationally; Trendsetter is ₹1,666 or $24.99; Trendsetter Pro is ₹4,165 or $49.99. All are billed yearly, as of November 2026 (instantdm.com/pricing). Multi-account plans are quoted per year: Multi Pro at ₹79,999 or $990 for 10 accounts, or ₹667 per account per month, and a Multi Starter at $160 for 3 accounts on the international card.",
           "Monthly-billing prices are not listed. The page has a monthly toggle but shows no monthly figures, so if you do not want an annual commitment you will have to ask. There is a visual flow builder and an AI agent, so it does more than the single-trigger tools for less than the chatbot platforms. One note for Indian readers: the rupee card is real, but it is close to a straight conversion rather than a discount. ₹833 against $9.99 is roughly $9.90, so you are paying the international price in local currency.",
           "Best for: creators who want a flow builder and an AI agent cheaply and will pay for a year up front.",
         ],
@@ -613,7 +613,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           /* src/config/pricing.config.ts, read 2026-11-13. Never retype these from memory. */
           "Ours, so weigh this entry accordingly. Free costs nothing, and the monthly prices of Starter, Growth, Business and Agency are at liffio.com/pricing. Annual billing charges ten months instead of twelve.",
-          "Automated DMs are not metered on any plan, Free included, and there is no per-contact fee. What the plan decides is how many automation workflows run at once, 3 on Free, and how many live chatbots, 2 on Free. Comment keyword triggers, public replies, story replies, story mentions, a leads list, a bio link and short links are all in the free tier. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login on Instagram's own consent screen.",
+          "Automated DMs are not metered on any plan, Free included, and there is no per-contact fee. What the plan decides is how many Auto DMs run at once, 3 on Free, and how many live chatbots, 2 on Free. Comment keyword triggers, public replies, story replies, story mentions, a leads list, a bio link and short links are all in the free tier. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login on Instagram's own consent screen.",
           "Now the caveat, because unmetered DMs are the main reason people pick us and the claim is not unique. Zorcha also gives unlimited DMs on every tier including its free one, and also publishes rupee prices. Against the other ten tools here the claim holds; against Zorcha it is a tie, and the decision moves to AI metering, the chatbot layer and workflow limits.",
           "Best for: Instagram-only creators and small businesses who want DM volume off the bill entirely, and Indian buyers who need rupee billing with a GST invoice.",
         ],
@@ -651,8 +651,8 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           /* superprofile.bio/in/pricing and superprofile.bio/pricing, both verified 2026-11-13. Annual prices not published on either. */
           "An all-in-one creator platform, link-in-bio and digital product checkout, with real comment-to-DM rather than a bolted-on version. India: Starter free, Creator ₹99 for the first month and then ₹499, Pro on request. Global: Starter free, Creator $4.99 for the first month and then $29 a month, Pro on request. Annual prices are not listed in either region. All as of November 2026.",
-          "The automation is better than the all-in-one framing suggests: story replies, Live comment triggers, and keyword intent matching the vendor says handles typos and Hinglish, which almost nothing else here even mentions. What it lacks is a chatbot layer, so the DM is triggered rather than conversational. Worth noticing too that the Indian and global Creator prices are not conversions of each other.",
-          "Best for: Indian creators selling digital products who would rather have the storefront and the automation on one invoice than run two subscriptions.",
+          "The auto DM side is better than the all-in-one framing suggests: story replies, Live comment triggers, and keyword intent matching the vendor says handles typos and Hinglish, which almost nothing else here even mentions. What it lacks is a chatbot layer, so the DM is triggered rather than conversational. Worth noticing too that the Indian and global Creator prices are not conversions of each other.",
+          "Best for: Indian creators selling digital products who would rather have the storefront and the auto DMs on one invoice than run two subscriptions.",
         ],
       },
       {
@@ -661,7 +661,7 @@ export const BLOG_POSTS: BlogPost[] = [
           /* zorcha.com/pricing/ and zorcha.com/in/pricing/, both verified 2026-11-13. Zorcha Software Pvt Ltd. */
           "An Indian company, Zorcha Software Pvt Ltd, and the one tool here that competes with Liffio on precisely the thing Liffio leads with, so read this entry with that in mind.",
           "Rupees, monthly: Free ₹0, Pro ₹1,199, Ultimate ₹2,999, Business ₹8,999. On annual billing those work out to ₹799, ₹1,999 and ₹5,999 a month. In dollars: Free $0, Pro $14.99, Ultimate $39.99, Business $109.99. All as of November 2026 (zorcha.com/pricing and zorcha.com/in/pricing).",
-          "Automations, DMs and contacts are unlimited on every tier, Free included. What it meters instead is AI: credits of 15K, 150K, 1.5M and 7.5M by tier, and AI FAQs capped at 20, 40, 80 and 80. There is a link-in-bio and a flow builder on the paid tiers, plus a digital product fee that falls from 8 percent to 1 percent as you move up.",
+          "Workflows, DMs and contacts are unlimited on every tier, Free included. What it meters instead is AI: credits of 15K, 150K, 1.5M and 7.5M by tier, and AI FAQs capped at 20, 40, 80 and 80. There is a link-in-bio and a flow builder on the paid tiers, plus a digital product fee that falls from 8 percent to 1 percent as you move up.",
           "Best for: Indian creators and agencies who want unmetered DMs with rupee billing and will use the AI FAQ layer. If you are deciding between Zorcha and Liffio, the unlimited-DM question is a tie: compare AI metering, the chatbot layer, workflow limits and support hours, and run both free tiers for a week.",
         ],
       },
@@ -686,7 +686,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "CreatorFlow: from $12 a month billed annually, $144 a year, or $15 monthly. Flat with DM caps and top-up packs. Free tier 500 DMs. No INR.",
           "Inro: from EUR 12.99 a month. Per contact activated that month. Free tier 100 activated contacts. No INR.",
           "InstaChamp (Customers.ai): Platinum shown at both $19 and $9.95 a month in the same view. Contact tiers plus metered sends. Free tier not listed. No INR.",
-          "InstantDM: from ₹833 a month in India, or $9.99 internationally, billed yearly; monthly prices not listed. Flat with DM automation caps. Free tier 500 automations. INR published, though ₹833 against $9.99 is a conversion rather than an India discount.",
+          "InstantDM: from ₹833 a month in India, or $9.99 internationally, billed yearly; monthly prices not listed. Flat with automated DM caps. Free tier 500 automated DMs. INR published, though ₹833 against $9.99 is a conversion rather than an India discount.",
           "Liffio: prices at liffio.com/pricing. Flat, DMs and contacts not metered on any tier. Free tier unmetered DMs, 3 workflows. INR published, GST inclusive with a tax invoice.",
           "LinkDM: from $19 a month, $182 a year. Flat with DM caps. Free tier 1,000 DMs. No INR.",
           "Metricool: from $20 a month annual, plus $12 a month for the Flows add-on that contains comment-to-DM. Flat per brand count plus metered executions. Free tier excludes Flows. No INR.",
@@ -699,7 +699,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "When Liffio is the wrong choice",
         paragraphs: [
           "This is the section a shill skips, so here it is.",
-          "If you automate Messenger, WhatsApp or SMS alongside Instagram, Liffio does not do those channels. ManyChat and Chatfuel do, and one tool covering both beats ours plus a second subscription.",
+          "If you run auto replies on Messenger, WhatsApp or SMS alongside Instagram, Liffio does not do those channels. ManyChat and Chatfuel do, and one tool covering both beats ours plus a second subscription.",
           "If you need branching, conditional flows, we do not have them. A Liffio trigger block is one keyword to one DM plus an optional public reply, with no conditional step evaluation. A real flow builder is a legitimate reason to look at Chatfuel, InstantDM or Zorcha instead.",
           "If you want a DM to fire when someone new follows you, Liffio does not do that today. Meta grants follow-to-DM through a limited partner beta we are not in.",
           "If you need CRM integrations or outbound webhooks into HubSpot, Salesforce or a Zap, we have no integrations directory. There is an external API with per-plan limits, which is a different thing and a worse fit if you wanted a connector.",
@@ -728,7 +728,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "How much does ManyChat cost?",
         answer:
-          "As of November 2026, Free is $0 for 25 active contacts, Essential $14 a month for 250, Pro $29 for 2,500, Business $69 for 7,500 and Advanced $139 for 25,000, with annual billing at $168, $348, $828 and $1,668 (manychat.com/pricing). The unit is the Active Contact, one real person interacted with in a monthly billing period, and going over the cap adds a small overage fee per extra contact rather than stopping your automations. Prices exclude tax, depend on your billing country, and are listed in US dollars only. Check the live page before you budget, and do not trust a ManyChat number quoted in a comparison article, including one quoted about us.",
+          "As of November 2026, Free is $0 for 25 active contacts, Essential $14 a month for 250, Pro $29 for 2,500, Business $69 for 7,500 and Advanced $139 for 25,000, with annual billing at $168, $348, $828 and $1,668 (manychat.com/pricing). The unit is the Active Contact, one real person interacted with in a monthly billing period, and going over the cap adds a small overage fee per extra contact rather than stopping your bots. Prices exclude tax, depend on your billing country, and are listed in US dollars only. Check the live page before you budget, and do not trust a ManyChat number quoted in a comparison article, including one quoted about us.",
       },
       {
         question: "Which ManyChat alternatives publish Indian rupee pricing?",
@@ -738,7 +738,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Is there a free ManyChat alternative for Instagram?",
         answer:
-          "Several, with very different definitions of free as of November 2026. CreatorFlow allows 500 DMs a month on one account, InstantDM 500 DM automations with 3 trigger words, LinkDM 1,000 DMs, ReplyRush 1,500, and Inro 100 activated contacts. Liffio and Zorcha do not meter DMs at all on their free tiers. Chatfuel has no free plan, only a trial. Metricool has one, but comment-to-DM sits in a paid add-on the free plan cannot access.",
+          "Several, with very different definitions of free as of November 2026. CreatorFlow allows 500 DMs a month on one account, InstantDM 500 automated DMs with 3 trigger words, LinkDM 1,000 DMs, ReplyRush 1,500, and Inro 100 activated contacts. Liffio and Zorcha do not meter DMs at all on their free tiers. Chatfuel has no free plan, only a trial. Metricool has one, but comment-to-DM sits in a paid add-on the free plan cannot access.",
       },
       {
         question: "Do I need a chatbot or just comment-to-DM?",
@@ -813,7 +813,7 @@ export const BLOG_POSTS: BlogPost[] = [
         url: "https://zorcha.com/in/pricing/",
       },
       {
-        label: "Instagram DM automation pricing in India, including GST and rupee plans",
+        label: "Instagram Auto DM pricing in India, including GST and rupee plans",
         url: "/blog/instagram-dm-automation-pricing-india",
       },
       {
@@ -829,7 +829,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "instagram-story-automation-guide",
     category: "Growth",
-    title: "Instagram Story Automation That Does Not Feel Spammy",
+    title: "Instagram Story Auto DMs That Do Not Feel Spammy",
     excerpt:
       "Story replies are high intent. Here is how to auto-respond without burning trust, plus example triggers and message templates.",
     readTime: "2 min read",
@@ -860,10 +860,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Setup in Liffio",
         paragraphs: [
-          "Open Story Reply automation and connect it to the account that posted the story.",
+          "Open Story Reply Auto DMs and connect it to the account that posted the story.",
           "Choose whether you want any text reply or a keyword match. Keyword match reduces accidental sends when someone replies \"lol\" to a meme story.",
           "Write a DM that references the story topic, not a generic \"Thanks for your reply.\" If the story was about a workshop, say \"Here is the workshop page you asked about from today's story.\"",
-          "Keep delays similar to comment automations. Fifteen to thirty seconds is enough.",
+          "Keep delays similar to comment Auto DMs. Fifteen to thirty seconds is enough.",
         ],
       },
       {
@@ -879,7 +879,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Do not auto-DM people who only react with an emoji unless your story explicitly told them to react for a link.",
           "Do not send the same sales pitch on every story for a week. People who watch daily will notice.",
-          "Pause automations when you post something personal or sensitive. Automation should follow your content calendar, not run blind forever.",
+          "Pause Auto DMs when you post something personal or sensitive. Auto DMs should follow your content calendar, not run blind forever.",
         ],
       },
     ],
@@ -892,7 +892,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Will followers know the DM is automated?",
         answer:
-          "Assume some will, and that is fine when the DM is useful. Use plain language, reasonable delays, and turn off automations on posts that are not offers.",
+          "Assume some will, and that is fine when the DM is useful. Use plain language, reasonable delays, and turn off Auto DMs on posts that are not offers.",
       },
     ],
   },
@@ -958,7 +958,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Tutorial",
     title: "Your First Comment Keyword Trigger on Instagram",
     excerpt:
-      "First-time setup guide: choosing a post, testing triggers, public replies, and the checklist we use before turning an automation live.",
+      "First-time setup guide: choosing a post, testing triggers, public replies, and the checklist we use before turning an Auto DM live.",
     readTime: "2 min read",
     date: "April 28, 2026",
     author: "Liffio Team",
@@ -971,13 +971,13 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Do not test on a dead post from six months ago. Pick something recent with normal comment activity, or post fresh content this week with a clear CTA in the caption and video.",
           "Pin a comment from your own account that shows the keyword in writing. Example: \"Comment LINK and I will DM you the shop list.\"",
-          "Turn off the automation on old posts when the offer expires. Nothing confuses people faster than \"here is the Black Friday link\" in March.",
+          "Turn off the Auto DM on old posts when the offer expires. Nothing confuses people faster than \"here is the Black Friday link\" in March.",
         ],
       },
       {
         heading: "Create the trigger",
         paragraphs: [
-          "In Liffio, go to Automations, choose Comment, select the post, and set the keyword to LINK in all caps if that is what you say on camera.",
+          "In Liffio, go to Auto DMs, choose Comment, select the post, and set the keyword to LINK in all caps if that is what you say on camera.",
           "Decide case sensitivity. Usually you want insensitive matching so Link and link both work.",
           "Set the public reply to something short. Creators often use \"Check your DMs\" or \"Sent.\" Keep it friendly, not corporate.",
         ],
@@ -1005,11 +1005,11 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: "What if someone comments the wrong word?",
-        answer: "They will not get the automation. Reply manually if it is a close typo, or add a second keyword trigger for the common misspelling.",
+        answer: "They will not get the Auto DM. Reply manually if it is a close typo, or add a second keyword trigger for the common misspelling.",
       },
       {
         question: "Can I change the keyword after posting?",
-        answer: "Yes. Update the automation, then edit the pinned comment and the spoken CTA in the video caption so everything matches.",
+        answer: "Yes. Update the Auto DM, then edit the pinned comment and the spoken CTA in the video caption so everything matches.",
       },
     ],
     references: [
@@ -1025,7 +1025,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },  {
     slug: "instagram-automation-mistakes",
     category: "Tips",
-    title: "5 Instagram Automation Mistakes That Cost You Followers",
+    title: "5 Instagram Auto DM Mistakes That Cost You Followers",
     excerpt:
       "Instant DMs, keyword bait, mismatched offers, and set-and-forget flows: fix these before your next Reel goes viral.",
     readTime: "2 min read",
@@ -1046,13 +1046,13 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "2) Bait keywords with no delivery",
         paragraphs: [
           "Promising a free guide and sending a sales page is how you collect blocks, not customers. Match the DM to the comment promise every time.",
-          "If the freebie ran out, update the automation text the same day you update the caption.",
+          "If the freebie ran out, update the Auto DM text the same day you update the caption.",
         ],
       },
       {
         heading: "3) Same DM for every post for a month",
         paragraphs: [
-          "People who follow you will get the same pitch on unrelated content. Tie each automation to a specific post or turn it off when the offer ends.",
+          "People who follow you will get the same pitch on unrelated content. Tie each Auto DM to a specific post or turn it off when the offer ends.",
         ],
       },
       {
@@ -1064,8 +1064,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "5) No human inbox time",
         paragraphs: [
-          "Automation handles the repetitive yes. It does not handle \"my payment failed\" or \"do you ship to Kochi.\" Leave notifications on and assign one person during launch days.",
-          "A good rule: automate the first message, not the entire relationship.",
+          "An Auto DM handles the repetitive yes. It does not handle \"my payment failed\" or \"do you ship to Kochi.\" Leave notifications on and assign one person during launch days.",
+          "A good rule: put the first message on autopilot, not the entire relationship.",
         ],
       },
     ],
@@ -1076,7 +1076,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "For cold commenters, one follow-up within 24 hours is plenty. More than that and block rates climb on fashion and coaching accounts we have seen.",
       },
       ...(FEATURE_WELCOME_DM ? [{
-        question: "Should I automate welcome DMs to new followers?",
+        question: "Should I send welcome DMs to new followers automatically?",
         answer:
           "Only if the message is genuinely useful and infrequent. Generic \"thanks for following\" pitches annoy people who never asked to hear from you.",
       }] : []),

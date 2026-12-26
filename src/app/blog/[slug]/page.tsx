@@ -179,7 +179,7 @@ export default async function BlogArticlePage({ params }: Props) {
         <section className="py-16 bg-white text-center border-t border-gray-100">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Get Started Free</h2>
           <p className="text-gray-600 mb-6 max-w-md mx-auto">
-            Set up comment-to-DM automation in a few minutes. No credit card required.
+            Set up a comment-to-DM Auto DM in a few minutes. No credit card required.
           </p>
           <a
             href={siteConfig.urls.appSignup}

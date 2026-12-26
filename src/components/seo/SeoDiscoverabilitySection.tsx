@@ -46,9 +46,9 @@ const AUTOMATION_TYPES_LIST = ALL_AUTOMATION_TYPES.filter(
 
 const COMPLIANCE_FACTS = [
   {
-    heading: "Instagram allows DM automation through its official API",
+    heading: "Instagram allows Auto DMs through its official API",
     body:
-      "Meta publishes the Instagram Messaging API as part of its developer platform. Tools that authenticate via OAuth, rather than logging in with a password or using browser automation, are permitted under Instagram's platform policy. Liffio uses only the official API.",
+      "Meta publishes the Instagram Messaging API as part of its developer platform. Tools that authenticate via OAuth, rather than logging in with a password or using browser bots, are permitted under Instagram's platform policy. Liffio uses only the official API.",
   },
   {
     heading: "Account safety depends on how the tool connects",
@@ -76,10 +76,10 @@ export default function SeoDiscoverabilitySection() {
             className="text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
             style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
           >
-            The automation types Liffio supports
+            The Auto DM types Liffio supports
           </h2>
           <p className="mt-3 text-gray-600 max-w-2xl">
-            Each automation runs independently. You can have multiple active at the same time on the same account.
+            Each Auto DM runs independently. You can have multiple active at the same time on the same account.
           </p>
           <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {AUTOMATION_TYPES_LIST.map(({ name, description }) => (
@@ -96,7 +96,7 @@ export default function SeoDiscoverabilitySection() {
             className="text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
             style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
           >
-            Instagram DM automation and platform compliance
+            Instagram Auto DMs and platform compliance
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {COMPLIANCE_FACTS.map(({ heading, body }) => (
@@ -113,20 +113,20 @@ export default function SeoDiscoverabilitySection() {
             className="text-2xl font-extrabold text-[#0a0a0a] sm:text-3xl"
             style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
           >
-            Who uses Instagram DM automation
+            Who uses Instagram Auto DMs
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
               <h3 className="text-sm font-bold text-[#0a0a0a]">Creators and influencers (5K to 500K followers)</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
                 Comment-to-DM for lead magnets, digital products, discount codes, and giveaway entries.
-                The automation handles the inbox volume so creators can spend time on content, not replies.
+                Auto DMs handle the inbox volume so creators can spend time on content, not replies.
               </p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
               <h3 className="text-sm font-bold text-[#0a0a0a]">DTC brands and e-commerce</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                Product launch automation: a Reel drop, a comment keyword, and a DM with the buy link.
+                Product launch Auto DM: a Reel drop, a comment keyword, and a DM with the buy link.
                 Story replies for flash sales.{FEATURE_WELCOME_DM ? " Welcome DMs for new followers with a first-order code." : ""}
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function SeoDiscoverabilitySection() {
               <h3 className="text-sm font-bold text-[#0a0a0a]">Coaches and course creators</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
                 DM sequences that qualify leads before a sales call. Collect email addresses via the
-                Collect Data automation. Follow-up flows for prospects who engaged but haven't booked.
+                Collect Data Auto DMs. Follow-up flows for prospects who engaged but haven't booked.
               </p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">

@@ -18,13 +18,13 @@ You must be at least 18 years old to use Liffio. By using Liffio, you confirm th
 
 ## 3. What Liffio does
 
-Liffio is a software platform that helps businesses and creators automate Instagram conversations and grow on Instagram. Depending on your plan, it includes:
+Liffio is a software platform that helps businesses and creators run Instagram conversations with Auto DMs and grow on Instagram. Depending on your plan, it includes:
 
 - Automated replies to comments and direct messages
 - A leads inbox for conversations and contact details your audience chooses to share
 - Content scheduling and publishing to Instagram
 - Bio link pages and short links with click analytics
-- Analytics and reporting on your automations and Instagram account
+- Analytics and reporting on your Auto DMs and Instagram account
 - Lyra, our AI assistant, where available
 - Team accounts, and client workspaces on the Agency plan
 - The Creators Program and the Affiliate Program
@@ -57,7 +57,7 @@ Liffio depends on Meta's platform. Changes Meta makes to its API, policies, or a
 
 **5.1 You are responsible for it.** You are responsible for the personal data of the people who interact with your connected Instagram accounts ("audience data"). You must have your own privacy notice telling your audience how you use their data, and a lawful basis for using it.
 
-**5.2 We process it for you.** We process audience data only on your behalf, on your instructions (the automations and settings you set up), and as described in our Privacy Policy. We do not use it for our own purposes, and we do not send our own promotional messages to your audience.
+**5.2 We process it for you.** We process audience data only on your behalf, on your instructions (the Auto DMs and settings you set up), and as described in our Privacy Policy. We do not use it for our own purposes, and we do not send our own promotional messages to your audience.
 
 **5.3 Requests about your audience's data.** If someone asks you to delete or stop using their data, you must do so. If we receive a request about your audience data, from a person or from Meta, we will pass it on to you, and we may delete the data from Liffio where the law or Meta's terms require it.
 
@@ -87,7 +87,7 @@ You may only connect Instagram accounts that you own or are authorised to manage
 
 ## 8. Acceptable use
 
-You must follow our Acceptable Use Policy. It sets out what you must not send or do on Liffio, and the Meta messaging rules that apply to your automations.
+You must follow our Acceptable Use Policy. It sets out what you must not send or do on Liffio, and the Meta messaging rules that apply to your Auto DMs.
 
 ## 9. Creators Program
 

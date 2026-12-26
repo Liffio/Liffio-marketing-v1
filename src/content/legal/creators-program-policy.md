@@ -6,11 +6,11 @@ This Creators Program Policy ("Policy") governs the Liffio Creators Program. By 
 
 ## 1. What is the Creators Program?
 
-The Liffio Creators Program is an invite-only program that gives selected Instagram creators free access to everything in the Liffio Business plan (worth $59/month, or ₹2,499/month in India). Two things differ from a paid Business plan: you can have up to 250 automations, and Liffio branding stays on and cannot be turned off.
+The Liffio Creators Program is an invite-only program that gives selected Instagram creators free access to everything in the Liffio Business plan (worth $59/month, or ₹2,499/month in India). Two things differ from a paid Business plan: you can have up to 250 Auto DMs, and Liffio branding stays on and cannot be turned off.
 
 In exchange, creators actively use Liffio and keep a short "Powered by @getliffio" line in their automated DMs, which Liffio adds automatically.
 
-It works for both sides: creators get a strong automation tool at no cost, and Liffio gets real-world use and organic exposure.
+It works for both sides: creators get a strong Auto DM tool at no cost, and Liffio gets real-world use and organic exposure.
 
 ## 2. Eligibility
 
@@ -21,7 +21,7 @@ To be eligible, you must:
 - Create content in a niche that fits Liffio (business, marketing, fitness, education, tech, or similar)
 - Have healthy engagement, judged from your public profile
 - Post consistently, at least weekly
-- Not be actively promoting competing Instagram DM automation tools
+- Not be actively promoting competing Instagram auto DM tools
 - Agree to this Policy and our Terms and Conditions
 
 **How we decide.** A member of our team reviews your application and your public Instagram profile, and makes the decision. Once you connect your Instagram account, Liffio also calculates an automated score from your account activity, which our team sees alongside your application. Section 8.3 explains exactly what goes into that score and what does not. Meeting the requirements does not guarantee acceptance. We decide based on profile quality, engagement, content fit, and available spots.
@@ -49,11 +49,11 @@ Membership is not exclusive. We may accept several creators from the same niche,
 
 For as long as you remain an active, compliant member, you get at no cost:
 
-- Everything in the Liffio Business plan, with the Business limits as listed on our pricing page, except automations, where you can have up to 250. This includes chatbots and API access: 1,000 API requests a day, 15 API keys, and 400 automations and 400 scheduled posts a day through the API.
+- Everything in the Liffio Business plan, with the Business limits as listed on our pricing page, except Auto DMs, where you can have up to 250. This includes chatbots and API access: 1,000 API requests a day, 15 API keys, and 400 Auto DMs and 400 scheduled posts a day through the API.
 - No monthly cap on automated DMs. Meta's sending limits still apply, and Liffio applies them for you.
 - Priority email support. This is a benefit of the program, not a feature of the Business plan.
 
-There are two exceptions to Business plan access. You can have up to 250 automations. And Liffio branding stays on, including in your automated DMs and chatbots, and you cannot turn it off. Creator access also covers one workspace only, so it does not include Agency plan features such as additional workspaces, agency branding, or hiding Liffio branding.
+There are two exceptions to Business plan access. You can have up to 250 Auto DMs. And Liffio branding stays on, including in your automated DMs and chatbots, and you cannot turn it off. Creator access also covers one workspace only, so it does not include Agency plan features such as additional workspaces, agency branding, or hiding Liffio branding.
 
 Access is month to month and depends on following this Policy. There is no guaranteed minimum period.
 
@@ -63,10 +63,10 @@ Access is month to month and depends on following this Policy. There is no guara
 
 To keep your free access, each calendar month you must:
 
-- Keep at least one Liffio automation active on your account, and
-- Publish at least 2 posts or reels that use a Liffio automation
+- Keep at least one Liffio Auto DM active on your account, and
+- Publish at least 2 posts or reels that use a Liffio Auto DM
 
-We check this using Liffio's own records, such as which posts have an automation attached. If you're behind, we'll email you around day 25 of the month. Not meeting the requirement by the end of the month counts as a violation.
+We check this using Liffio's own records, such as which posts have an Auto DM attached. If you're behind, we'll email you around day 25 of the month. Not meeting the requirement by the end of the month counts as a violation.
 
 There is no minimum number of DMs. Do not try to increase message volume artificially.
 
@@ -80,11 +80,11 @@ Your free access is something of value. Whenever you post about Liffio on Instag
 
 ### 6.4 Competitor restriction
 
-While you are in the program, you must not actively promote, recommend, endorse, or create sponsored content for any competing Instagram DM automation tool. This covers sponsored posts, affiliate promotions, tutorials, reviews, and direct recommendations. You're free to use and promote unrelated tools.
+While you are in the program, you must not actively promote, recommend, endorse, or create sponsored content for any competing Instagram auto DM tool. This covers sponsored posts, affiliate promotions, tutorials, reviews, and direct recommendations. You're free to use and promote unrelated tools.
 
 ### 6.5 Your content
 
-You are responsible for everything sent through your automations, including message text, links, buttons, and media. Liffio provides the automation tools only. All your automated content must follow:
+You are responsible for everything sent through your Auto DMs, including message text, links, buttons, and media. Liffio provides the Auto DM tools only. All your automated content must follow:
 
 - Instagram's Community Guidelines and Meta's Community Standards
 - Meta's messaging policies, including the messaging rules in Section 2 of our Acceptable Use Policy
@@ -97,7 +97,7 @@ You must keep genuine followers and real engagement. Buying followers, using eng
 
 ## 7. Instagram account risks
 
-Liffio works only through Meta's official Instagram API, and our automations follow Meta's messaging rules. Meta alone decides how it enforces its rules on Instagram accounts.
+Liffio works only through Meta's official Instagram API, and our Auto DMs follow Meta's messaging rules. Meta alone decides how it enforces its rules on Instagram accounts.
 
 You agree that:
 
@@ -130,7 +130,7 @@ By joining, you agree to the checks below.
 
 **What we use:**
 
-- Liffio's own records: whether your automations are active, which of your posts use them, and whether the program tag is enabled.
+- Liffio's own records: whether your Auto DMs are active, which of your posts use them, and whether the program tag is enabled.
 - Metrics from your connected Instagram account: your follower count, how many posts you have published, and how consistently you publish. These feed an automated score covering account quality, audience and consistency, which our team sees when reviewing your place in the program. Your status can change based on it, and a lost Instagram connection can flag your account for review.
 
 **What we do not use:**

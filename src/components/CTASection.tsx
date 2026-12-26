@@ -13,7 +13,7 @@ const metrics = [
 
 const capabilities = [
   {
-    title: "Comment-to-DM automation",
+    title: "Comment-to-DM Auto DMs",
     description: "Trigger personalised DMs from post comments with keywords your audience already uses.",
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">

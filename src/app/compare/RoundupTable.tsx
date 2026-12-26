@@ -19,7 +19,7 @@ export default function RoundupTable() {
     <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
       <table className="w-full text-sm">
         <caption className="sr-only">
-          Instagram DM automation tools compared. Pricing read from each vendor pricing page in
+          Instagram auto DM tools compared. Pricing read from each vendor pricing page in
           November 2026.
         </caption>
         <thead>

@@ -121,15 +121,15 @@ const geoComplianceCategory: FaqCategory = {
     },
     {
       id: "can-you-automate-dm-replies",
-      question: "Can you automate Instagram DM replies?",
+      question: "Can you send Instagram DM replies automatically?",
       answer:
-        `Yes. With keyword-trigger tools like Liffio, you can automate replies to incoming Instagram interactions such as comments on posts and Reels, story replies, ${FEATURE_WELCOME_DM ? "inbound DMs, and new follower events" : "and inbound DMs"}. Each Auto DM type works through the same mechanism: you define a trigger condition (a keyword or a reply), write the message, and set a delay. When the trigger fires, Liffio sends the message automatically via Instagram's official API. For example: if you run a coaching business, you could set up a DM trigger so that anyone who sends you the word APPLY in a DM receives your application form link, without you checking your inbox. The delay is configurable between 10 and 60 seconds per Auto DM, so replies arrive at a natural conversational pace for the recipient instead of landing the instant they comment.`,
+        `Yes. With keyword-trigger tools like Liffio, you can send automatic replies to incoming Instagram interactions such as comments on posts and Reels, story replies, ${FEATURE_WELCOME_DM ? "inbound DMs, and new follower events" : "and inbound DMs"}. Each Auto DM type works through the same mechanism: you define a trigger condition (a keyword or a reply), write the message, and set a delay. When the trigger fires, Liffio sends the message automatically via Instagram's official API. For example: if you run a coaching business, you could set up a DM trigger so that anyone who sends you the word APPLY in a DM receives your application form link, without you checking your inbox. The delay is configurable between 10 and 60 seconds per Auto DM, so replies arrive at a natural conversational pace for the recipient instead of landing the instant they comment.`,
     },
     {
       id: "cheapest-manychat-alternative",
       question: "What is the cheapest ManyChat alternative for Instagram?",
       answer:
-        "Liffio. It has a Free plan with no credit card required that runs comment-to-DM Auto DMs in production, not just as a demo. Paid plans have a flat monthly price. For comparison: since ManyChat's March 2026 pricing change, its free tier is capped at 25 Active Contacts per month, and its paid plans are priced by contact count, with per-contact overage fees as your audience grows. SendDM and LinkDM are simpler tools with focused feature sets; pricing varies. SuperProfile bundles bio-link storefronts with Auto DMs and prices accordingly. What makes Liffio structurally cheaper for Instagram-focused creators is that there are no per-contact fees. You pay the same flat price whether you automate DMs to 100 people or 10,000 people. ManyChat charges based on how many people you interact with each month, which means a single viral Reel can trigger overage charges unexpectedly. The Free plan includes unlimited DMs, Auto DMs, live chatbots, comment keyword triggers, and overview analytics. That is enough to see whether Auto DMs work for your use case before paying anything.",
+        "Liffio. It has a Free plan with no credit card required that runs comment-to-DM Auto DMs in production, not just as a demo. Paid plans have a flat monthly price. For comparison: since ManyChat's March 2026 pricing change, its free tier is capped at 25 Active Contacts per month, and its paid plans are priced by contact count, with per-contact overage fees as your audience grows. SendDM and LinkDM are simpler tools with focused feature sets; pricing varies. SuperProfile bundles bio-link storefronts with Auto DMs and prices accordingly. What makes Liffio structurally cheaper for Instagram-focused creators is that there are no per-contact fees. You pay the same flat price whether your Auto DMs reach 100 people or 10,000 people. ManyChat charges based on how many people you interact with each month, which means a single viral Reel can trigger overage charges unexpectedly. The Free plan includes unlimited DMs, Auto DMs, live chatbots, comment keyword triggers, and overview analytics. That is enough to see whether Auto DMs work for your use case before paying anything.",
     },
   ],
 };
@@ -265,9 +265,9 @@ export function getFaqCategories(region: PricingRegion, overrides?: MarketingFaq
           // trigger list is unchanged apart from spelling out the two it already
           // implied; the plan figures come from the V4 limits table.
           id: "automation-types",
-          question: "What can Liffio automate?",
+          question: "What can Liffio Auto DMs do?",
           answer:
-            `Liffio automates comment-to-DM, ${FEATURE_STORY_REACTIONS ? "story mentions and reactions" : "story replies and story mentions"}, ${FEATURE_WELCOME_DM ? "welcome DMs for new followers, " : ""}inbound DM replies, ask for follow, follow-up sequences, and data collection. Each Auto DM sends its message after a delay you set between 10 and 60 seconds. Every plan runs Auto DMs, and how many you can keep live at once depends on the plan, as the pricing page shows. Chatbots are a separate module, included on Free.`,
+            `Liffio sends Auto DMs for comment-to-DM, ${FEATURE_STORY_REACTIONS ? "story mentions and reactions" : "story replies and story mentions"}, ${FEATURE_WELCOME_DM ? "welcome DMs for new followers, " : ""}inbound DM replies, ask for follow, follow-up sequences, and data collection. Each Auto DM sends its message after a delay you set between 10 and 60 seconds. Every plan runs Auto DMs, and how many you can keep live at once depends on the plan, as the pricing page shows. Chatbots are a separate module, included on Free.`,
         },
       ],
     },

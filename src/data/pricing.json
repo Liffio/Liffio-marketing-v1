@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "Comment to DM automation",
+      "name": "Comment to DM Auto DMs",
       "features": [
         {
           "name": "Keyword triggers",
@@ -333,7 +333,7 @@
     },
     {
       "name": "Chatbots",
-      "description": "Full DM conversations, a separate module from comment to DM automation.",
+      "description": "Full DM conversations, a separate module from comment to DM Auto DMs.",
       "features": [
         {
           "name": "Build and publish a chatbot",
@@ -936,7 +936,7 @@
           }
         },
         {
-          "name": "Per automation attribution",
+          "name": "Per Auto DM attribution",
           "values": {
             "free": false,
             "starter": false,
@@ -1051,7 +1051,7 @@
           }
         },
         {
-          "name": "Automation workflows",
+          "name": "Auto DMs",
           "values": {
             "free": "3",
             "starter": "50",
@@ -1061,7 +1061,7 @@
           }
         },
         {
-          "name": "DM follow-ups per automation",
+          "name": "DM follow-ups per Auto DM",
           "values": {
             "free": "0",
             "starter": "2",
@@ -1094,7 +1094,7 @@
     },
     {
       "name": "API limits",
-      "description": "Calls through the Liffio API, per workspace. Scheduling, automations and chatbots in the app are not limited by these.",
+      "description": "Calls through the Liffio API, per workspace. Scheduling, Auto DMs and chatbots in the app are not limited by these.",
       "features": [
         {
           "name": "API access",
@@ -1156,7 +1156,7 @@
       "limitsLabel": "Limits",
       "limits": [
         {
-          "label": "Automations",
+          "label": "Auto DMs",
           "value": "3"
         },
         {
@@ -1210,12 +1210,12 @@
       "cta": "Choose Starter",
       "includedLabel": "Everything in Free, plus",
       "features": [
-        "**50 automations**",
+        "**50 Auto DMs**",
         "**Liffio branding off**, on DMs, chatbots and your bio link",
         "**Trigger blocks**: a different reply for every keyword on one post",
-        "**Follow before DM**, on automations and chatbots",
+        "**Follow before DM**, on Auto DMs and chatbots",
         "**5 live chatbots** with questions, conditions, media and personalization",
-        "**Follow-up sequences**, 2 per automation, plus 1 follow-up per chatbot step",
+        "**Follow-up sequences**, 2 per Auto DM, plus 1 follow-up per chatbot step",
         "**Lead export**, conversion rate and 30 day history",
         "**Custom slugs and bio link styling** with click tracking",
         "**API access**: 200 requests a day, 5 keys"
@@ -1223,7 +1223,7 @@
       "limitsLabel": "Limits",
       "limits": [
         {
-          "label": "Automations",
+          "label": "Auto DMs",
           "value": "50"
         },
         {
@@ -1280,7 +1280,7 @@
       "cta": "Choose Growth",
       "includedLabel": "Everything in Starter, plus",
       "features": [
-        "**Unlimited automations**",
+        "**Unlimited Auto DMs**",
         "**Ice breakers**: 4 tappable questions above every empty DM thread",
         "**Story reply and story mention triggers**",
         "**Default reply** answers any DM that matches nothing",
@@ -1288,12 +1288,12 @@
         "**Start a chatbot from a comment**",
         "**Post, video and profile metrics** with 90 day history",
         "**Caption and schedule templates**, hashtag groups, bulk upload",
-        "**5 follow-ups per automation**, 2 per chatbot step, and 30,000 AI tokens"
+        "**5 follow-ups per Auto DM**, 2 per chatbot step, and 30,000 AI tokens"
       ],
       "limitsLabel": "Limits",
       "limits": [
         {
-          "label": "Automations",
+          "label": "Auto DMs",
           "value": "Unlimited"
         },
         {
@@ -1357,12 +1357,12 @@
         "**Unlimited live chatbots**",
         "**Post approvals and activity log**",
         "**Per person permissions** for up to 15 team members",
-        "**Analytics export** and per automation attribution"
+        "**Analytics export** and per Auto DM attribution"
       ],
       "limitsLabel": "Limits",
       "limits": [
         {
-          "label": "Automations",
+          "label": "Auto DMs",
           "value": "Unlimited"
         },
         {
@@ -1429,7 +1429,7 @@
       "limitsLabel": "Per workspace, across 20",
       "limits": [
         {
-          "label": "Automations",
+          "label": "Auto DMs",
           "value": "Unlimited"
         },
         {
@@ -1483,7 +1483,7 @@
       {
         "id": "starter-free",
         "q": "Is the Free plan really free?",
-        "a": "Yes. The Free plan is $0/month. No credit card required. You get unlimited DMs, three automation workflows, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
+        "a": "Yes. The Free plan is $0/month. No credit card required. You get unlimited DMs, three Auto DMs, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
       },
       {
         "id": "plans-offered",
@@ -1493,14 +1493,14 @@
       {
         "id": "creators-program",
         "q": "Do you offer a Creators Program?",
-        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan ($59/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: automations stop at 250, and Liffio branding stays on. No credit card required."
+        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan ($59/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: Auto DMs stop at 250, and Liffio branding stays on. No credit card required."
       }
     ],
     "india": [
       {
         "id": "starter-free",
         "q": "Is the Free plan really free?",
-        "a": "Yes. The Free plan is ₹0/month. No credit card required. You get unlimited DMs, three automation workflows, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
+        "a": "Yes. The Free plan is ₹0/month. No credit card required. You get unlimited DMs, three Auto DMs, 2 live chatbots with link buttons and chat analytics, comment keyword triggers, public replies, a leads list, a bio link and short links, and overview analytics."
       },
       {
         "id": "plans-offered",
@@ -1510,7 +1510,7 @@
       {
         "id": "creators-program",
         "q": "Do you offer a Creators Program?",
-        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan (₹2,499/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: automations stop at 250, and Liffio branding stays on. No credit card required."
+        "a": "Yes. Qualified Instagram creators (5K to 100K followers) can apply for our Creators Program and get everything in the Business plan (₹2,499/mo value), chatbots included, at no cost in exchange for active platform usage. Two things differ from paid Business: Auto DMs stop at 250, and Liffio branding stays on. No credit card required."
       }
     ]
   }

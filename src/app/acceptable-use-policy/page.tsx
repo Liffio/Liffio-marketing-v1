@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/config/seo.config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Acceptable Use Policy - Liffio",
-  description: "Guidelines for acceptable and prohibited use of Liffio's Instagram DM automation platform.",
+  description: "Guidelines for acceptable and prohibited use of Liffio's Instagram Auto DM platform.",
   pathname: "/acceptable-use-policy",
   ogImagePath: "/og/homepage-v2.jpg",
 });

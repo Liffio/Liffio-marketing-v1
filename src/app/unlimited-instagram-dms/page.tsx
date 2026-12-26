@@ -64,25 +64,25 @@ const faqCategories: FaqCategory[] = [
         id: "really-unlimited",
         question: "Are Instagram DMs really unlimited on the free plan?",
         answer:
-          "Automated DMs are not metered on any Liffio plan, and that includes the free one. There is no monthly DM allowance to run out of and no per-contact fee, so a Reel that reaches far more people than you expected does not change what you pay. What the free plan does limit is how many automation workflows you can have at once, which is 3. The DMs those three automations send are uncapped.",
+          "Automated DMs are not metered on any Liffio plan, and that includes the free one. There is no monthly DM allowance to run out of and no per-contact fee, so a Reel that reaches far more people than you expected does not change what you pay. What the free plan does limit is how many Auto DMs you can have at once, which is 3. The DMs those three Auto DMs send are uncapped.",
       },
       {
         id: "what-is-capped",
         question: "What is capped, then?",
         answer:
-          "Four things, all published on the pricing page. Automation workflows per workspace: 3 on Free, 50 on Starter, unlimited from Growth up. DM follow-ups per automation: none on Free, then 2, 5 and 10. Chatbot conversations a month: 500 on Free, unlimited on every paid plan. And one Instagram account per workspace, with Agency providing 20 workspaces. None of those meters count DMs.",
+          "Four things, all published on the pricing page. Auto DMs per workspace: 3 on Free, 50 on Starter, unlimited from Growth up. DM follow-ups per Auto DM: none on Free, then 2, 5 and 10. Chatbot conversations a month: 500 on Free, unlimited on every paid plan. And one Instagram account per workspace, with Agency providing 20 workspaces. None of those meters count DMs.",
       },
       {
         id: "per-contact",
         question: "What is per-contact pricing and why does it matter?",
         answer:
-          "Per-contact pricing charges you by how many unique people your automations have talked to, usually counted monthly. It is the standard model in this category and it has one specific failure mode: the bill scales with reach rather than with revenue. A Reel that finds 20,000 new people is the best thing that can happen to a creator and the worst thing that can happen to a per-contact invoice. Liffio has no per-contact fee, so the two are not linked.",
+          "Per-contact pricing charges you by how many unique people your Auto DMs have talked to, usually counted monthly. It is the standard model in this category and it has one specific failure mode: the bill scales with reach rather than with revenue. A Reel that finds 20,000 new people is the best thing that can happen to a creator and the worst thing that can happen to a per-contact invoice. Liffio has no per-contact fee, so the two are not linked.",
       },
       {
         id: "viral-reel",
         question: "What happens if a Reel goes viral?",
         answer:
-          "The automation keeps sending and the price stays the same. There is no tier you can be pushed into by volume, because volume is not what the plans are priced on. The practical limit in that situation is Instagram's own, not Liffio's: Instagram applies platform rate limits to messaging, and those are Instagram's to set and change.",
+          "The Auto DM keeps sending and the price stays the same. There is no tier you can be pushed into by volume, because volume is not what the plans are priced on. The practical limit in that situation is Instagram's own, not Liffio's: Instagram applies platform rate limits to messaging, and those are Instagram's to set and change.",
       },
       {
         id: "does-unlimited-mean-instagram",
@@ -94,7 +94,7 @@ const faqCategories: FaqCategory[] = [
         id: "upgrade-reason",
         question: "If DMs are unlimited on Free, why upgrade?",
         answer:
-          "For the number of automations you can have at once, and for the chatbot module. Three workflows is enough to test the idea on three posts; a creator posting several times a week runs out of slots quickly, which is what Starter and its 50 workflows is for. Paid plans also add DM follow-ups, the multi-keyword trigger builder, a follow-before-DM gate, and the ability to turn Liffio branding off.",
+          "For the number of Auto DMs you can have at once, and for the chatbot module. Three workflows is enough to test the idea on three posts; a creator posting several times a week runs out of slots quickly, which is what Starter and its 50 workflows is for. Paid plans also add DM follow-ups, the multi-keyword trigger builder, a follow-before-DM gate, and the ability to turn Liffio branding off.",
       },
     ],
   },
@@ -103,13 +103,13 @@ const faqCategories: FaqCategory[] = [
 const UNCAPPED = [
   { name: "Automated DMs", body: "Not metered on any plan, free included. No monthly allowance, no overage." },
   { name: "Per-contact fees", body: "There are none. What you pay does not change with how many unique people you reach." },
-  { name: "Comments handled", body: "An automation watching a post keeps firing whether the post draws 50 comments or 50,000." },
-  { name: "Public replies", body: "The visible comment back is part of the same automation and is not separately metered." },
+  { name: "Comments handled", body: "An Auto DM watching a post keeps firing whether the post draws 50 comments or 50,000." },
+  { name: "Public replies", body: "The visible comment back is part of the same Auto DM and is not separately metered." },
 ];
 
 const CAPPED = [
-  { name: "Automation workflows", values: "3 / 50 / Unlimited", body: "Per workspace, by plan. Unlimited automations from Growth up." },
-  { name: "DM follow-ups per automation", values: "0 / 2 / 5 / 10 / 10", body: "Follow-up messages after the first DM, not the first DM itself." },
+  { name: "Auto DMs", values: "3 / 50 / Unlimited", body: "Per workspace, by plan. Unlimited Auto DMs from Growth up." },
+  { name: "DM follow-ups per Auto DM", values: "0 / 2 / 5 / 10 / 10", body: "Follow-up messages after the first DM, not the first DM itself." },
   { name: "Chatbot conversations a month", values: "500 on Free, unlimited on paid", body: "Chatbots are a separate module from comment-to-DM, with their own meter." },
   { name: "Instagram accounts", values: "1 per workspace, 20 workspaces on Agency", body: "One connected account per workspace on every tier." },
 ];
@@ -181,7 +181,7 @@ export default function UnlimitedInstagramDmsPage() {
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 Most tools in this category price on contacts: you pay by how many unique people
-                your automations have messaged, counted monthly. It sounds fair until you notice
+                your Auto DMs have messaged, counted monthly. It sounds fair until you notice
                 what it is actually indexed to. Reach. The single best thing that can happen to a
                 creator, a Reel finding twenty thousand people who have never heard of them, is the
                 thing that moves the invoice.
@@ -189,13 +189,13 @@ export default function UnlimitedInstagramDmsPage() {
               <p>
                 That produces a decision nobody should have to make. You post something that works,
                 the comments start arriving, and instead of enjoying it you are doing arithmetic
-                about which tier you are about to land in. Some people turn the automation off
+                about which tier you are about to land in. Some people turn their Auto DMs off
                 mid-campaign. Turning off the thing that answers your customers, because answering
                 them costs money, is the wrong incentive to build a business on.
               </p>
               <p>
-                Liffio never prices on how many people your automations reach. Free and Starter cap
-                how many automations you can have, at 3 and 50, and automations are unlimited from
+                Liffio never prices on how many people your Auto DMs reach. Free and Starter cap
+                how many Auto DMs you can have, at 3 and 50, and Auto DMs are unlimited from
                 Growth up. Automated DMs are uncapped on every plan, there is no per-contact fee, and
                 the number on your invoice is the number you picked when you chose the plan.
               </p>
@@ -264,8 +264,8 @@ export default function UnlimitedInstagramDmsPage() {
                 limits is telling you something about how it operates that should worry you.
               </p>
               <p>
-                It also does not mean you should send more. An automation that answers people who
-                asked for something is welcome; the same automation pointed at people who did not
+                It also does not mean you should send more. An Auto DM that answers people who
+                asked for something is welcome; the same Auto DM pointed at people who did not
                 ask is spam, and Instagram treats it accordingly. Uncapped DMs are there so that
                 answering everyone who raised their hand is free, not so that the hand-raising
                 becomes optional.
@@ -317,7 +317,7 @@ export default function UnlimitedInstagramDmsPage() {
               Answer everyone, pay the same
             </h2>
             <p className="text-gray-600 mb-8">
-              Start on the free plan, run three automations, and send as many DMs as the posts
+              Start on the free plan, run three Auto DMs, and send as many DMs as the posts
               earn. No card, no expiry, no per-contact fee.
             </p>
             <a

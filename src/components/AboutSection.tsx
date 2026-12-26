@@ -15,7 +15,7 @@ export default function AboutSection() {
           Built to turn engagement into revenue
         </h2>
         <p className="text-base sm:text-lg leading-relaxed text-gray-600 mb-4">
-          Liffio is an Instagram DM automation tool that automates your entire
+          Liffio is an Instagram auto DM tool that handles your entire
           DM strategy. We&apos;re on a mission to help creators and small
           businesses turn Instagram engagement into real revenue - without
           spending hours manually replying in the DM inbox.

@@ -433,7 +433,7 @@ function ProfileBody({ profile: p, templates, hearted, now }: Props) {
             {!owner && (
               <div className="cta">
                 <div>
-                  <h3>Automate your DMs like {p.displayName}</h3>
+                  <h3>Send Auto DMs like {p.displayName}</h3>
                   <p>Use any of these on your own Instagram in a minute. Free to start.</p>
                 </div>
                 <a className="b4" href="/register">
