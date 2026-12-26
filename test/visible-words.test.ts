@@ -9,8 +9,13 @@ import ts from "typescript";
 // "Auto DM". Code comments, identifiers, keys, routes and slugs are not text
 // people see, so they are left out of the scan.
 //
-// Exception (Shivam, 22 Dec, item 23.10a): the SEO landing pages keep
-// "automation" for search until the marketing refresh after the build.
+// Exceptions, each with its reason:
+// - SEO landing pages keep "automation" for search until the marketing refresh
+//   after the build (Shivam, 22 Dec, item 23.10a).
+// - The blog is an SEO page too: titles, meta and target keywords keep
+//   "automation" (Shivam, 26 Dec, PF.13 call 1).
+// - Legal pages change only through Shivam's legal check in HUMAN-STEPS, so
+//   their text stays exactly as written, em dashes included (PF.13 call 2).
 
 const root = path.resolve(import.meta.dirname, "..");
 const src = path.join(root, "src");
@@ -24,7 +29,36 @@ const SEO_PAGES = [
   "src/app/senddm-alternative/",
   "src/app/manychat-alternative/",
   "src/config/comparisons.config.ts",
+  // Blog: list page, post pages and the posts themselves (SEO, PF.13 call 1).
+  "src/app/blog/",
+  "src/lib/blog/",
+  // Legal: the policy markdown and every legal page (legal check only, PF.13 call 2).
+  "src/content/legal/",
+  "src/lib/legal/",
+  "src/app/acceptable-use-policy/",
+  "src/app/affiliate-policy/",
+  "src/app/cookie-policy/",
+  "src/app/creators-policy/",
+  "src/app/privacy-policy/",
+  "src/app/refund-policy/",
+  "src/app/shipping-delivery-policy/",
+  "src/app/terms-of-service/",
 ];
+
+// Object properties that belong to an exception page but live in a shared file:
+// the blog's meta title and description in seo.config.ts (SEO, PF.13 call 1).
+const EXEMPT_PROPS: Record<string, string[]> = {
+  "src/config/seo.config.ts": ["blog"],
+};
+
+function inExemptProp(node: ts.Node, rel: string): boolean {
+  const names = EXEMPT_PROPS[rel];
+  if (!names) return false;
+  for (let cur: ts.Node | undefined = node.parent; cur; cur = cur.parent) {
+    if (ts.isPropertyAssignment(cur) && names.includes(nameOf(cur.name as ts.Node) ?? "")) return true;
+  }
+  return false;
+}
 
 // Property, attribute and variable names whose values are never copy.
 const NOT_COPY = new Set([
@@ -102,7 +136,7 @@ function scanTs(file: string, rel: string, out: Finding[]) {
       const host = ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)
         ? node.parent.parent ?? node.parent
         : node;
-      if (!skipByContext(ts.isTemplateSpan(node.parent) || ts.isTemplateExpression(node.parent) ? host : node)) {
+      if (!inExemptProp(node, rel) && !skipByContext(ts.isTemplateSpan(node.parent) || ts.isTemplateExpression(node.parent) ? host : node)) {
         judge(rel, lineOf(node), node.text, out);
       }
     }
@@ -163,4 +197,16 @@ test("the scan catches the words it is meant to catch", () => {
   judge("x", 5, "Read [the guide](/blog/instagram-automation-mistakes) first", out);
   judge("x", 6, "Automated DMs are not metered", out);
   assert.deepEqual(out.map((f) => f.line), [1, 2, 3]);
+});
+
+test("the exceptions do not hide a bad string on other pages", () => {
+  const isExempt = (rel: string) => SEO_PAGES.some((p) => rel === p || rel.startsWith(p));
+  assert.equal(isExempt("src/app/blog/page.tsx"), true);
+  assert.equal(isExempt("src/content/legal/privacy-policy.md"), true);
+  assert.equal(isExempt("src/app/pricing/page.tsx"), false);
+  assert.equal(isExempt("src/components/Footer.tsx"), false);
+  assert.equal(isExempt("src/config/seo.config.ts"), false);
+  const out: Finding[] = [];
+  judge("src/app/pricing/page.tsx", 1, "Unlimited automations from Growth up", out);
+  assert.equal(out.length, 1);
 });

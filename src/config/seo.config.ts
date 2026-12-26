@@ -188,9 +188,9 @@ export const pageSeo = {
   blog: buildPageMetadata({
     // 630px -> 537px. "and Tutorials" dropped; "Guides" already covers it and
     // the description spells out the tutorial topics.
-    title: "Instagram Auto DM Blog: Guides and Scripts | Liffio",
+    title: "Instagram DM Automation Blog: Guides and Scripts | Liffio",
     description:
-      "How-to guides on comment-to-DM setup, story Auto DMs, DM scripts that convert, and common Auto DM mistakes to avoid.",
+      "How-to guides on comment-to-DM setup, story automation, DM scripts that convert, and common automation mistakes to avoid.",
     pathname: "/blog",
   }),
   help: buildPageMetadata({

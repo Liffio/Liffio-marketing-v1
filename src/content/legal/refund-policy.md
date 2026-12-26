@@ -39,7 +39,7 @@ Cancelling stops your next renewal. You keep access until the end of your curren
 
 ## 6. Instagram account actions
 
-Liffio works only through Meta's official Instagram API, and our Auto DMs follow Meta's messaging rules. Meta alone decides how it enforces its rules on Instagram accounts, and we don't control that. Apart from the cases in Section 4, we do not give refunds if Meta limits or suspends your Instagram account, for example because of your content or how you use Auto DMs.
+Liffio works only through Meta's official Instagram API, and our automations follow Meta's messaging rules. Meta alone decides how it enforces its rules on Instagram accounts, and we don't control that. Apart from the cases in Section 4, we do not give refunds if Meta limits or suspends your Instagram account, for example because of your content or how you use automations.
 
 ## 7. Chargebacks
 

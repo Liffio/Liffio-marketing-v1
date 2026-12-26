@@ -21,19 +21,19 @@ You must not use Liffio to send, publish, link to, or promote content that:
 
 Meta has strict rules for automated messages on Instagram. Liffio is built to follow them, and you must follow them too.
 
-**2.1 Only message people who contacted you first.** Auto DMs may only message someone who commented on your post or live video, sent you a message, or replied to your story. A like, a follow, or a view does not give you permission to message someone.
+**2.1 Only message people who contacted you first.** Automations may only message someone who commented on your post or live video, sent you a message, or replied to your story. A like, a follow, or a view does not give you permission to message someone.
 
-**2.2 Respect Meta's time windows.** You can reply to a message within 24 hours of the person's last message. You can send one private reply to a comment, within 7 days of that comment. Liffio enforces the one-reply-per-comment rule for you. Once a window closes, Auto DMs must not message that person again until they contact you.
+**2.2 Respect Meta's time windows.** You can reply to a message within 24 hours of the person's last message. You can send one private reply to a comment, within 7 days of that comment. Liffio enforces the one-reply-per-comment rule for you. Once a window closes, automations must not message that person again until they contact you.
 
 **2.3 No broadcasts.** Do not send bulk messages to lists, past commenters, or followers who have not contacted you within the window.
 
 **2.4 The Human Agent tag is for humans only.** Meta's Human Agent tag lets a real person on your team reply by hand up to 7 days after someone's last message. Liffio does not currently offer this, so nothing in the product uses it today. When we do offer it, it must never be used for automated messages, sequences, or promotions, and this rule will apply from the day it ships.
 
-**2.5 Keep your promises.** If your post says "comment a keyword to get something", your Auto DM must send that thing.
+**2.5 Keep your promises.** If your post says "comment a keyword to get something", your automation must send that thing.
 
 **2.6 Respect "stop".** If someone asks you to stop messaging them, stop.
 
-**2.7 Don't collect sensitive data in DMs.** Never use Auto DMs or lead forms to ask for passwords, card or bank account numbers, government ID numbers such as Aadhaar or passport numbers, or health information.
+**2.7 Don't collect sensitive data in DMs.** Never use automations or lead forms to ask for passwords, card or bank account numbers, government ID numbers such as Aadhaar or passport numbers, or health information.
 
 **2.8 Don't target children.** Do not use Liffio to target people you know are under 18, or to collect their personal data.
 
@@ -42,7 +42,7 @@ Meta has strict rules for automated messages on Instagram. Liffio is built to fo
 When using Liffio, you must not:
 
 - **Spam:** send unsolicited or bulk messages, or any message that breaks Section 2
-- **Harass:** use Auto DMs to harass, stalk, threaten, or intimidate anyone
+- **Harass:** use automations to harass, stalk, threaten, or intimidate anyone
 - **Deceive or impersonate:** scam or mislead people, or pretend to be another person or brand
 - **Connect accounts without permission:** connect an Instagram account you don't own or aren't authorised to manage
 - **Misuse audience data:** sell, share, or use audience data in any way our Terms (Section 4.3) or the Meta Platform Terms prohibit
@@ -65,7 +65,7 @@ What you control is quality:
 We may review how Liffio is used, including through automated checks, to find breaches of this AUP. If we find a breach, we may:
 
 - Warn you
-- Pause specific Auto DMs
+- Pause specific automations
 - Suspend your account
 - Terminate your account without refund
 

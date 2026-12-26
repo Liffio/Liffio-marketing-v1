@@ -29,7 +29,7 @@ We play two different roles, depending on whose data it is:
 - For Indian customers buying a paid plan, your state, which decides how GST applies. If you are registered for GST, your GSTIN and legal name for the invoice.
 - Instagram username and profile link
 - Billing details. Payments are processed by Razorpay. We never see or store your full card number.
-- Content you create in Liffio, such as Auto DMs, message templates, links, bio link pages, and posts you schedule
+- Content you create in Liffio, such as automations, message templates, links, bio link pages, and posts you schedule
 - Details of team members you add to your workspace
 - Messages you send to our support team
 
@@ -49,9 +49,9 @@ You connect an Instagram Professional account by logging in with Instagram and a
 | Data | Instagram permission | What we use it for |
 |---|---|---|
 | Account ID, username, name, profile photo, account type, and follower count | instagram_business_basic | To identify your connected account and show it in your dashboard |
-| Your posts and reels, with their captions | instagram_business_basic | To let you choose which posts your Auto DMs run on |
-| Comments on your posts and live videos, including the commenter's username, Instagram-scoped ID, and comment text | instagram_business_manage_comments | To run the comment Auto DMs you set up, including sending replies |
-| Direct messages sent to your account and messages sent through Liffio, including the sender's username, Instagram-scoped ID, message content, and whether they follow your account | instagram_business_manage_messages | To run the Auto DMs you set up, show conversations and leads in your inbox, and apply follow-before-DM rules if you turn them on |
+| Your posts and reels, with their captions | instagram_business_basic | To let you choose which posts your automations run on |
+| Comments on your posts and live videos, including the commenter's username, Instagram-scoped ID, and comment text | instagram_business_manage_comments | To run the comment automations you set up, including sending replies |
+| Direct messages sent to your account and messages sent through Liffio, including the sender's username, Instagram-scoped ID, message content, and whether they follow your account | instagram_business_manage_messages | To run the DM automations you set up, show conversations and leads in your inbox, and apply follow-before-DM rules if you turn them on |
 | Account and post insights, such as reach, impressions, and engagement | instagram_business_manage_insights | To show you analytics about your own account and content |
 | Posts and media you schedule or publish through Liffio | instagram_business_content_publish | To publish content to your account when you tell us to |
 | Access tokens | All of the above | To connect to your account securely. We never share tokens except with the service providers that host our systems. |
@@ -101,7 +101,7 @@ Audience data is used only as described in Section 5.
 If you commented on, messaged, or interacted with an Instagram account that uses Liffio, that business (our customer) decides how your data is used, and Liffio processes it on their behalf.
 
 - **What we process:** your Instagram username and Instagram-scoped ID, the text of your comments and messages, whether you follow the business's account, and any details you choose to share in the conversation, such as an email address or phone number the business asks for.
-- **Why:** only to run the Auto DMs the business has set up, such as replying to your comment or message, and to show the business its conversations and leads. We do not use your data to market Liffio to you.
+- **Why:** only to run the automations the business has set up, such as replying to your comment or message, and to show the business its conversations and leads. We do not use your data to market Liffio to you.
 - **Who is responsible:** the business is responsible for telling you how it uses your data. Questions about why a business messaged you, or what it does with your details, should go to that business first.
 - **Deletion:** you can ask the business to delete your data, or email us at support@liffio.com with the subject "Data Deletion Request", your Instagram username, and the business account involved. We will delete your data from Liffio within 30 days and let the business know.
 
@@ -185,7 +185,7 @@ If you are an audience member, you can use these rights with the business you in
 ## 10. Deleting your data
 
 - **Delete your Liffio account:** email support@liffio.com from your account email with the subject "Data Deletion Request" and your registered name. We delete your data within 30 days, except what we must keep by law (see Section 8).
-- **Disconnect Instagram:** disconnect your Instagram account inside Liffio, or remove Liffio's access from your Instagram settings under apps and websites. Either way we stop accessing your account immediately, delete your Auto DMs, leads, messages and link data straight away, and remove your access token and account identifiers within 30 days.
+- **Disconnect Instagram:** disconnect your Instagram account inside Liffio, or remove Liffio's access from your Instagram settings under apps and websites. Either way we stop accessing your account immediately, delete your automations, leads, messages and link data straight away, and remove your access token and account identifiers within 30 days.
 - **Audience members:** see Section 5.
 
 ## 11. Security
@@ -202,7 +202,7 @@ We use cookies and similar technologies. See our Cookie Policy for what we use a
 
 Liffio accounts are only for people aged 18 or over. If we learn that a customer is under 18, we will close the account and delete their data.
 
-Our customers' audiences may include people under 18. We process that data only on the customer's behalf to run their Auto DMs. Customers must not use Liffio to target children or collect their personal data (see our Acceptable Use Policy).
+Our customers' audiences may include people under 18. We process that data only on the customer's behalf to run their automations. Customers must not use Liffio to target children or collect their personal data (see our Acceptable Use Policy).
 
 ## 14. International transfers
 

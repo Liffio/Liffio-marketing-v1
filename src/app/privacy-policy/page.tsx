@@ -28,7 +28,7 @@ import { buildPageMetadata } from "@/config/seo.config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy - Liffio",
   description:
-    "Read how Liffio collects, uses, and protects your personal information when you use our Instagram Auto DM platform.",
+    "Read how Liffio collects, uses, and protects your personal information when you use our Instagram DM automation platform.",
   pathname: "/privacy-policy",
   ogImagePath: "/og/homepage-v2.jpg",
 });
