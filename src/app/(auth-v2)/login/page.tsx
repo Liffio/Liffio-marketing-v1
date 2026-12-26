@@ -153,7 +153,7 @@ function LoginPageInner() {
           {mfaPreAuthToken ? "Verify it's you" : 'Welcome back'}
         </h1>
         <p className="a2-sub">
-          {mfaPreAuthToken ? 'Enter your authenticator or email code.' : 'Your automations kept running while you were away.'}
+          {mfaPreAuthToken ? 'Enter your authenticator or email code.' : 'Your Auto DMs kept running while you were away.'}
         </p>
 
         {errorParam && !mfaPreAuthToken && (

@@ -17,7 +17,7 @@ import { parseDisplayAmount, type PricingPlan } from "@/config/pricing.config";
 const POSITIONING: Record<string, { headline: string; body: string; verb: string }> = {
   Free: {
     headline: "Prove it on your account.",
-    body: "Unlimited DMs, a real automation and 2 live chatbots, on one Instagram account.",
+    body: "Unlimited DMs, a real Auto DM and 2 live chatbots, on one Instagram account.",
     verb: "proves it",
   },
   Starter: {

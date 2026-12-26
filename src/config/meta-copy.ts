@@ -53,13 +53,13 @@ export const metaCopy = {
   ctaCapabilityTitle: isMetaVerified ? "Meta-verified integration" : "Secure Instagram integration",
   ctaCapabilityDescription: isMetaVerified
     ? "Official Instagram Business APIs with secure webhooks, operating within Meta's platform terms."
-    : "Instagram APIs with secure webhooks and platform-compliant automation.",
+    : "Instagram APIs with secure webhooks and platform-compliant Auto DMs.",
   pricingHeroApis: isMetaVerified
     ? "Every plan runs on the official Instagram API with real-time webhook delivery."
     : "Every plan runs on official Instagram APIs with real-time webhook delivery.",
   pricingCategoryApis: isMetaVerified
-    ? "Real-time, webhook-driven Instagram automation built on the official Instagram API."
-    : "Real-time, webhook-driven Instagram automation built on official Instagram APIs.",
+    ? "Real-time, webhook-driven Instagram Auto DMs built on the official Instagram API."
+    : "Real-time, webhook-driven Instagram Auto DMs built on official Instagram APIs.",
   pricingFaqSafe: isMetaVerified
     ? "Yes. Liffio is a Verified Meta Tech Provider and uses only official Instagram APIs. All webhooks are HMAC-verified, and the integration operates within Meta's platform terms."
     : "Yes. Liffio uses official Instagram APIs with HMAC-verified webhooks, and is designed to operate within Instagram's terms of service.",

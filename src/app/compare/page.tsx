@@ -34,7 +34,7 @@ export const metadata: Metadata = buildPageMetadata({
   // compared") rather than "How Liffio compares", which described a
   // single-vendor page and competed for nothing the SERP was serving.
   // 🚩 The count here must match ROUNDUP_TOOLS.length in ./tools.ts.
-  title: "Instagram DM Automation Tools: 13 Compared (2026)",
+  title: "Instagram Auto DM Tools: 13 Compared (2026)",
   // 150 chars.
   description:
     "Thirteen Instagram comment to DM tools compared on price, DM limits and chatbots, with November 2026 pricing and an honest read on who each one suits.",
@@ -61,9 +61,9 @@ function roundupItemListJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Instagram DM automation tools compared",
+    name: "Instagram auto DM tools compared",
     description:
-      "Thirteen Instagram comment-to-DM and DM automation tools compared on free plan, entry price, pricing model, automated DM volume and chatbot availability. Pricing read from each vendor pricing page in November 2026.",
+      "Thirteen Instagram comment-to-DM and auto DM tools compared on free plan, entry price, pricing model, automated DM volume and chatbot availability. Pricing read from each vendor pricing page in November 2026.",
     url: `${SITE_URL}/compare`,
     itemListOrder: "https://schema.org/ItemListUnordered",
     numberOfItems: ROUNDUP_TOOLS.length,
@@ -89,11 +89,11 @@ const PRICING_MODELS = [
   },
   {
     title: "Per contact",
-    body: "You pay for how many people interacted with your automations, as on ManyChat and Inro. The model that reacts hardest when one post travels, because every new commenter joins the meter and stays.",
+    body: "You pay for how many people interacted with your Auto DMs, as on ManyChat and Inro. The model that reacts hardest when one post travels, because every new commenter joins the meter and stays.",
   },
   {
     title: "Monthly DM cap",
-    body: "A stated number of DMs per tier, as on ReplyRush and in LinkDM's allowances. Predictable until the month you exceed it, when the automation stops being the thing you relied on.",
+    body: "A stated number of DMs per tier, as on ReplyRush and in LinkDM's allowances. Predictable until the month you exceed it, when the Auto DMs stop being the thing you relied on.",
   },
   {
     title: "Metered credits",
@@ -101,12 +101,12 @@ const PRICING_MODELS = [
   },
   {
     title: "Add-on per execution",
-    body: "Automation as a separate line item on a suite subscription, like Metricool's Flows add-on at $12 per month for 2,500 executions.",
+    body: "Auto DMs as a separate line item on a suite subscription, like Metricool's Flows add-on at $12 per month for 2,500 executions.",
   },
 ];
 
 const WHO_SHOULD_PICK = [
-  { reader: "You automate Instagram, Messenger and WhatsApp together", pick: "ManyChat, or Chatfuel if you want an AI agent doing the talking. Nothing Instagram-only here replaces either." },
+  { reader: "You run auto replies on Instagram, Messenger and WhatsApp together", pick: "ManyChat, or Chatfuel if you want an AI agent doing the talking. Nothing Instagram-only here replaces either." },
   { reader: "You already schedule and report for five brands", pick: "Metricool plus the Flows add-on, because you were buying the suite anyway." },
   { reader: "Your deliverable is link delivery across up to ten accounts", pick: "LinkDM. At roughly $10 per account per month it is the best multi-account value here." },
   { reader: "Your audience comments in Hinglish or misspells the keyword", pick: "SuperProfile, the only tool here advertising intent matching for typos and Hinglish." },
@@ -157,7 +157,7 @@ export default function ComparePage() {
               className="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight"
               style={{ fontFamily: "var(--font-outfit, sans-serif)" }}
             >
-              Instagram DM automation tools compared
+              Instagram auto DM tools compared
             </h1>
             <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
               Thirteen comment-to-DM tools, every price read off the vendor&apos;s own pricing page
@@ -436,7 +436,7 @@ export default function ComparePage() {
                 Want to try the Liffio entry on this list?
               </h2>
               <p className="mt-2 text-white/90 max-w-xl mx-auto">
-                Free plan, no credit card: 3 automations, 2 live chatbots, and unlimited automated
+                Free plan, no credit card: 3 Auto DMs, 2 live chatbots, and unlimited automated
                 DMs. If one of the other eleven fits you better, the links above go straight to their
                 pricing pages.
               </p>

@@ -177,7 +177,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           /* src/config/pricing.config.ts indiaPricingPlans, read 2026-11-13. Do not retype these from memory. */
           "Liffio prices flat, in rupees, through Razorpay. Free costs nothing, and the prices of Starter, Growth, Business and Agency are at liffio.com/pricing. Annual billing charges ten months instead of twelve, so two months are free.",
-          "Automated DMs are not metered on any of those plans, Free included, and there is no per-contact fee. What the plan decides is how many automation workflows you can run at once: 3 on Free, 50 on Starter, and unlimited on Growth, Business and Agency. Free also includes 2 live chatbots. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login, so you authorise on Instagram's own consent screen and never hand over a password.",
+          "Automated DMs are not metered on any of those plans, Free included, and there is no per-contact fee. What the plan decides is how many Auto DMs you can run at once: 3 on Free, 50 on Starter, and unlimited on Growth, Business and Agency. Free also includes 2 live chatbots. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login, so you authorise on Instagram's own consent screen and never hand over a password.",
           "Rupee prices include GST, so the amount shown is the amount charged, and a GST tax invoice is issued for every payment.",
           "Two honest caveats, because unmetered DMs are the main reason Indian buyers pick Liffio and the claim is not unique. Zorcha gives unlimited DMs on every tier including its free one, and publishes rupee prices, so against Zorcha it is a straight tie. SendDM gives unlimited DMs on every paid tier too, and publishes rupee prices, so against SendDM the only DM-volume difference is the free plan, where SendDM stops at 300 a month and Liffio stops nowhere. Anyone telling you that unlimited DMs is what separates Liffio from SendDM has not read SendDM's pricing page.",
           "What does separate them, in India specifically, is the combination rather than any single line: a rupee price list, a GST tax invoice from an Indian entity, no DM ceiling on any plan including Free, and chatbots as their own module. The decision against Zorcha and SendDM moves to AI metering, the chatbot layer, workflow limits, the invoice and support, not to scarcity.",
@@ -214,7 +214,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "What this costs a creator, a shop and an agency",
         paragraphs: [
           "Run the numbers on the month you hope for, not the month you expect. A Reel that reaches 200,000 people and turns 2 percent of them into trigger comments is 4,000 comments and 4,000 DMs in a few days. On a tool capped at 1,500 DMs a month you stopped answering buyers before lunch on day one. On a per-contact plan you crossed a tier. On a flat plan with unmetered DMs nothing happened to the bill. Same Reel, three different invoices.",
-          "For a shop doing 30 to 50 price comments a day, every free tier in this market is enough on raw volume. What will bite is how many automation workflows you can keep running at once, because a shop wants one keyword per product, not one keyword per shop. On Liffio that is 3 at a time on Free and 50 on Starter.",
+          "For a shop doing 30 to 50 price comments a day, every free tier in this market is enough on raw volume. What will bite is how many Auto DMs you can keep running at once, because a shop wants one keyword per product, not one keyword per shop. On Liffio that is 3 at a time on Free and 50 on Starter.",
           "For an agency the cost driver is accounts, not messages. Price the number of Instagram accounts you must connect before you look at a single feature, and be ready for the answers to be far apart. As of November 2026: SendDM's Scale tier covers 20 accounts at ₹1,439 a month on annual billing, InstantDM's Multi Pro covers ten at ₹79,999 a year, ReplyRush covers 5 accounts at ₹8,400 a month, LinkDM covers 10 at $99 a month, and Liffio's Agency plan is 20 workspaces at the price on liffio.com/pricing. On headline price per account SendDM wins that list outright, and we are not going to pretend otherwise. What differs is what an account gets you: a Liffio workspace is a full Business workspace with chatbots, isolated per client, on one GST invoice. Price the shape you need, not the row that looks cheapest.",
           "One requirement is specific to India and almost no pricing page mentions it: people comment in Hinglish and they misspell. Price, priice, prize, kitna, price kya hai. If keyword matching is exact-match only you will miss real buyers who raised their hand. Liffio matches on contains, so GUIDE also catches \"guide please\", though contains matching does not fix a misspelling. SuperProfile states that its keyword intent matching handles typos and Hinglish. Ask any other vendor directly, because the pricing page will not tell you.",
         ],
@@ -248,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Is there a free Instagram comment-to-DM tool in India?",
         answer:
-          "Yes, several, though what is free varies a lot. Check whether the free plan includes keyword comment-to-DM at all, whether it is capped by contacts or messages, and whether it expires. As of November 2026, Metricool's free plan excludes the Flows add-on that contains comment-to-DM, Chatfuel has no free plan at all, ReplyRush's free tier allows 1,500 DMs a month and Inro's allows 100 activated contacts. Liffio's free plan includes keyword triggers on posts and Reels, public comment auto-replies and unmetered automated DMs, limited to 3 automation workflows at a time and 2 live chatbots, with no card and no expiry.",
+          "Yes, several, though what is free varies a lot. Check whether the free plan includes keyword comment-to-DM at all, whether it is capped by contacts or messages, and whether it expires. As of November 2026, Metricool's free plan excludes the Flows add-on that contains comment-to-DM, Chatfuel has no free plan at all, ReplyRush's free tier allows 1,500 DMs a month and Inro's allows 100 activated contacts. Liffio's free plan includes keyword triggers on posts and Reels, public comment auto-replies and unmetered automated DMs, limited to 3 Auto DMs at a time and 2 live chatbots, with no card and no expiry.",
       },
       {
         question: "Do Indian prices include GST?",
@@ -385,7 +385,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Linking to the homepage instead of the product. Making someone search your catalogue after they told you which item they wanted is the opposite of helpful.",
           "A link that breaks on mobile. Everyone who reads this DM is on a phone. Test it on a phone.",
           "Not testing at all before promoting the post. Comment from a second account first and check three things: the DM lands, the link opens, and the public reply reads the way you meant it.",
-          "Letting the keyword outlive the product. When the item sells out, either update the DM to say so with an alternative, or turn the automation off. A DM confidently selling something you no longer have is worse than silence.",
+          "Letting the keyword outlive the product. When the item sells out, either update the DM to say so with an alternative, or turn the Auto DM off. A DM confidently selling something you no longer have is worse than silence.",
         ],
       },
     ],
@@ -393,7 +393,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Can I use a different keyword for every product?",
         answer:
-          "Yes, and for a shop it is usually the better setup. Each automation watches one post for one keyword, so a keyword per product lets each DM carry that product's real price and link. How many you can have at once depends on the plan: 3 on Liffio's free plan, 50 on Starter, and unlimited on Growth, Business and Agency.",
+          "Yes, and for a shop it is usually the better setup. Each Auto DM watches one post for one keyword, so a keyword per product lets each DM carry that product's real price and link. How many you can have at once depends on the plan: 3 on Liffio's free plan, 50 on Starter, and unlimited on Growth, Business and Agency.",
       },
       {
         question: "Should I put the price in the DM or just the link?",
@@ -403,7 +403,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "What if someone replies to the automated DM?",
         answer:
-          "Then you have a conversation, which is the point. The automation gets them the number; a person takes it from there. If the same follow-up questions keep arriving, a chatbot can handle the first round of them, which is a separate module from comment-to-DM.",
+          "Then you have a conversation, which is the point. The Auto DM gets them the number; a person takes it from there. If the same follow-up questions keep arriving, a chatbot can handle the first round of them, which is a separate module from comment-to-DM.",
       },
       {
         question: "Does this work on Reels as well as feed posts?",
@@ -448,14 +448,14 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Short words win. LINK, GUIDE, PRICE, and YES work because they are easy to spell on a phone and easy to remember from a five-second Reel hook.",
           "Match the word to what you said in the video. If you say \"comment MENU for the meal plan,\" do not set the trigger to DOWNLOAD. People comment what they heard, not what is in your head.",
-          "One post, one keyword is a good rule when you are starting. You can always clone the automation for the next post once you know the open rate and click rate on the link.",
+          "One post, one keyword is a good rule when you are starting. You can always clone the Auto DM for the next post once you know the open rate and click rate on the link.",
         ],
       },
       {
         heading: "Set it up in Liffio (about five minutes)",
         paragraphs: [
           "Connect Instagram through Instagram Login so you are on the official API, not a grey-market login that risks the account.",
-          "Create a Comment automation, choose the post or Reel, and type the trigger exactly as you want it matched. Most teams use \"contains\" matching so GUIDE also catches \"guide please\".",
+          "Create a Comment Auto DM, choose the post or Reel, and type the trigger exactly as you want it matched. Most teams use \"contains\" matching so GUIDE also catches \"guide please\".",
           "Write the DM in two or three short lines. Put the link on its own line or use a DM button. Set the delay to something between 15 and 45 seconds. Instant DMs can feel abrupt; a short pause gives the reply a natural conversational rhythm.",
           "Turn on a public reply if you want social proof under the comment. Something like \"Sent you a DM with the link\" stops the same person from commenting twelve times because they think it broke.",
           "Before you promote the post, comment from a second account and confirm the DM lands, the link opens on mobile, and the public reply looks right.",
@@ -492,7 +492,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Can I use more than one keyword on the same post?",
         answer:
-          "You can run separate automations per keyword, or use trigger blocks on Starter and up if you want different messages for LINK vs PRICE on one post.",
+          "You can run separate Auto DMs per keyword, or use trigger blocks on Starter and up if you want different messages for LINK vs PRICE on one post.",
       },
     ],
     references: [
@@ -613,7 +613,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           /* src/config/pricing.config.ts, read 2026-11-13. Never retype these from memory. */
           "Ours, so weigh this entry accordingly. Free costs nothing, and the monthly prices of Starter, Growth, Business and Agency are at liffio.com/pricing. Annual billing charges ten months instead of twelve.",
-          "Automated DMs are not metered on any plan, Free included, and there is no per-contact fee. What the plan decides is how many automation workflows run at once, 3 on Free, and how many live chatbots, 2 on Free. Comment keyword triggers, public replies, story replies, story mentions, a leads list, a bio link and short links are all in the free tier. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login on Instagram's own consent screen.",
+          "Automated DMs are not metered on any plan, Free included, and there is no per-contact fee. What the plan decides is how many Auto DMs run at once, 3 on Free, and how many live chatbots, 2 on Free. Comment keyword triggers, public replies, story replies, story mentions, a leads list, a bio link and short links are all in the free tier. Liffio is a Verified Meta Tech Provider with its App Review submission approved, and connects through Instagram Login on Instagram's own consent screen.",
           "Now the caveat, because unmetered DMs are the main reason people pick us and the claim is not unique. Zorcha also gives unlimited DMs on every tier including its free one, and also publishes rupee prices. Against the other ten tools here the claim holds; against Zorcha it is a tie, and the decision moves to AI metering, the chatbot layer and workflow limits.",
           "Best for: Instagram-only creators and small businesses who want DM volume off the bill entirely, and Indian buyers who need rupee billing with a GST invoice.",
         ],
@@ -860,10 +860,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Setup in Liffio",
         paragraphs: [
-          "Open Story Reply automation and connect it to the account that posted the story.",
+          "Open Story Reply Auto DMs and connect it to the account that posted the story.",
           "Choose whether you want any text reply or a keyword match. Keyword match reduces accidental sends when someone replies \"lol\" to a meme story.",
           "Write a DM that references the story topic, not a generic \"Thanks for your reply.\" If the story was about a workshop, say \"Here is the workshop page you asked about from today's story.\"",
-          "Keep delays similar to comment automations. Fifteen to thirty seconds is enough.",
+          "Keep delays similar to comment Auto DMs. Fifteen to thirty seconds is enough.",
         ],
       },
       {
@@ -892,7 +892,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Will followers know the DM is automated?",
         answer:
-          "Assume some will, and that is fine when the DM is useful. Use plain language, reasonable delays, and turn off automations on posts that are not offers.",
+          "Assume some will, and that is fine when the DM is useful. Use plain language, reasonable delays, and turn off Auto DMs on posts that are not offers.",
       },
     ],
   },
@@ -971,13 +971,13 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Do not test on a dead post from six months ago. Pick something recent with normal comment activity, or post fresh content this week with a clear CTA in the caption and video.",
           "Pin a comment from your own account that shows the keyword in writing. Example: \"Comment LINK and I will DM you the shop list.\"",
-          "Turn off the automation on old posts when the offer expires. Nothing confuses people faster than \"here is the Black Friday link\" in March.",
+          "Turn off the Auto DM on old posts when the offer expires. Nothing confuses people faster than \"here is the Black Friday link\" in March.",
         ],
       },
       {
         heading: "Create the trigger",
         paragraphs: [
-          "In Liffio, go to Automations, choose Comment, select the post, and set the keyword to LINK in all caps if that is what you say on camera.",
+          "In Liffio, go to Auto DMs, choose Comment, select the post, and set the keyword to LINK in all caps if that is what you say on camera.",
           "Decide case sensitivity. Usually you want insensitive matching so Link and link both work.",
           "Set the public reply to something short. Creators often use \"Check your DMs\" or \"Sent.\" Keep it friendly, not corporate.",
         ],
@@ -1005,11 +1005,11 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         question: "What if someone comments the wrong word?",
-        answer: "They will not get the automation. Reply manually if it is a close typo, or add a second keyword trigger for the common misspelling.",
+        answer: "They will not get the Auto DM. Reply manually if it is a close typo, or add a second keyword trigger for the common misspelling.",
       },
       {
         question: "Can I change the keyword after posting?",
-        answer: "Yes. Update the automation, then edit the pinned comment and the spoken CTA in the video caption so everything matches.",
+        answer: "Yes. Update the Auto DM, then edit the pinned comment and the spoken CTA in the video caption so everything matches.",
       },
     ],
     references: [
@@ -1046,13 +1046,13 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "2) Bait keywords with no delivery",
         paragraphs: [
           "Promising a free guide and sending a sales page is how you collect blocks, not customers. Match the DM to the comment promise every time.",
-          "If the freebie ran out, update the automation text the same day you update the caption.",
+          "If the freebie ran out, update the Auto DM text the same day you update the caption.",
         ],
       },
       {
         heading: "3) Same DM for every post for a month",
         paragraphs: [
-          "People who follow you will get the same pitch on unrelated content. Tie each automation to a specific post or turn it off when the offer ends.",
+          "People who follow you will get the same pitch on unrelated content. Tie each Auto DM to a specific post or turn it off when the offer ends.",
         ],
       },
       {

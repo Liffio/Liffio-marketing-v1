@@ -21,7 +21,7 @@ const testimonials = [  {
     name: "S. M.",
     role: "Beta Tester",
     quote:
-      "Was sceptical because tools like this always felt spammy. The delay and tone of the DM matched my brand voice. First automation went live on a collab post and handled everything overnight.",
+      "Was sceptical because tools like this always felt spammy. The delay and tone of the DM matched my brand voice. First Auto DM went live on a collab post and handled everything overnight.",
     gradient: "linear-gradient(135deg,#b20d8f,#ff7c49)",
   },  {
     name: "A. A.",
@@ -41,7 +41,7 @@ const testimonials = [  {
     name: "J. T.",
     role: "Beta Tester",
     quote:
-      "Managing comment automations across five client accounts manually was killing us. Moved the first two to Liffio and it's working cleanly. Will be moving the others this week.",
+      "Managing comment Auto DMs across five client accounts manually was killing us. Moved the first two to Liffio and it's working cleanly. Will be moving the others this week.",
     gradient: "linear-gradient(135deg,#14b8a6,#b20d8f)",
   },
   {

@@ -47,7 +47,7 @@ export function OrganizationJsonLd() {
           height: 765,
         },
         description:
-          "Liffio is an Instagram DM automation tool for creators, coaches, and agencies. Auto-reply to comments, stories, and DMs using keyword triggers, with no password required, built on Meta's official API.",
+          "Liffio is an Instagram auto DM tool for creators, coaches, and agencies. Auto-reply to comments, stories, and DMs using keyword triggers, with no password required, built on Meta's official API.",
         foundingDate: "2026",
         founder: [
           { "@type": "Person", name: "Shivam", jobTitle: "Co-founder & CEO" },
@@ -133,7 +133,7 @@ export function WebSiteJsonLd() {
         name: siteConfig.brand.name,
         url: SITE_URL,
         description:
-          "Instagram auto DM tool with auto comment reply, comment-to-DM, chatbots, and story reply automation.",
+          "Instagram auto DM tool with auto comment reply, comment-to-DM, chatbots, and story reply Auto DMs.",
         inLanguage: "en",
         publisher: { "@id": `${SITE_URL}/#organization` },
         // 🚩 Do NOT re-add a SearchAction here. The removed one advertised
@@ -174,9 +174,9 @@ export function WebSiteJsonLd() {
 const yearlyWords = (annualTotal: string | null) => (annualTotal ? `, or ${annualTotal}/year` : "");
 
 const OFFER_DESCRIPTIONS: Record<string, (monthly: string, annualTotal: string | null) => string> = {
-  free: () => "Free plan. Unlimited DMs, 3 automations and 2 live chatbots. No credit card required.",
+  free: () => "Free plan. Unlimited DMs, 3 Auto DMs and 2 live chatbots. No credit card required.",
   starter: (monthly, annualTotal) =>
-    `Starter plan. ${monthly}/month${yearlyWords(annualTotal)}. Flat rate: unlimited DMs and contacts, 50 automations and 5 live chatbots.`,
+    `Starter plan. ${monthly}/month${yearlyWords(annualTotal)}. Flat rate: unlimited DMs and contacts, 50 Auto DMs and 5 live chatbots.`,
   growth: (monthly, annualTotal) =>
     `Growth plan. ${monthly}/month${yearlyWords(annualTotal)}. Ice breakers, story triggers, 15 live chatbots, and post, video and profile analytics.`,
   business: (monthly, annualTotal) =>
@@ -185,7 +185,7 @@ const OFFER_DESCRIPTIONS: Record<string, (monthly: string, annualTotal: string |
   // branding and hide Liffio branding. No wider white label: describe that, and
   // nothing more.
   agency: (monthly, annualTotal) =>
-    `Agency plan. ${monthly}/month${yearlyWords(annualTotal)}. 20 workspaces, each a full Business workspace: unlimited automations, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
+    `Agency plan. ${monthly}/month${yearlyWords(annualTotal)}. 20 workspaces, each a full Business workspace: unlimited Auto DMs, unlimited live chatbots, 15 team members and unlimited automated DMs per workspace, on one subscription, one invoice and one renewal date.`,
 };
 
 /**
@@ -275,13 +275,13 @@ export async function SoftwareApplicationJsonLd() {
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
         description:
-          "Liffio is an Instagram DM automation tool with chatbots. It sends automatic replies to comments using keyword triggers, and its chatbots hold full conversations inside the DM. It connects through Instagram's official OAuth API, with no password or third-party login required.",
+          "Liffio is an Instagram auto DM tool with chatbots. It sends automatic replies to comments using keyword triggers, and its chatbots hold full conversations inside the DM. It connects through Instagram's official OAuth API, with no password or third-party login required.",
         offers: pricingOffers(pricing),
         featureList: [
-          "Comment-to-DM automation",
+          "Comment-to-DM Auto DMs",
           "Instagram chatbots",
-          "Story reply automation",
-          "DM reply automation",
+          "Story reply Auto DMs",
+          "DM reply Auto DMs",
           "Ask Follow (follow gating)",
           "Follow-up DM sequences",
           "Collect Data (lead capture)",

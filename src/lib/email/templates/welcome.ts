@@ -26,7 +26,7 @@ export function getWelcomeEmailText({
 
   const whatNextText = hasDiscount
     ? `We'll email you on launch day with early access to ${brand.name}. Your ${discount}% discount code above will be automatically applied.`
-    : `We'll email you on launch day with early access to ${brand.name}. You'll be among the first to try our Instagram DM automation platform.`;
+    : `We'll email you on launch day with early access to ${brand.name}. You'll be among the first to try our Instagram Auto DM platform.`;
 
   return `
 Welcome to ${brand.name}, ${name}!
@@ -65,7 +65,7 @@ export function getWelcomeEmailHtml({
 
   const whatNextText = hasDiscount
     ? `We'll reach out on launch day with your exclusive invite. Your ${discount}% discount will be automatically linked to your account, or you can use the code below.`
-    : `We'll reach out on launch day with your exclusive invite. You'll be among the first to try our Instagram automation platform. Keep an eye on your inbox!`;
+    : `We'll reach out on launch day with your exclusive invite. You'll be among the first to try our Instagram Auto DM platform. Keep an eye on your inbox!`;
 
   const discountSection = hasDiscount
     ? `
@@ -146,7 +146,7 @@ export function getWelcomeEmailHtml({
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <h2 style="margin: 0 0 16px 0; font-family: sans-serif; font-size: 20px; font-weight: 700; color: #111827;">Ready to automate your growth?</h2>
+                    <h2 style="margin: 0 0 16px 0; font-family: sans-serif; font-size: 20px; font-weight: 700; color: #111827;">Ready to put your growth on autopilot?</h2>
                     <p style="margin: 0 0 32px 0; font-family: sans-serif; font-size: 15px; color: #6B7280; line-height: 1.7;">${brand.description}</p>
                   </td>
                 </tr>
@@ -164,7 +164,7 @@ export function getWelcomeEmailHtml({
           <tr>
             <td align="center" style="padding-top: 40px;">
               <p style="margin: 0 0 12px 0; font-family: sans-serif; font-size: 14px; color: #6B7280;">Questions? Just reply to this email. We're here to help.</p>
-              <p style="margin: 0; font-family: sans-serif; font-size: 12px; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.1em;">© ${new Date().getFullYear()} ${brand.name} • Instagram Automation</p>
+              <p style="margin: 0; font-family: sans-serif; font-size: 12px; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.1em;">© ${new Date().getFullYear()} ${brand.name} • Instagram Auto DMs</p>
             </td>
           </tr>
         </table>

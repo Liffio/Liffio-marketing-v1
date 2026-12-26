@@ -18,7 +18,7 @@ export const siteConfig = {
     name: "Liffio",
     tagline: "The best auto DM tool for Instagram",
     description:
-      "Liffio is an Instagram auto DM tool for creators and brands. Auto DMs from comments, stories, and messages - with auto comment reply, keyword triggers, and DM automation running 24/7.",
+      "Liffio is an Instagram auto DM tool for creators and brands. Auto DMs from comments, stories, and messages - with auto comment reply, and keyword triggers, running 24/7.",
     logoLight: "/logo/light.png",
     logoDark: "/logo/colored.png",
     defaultLogo: "/logo/light.png",
@@ -70,10 +70,10 @@ export const siteConfig = {
   meta: {
     title: "Liffio - Auto DM Tool for Instagram",
     description:
-      "Instagram auto DM tool with auto comment reply, comment-to-DM automation, and keyword triggers.",
-    ogTitle: "Liffio - Instagram Auto DM & Comment Automation",
+      "Instagram auto DM tool with auto comment reply, comment-to-DM, and keyword triggers.",
+    ogTitle: "Liffio: Instagram Auto DMs and Comment Replies",
     ogDescription:
-      "Automate Instagram DMs from comments, stories, and messages - auto DM tool for creators and brands.",
+      "Send Instagram Auto DMs from comments, stories, and messages: the auto DM tool for creators and brands.",
     /*
       The 1200x630 social share card.
 

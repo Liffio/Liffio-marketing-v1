@@ -726,7 +726,7 @@ export default function FeaturesSection() {
               className="text-3xl font-extrabold leading-tight text-[#0a0a0a] sm:text-4xl sm:text-[2.75rem]"
               style={{ fontFamily: "var(--font-outfit,sans-serif)" }}
             >
-              Auto DM Automations.{" "}
+              Auto DMs.{" "}
               <span className="text-foreground">One Dashboard.</span>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-gray-500 sm:text-lg">
@@ -896,7 +896,7 @@ export default function FeaturesSection() {
               </div>
             </article>
 
-            <p className="mt-3 text-center text-xs text-gray-500">Every automation · one dashboard</p>
+            <p className="mt-3 text-center text-xs text-gray-500">Every Auto DM · one dashboard</p>
 
             <a
               href={siteConfig.urls.appSignup}
@@ -1105,7 +1105,7 @@ export default function FeaturesSection() {
                   {f.num}
                 </div>
                 <div>
-                  <p className="text-[9px] font-medium text-gray-400 leading-none">Automation</p>
+                  <p className="text-[9px] font-medium text-gray-400 leading-none">Auto DM</p>
                   <p className="text-xs font-bold text-[#0a0a0a] mt-0.5">{f.tag}</p>
                 </div>
               </div>

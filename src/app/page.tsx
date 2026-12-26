@@ -124,7 +124,7 @@ export default async function Home() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <p className="text-xs font-bold uppercase tracking-widest text-[#f5184c] mb-3">
-              More on Instagram DM automation
+              More on Instagram Auto DMs
             </p>
             <h2
               id="more-on-dm-automation"
@@ -148,7 +148,7 @@ export default async function Home() {
             */}
             <div className="space-y-4 text-base leading-relaxed text-gray-600 sm:columns-2 sm:gap-10 lg:gap-16">
               <p className="!mt-0">
-                Liffio is an Instagram DM automation tool built for creators, coaches, and
+                Liffio is an Instagram auto DM tool built for creators, coaches, and
                 agencies who want to respond to audience interactions without doing it
                 manually. When someone{" "}
                 <a href="/instagram-comment-to-dm" className="font-semibold text-[#f5184c] underline decoration-[#ffc2cf] underline-offset-4 transition-colors hover:text-[#b20d8f] hover:decoration-[#f5184c]">
@@ -159,7 +159,7 @@ export default async function Home() {
               </p>
               <p>
                 The tool connects through Instagram&apos;s official OAuth API, and no account
-                password is stored or shared. All automations run inside{" "}
+                password is stored or shared. All Auto DMs run inside{" "}
                 <a href="/is-instagram-dm-automation-safe" className="font-semibold text-[#f5184c] underline decoration-[#ffc2cf] underline-offset-4 transition-colors hover:text-[#b20d8f] hover:decoration-[#f5184c]">
                   Meta&apos;s permitted use guidelines
                 </a>
@@ -206,8 +206,8 @@ export default async function Home() {
                   { href: "/blog/how-to-turn-instagram-comments-into-dms", label: "turning Instagram comments into DMs" },
                   { href: "/blog/instagram-dm-scripts-that-convert", label: "DM scripts that convert" },
                   { href: "/blog/first-comment-keyword-trigger", label: "setting up your first keyword trigger" },
-                  { href: "/blog/instagram-automation-mistakes", label: "common automation mistakes to avoid" },
-                  { href: "/blog/instagram-story-automation-guide", label: "story automation guide" },
+                  { href: "/blog/instagram-automation-mistakes", label: "common Auto DM mistakes to avoid" },
+                  { href: "/blog/instagram-story-automation-guide", label: "story Auto DM guide" },
                 ].map((item) => (
                   /*
                     Five items, so the bottom row is short and which cells sit

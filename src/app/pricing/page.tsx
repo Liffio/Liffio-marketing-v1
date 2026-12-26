@@ -88,8 +88,8 @@ const PLATFORM_PILLARS = [
   {
     title: "Lead capture & analytics",
     desc: FEATURE_SALE_TRACKING
-      ? "Track comment to DM to click to sale. Capture leads from automations and link clicks, workspace-scoped."
-      : "Track comment to DM to click. Capture leads from automations and link clicks, workspace-scoped.",
+      ? "Track comment to DM to click to sale. Capture leads from Auto DMs and link clicks, workspace-scoped."
+      : "Track comment to DM to click. Capture leads from Auto DMs and link clicks, workspace-scoped.",
   },
 ];
 
@@ -165,7 +165,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
               dropping it in a restyle would be a silent SEO regression.
             */}
             <h2 className="mt-4 text-[17px] font-semibold text-[#4A4350]">
-              Instagram DM automation pricing - plans that grow with you.
+              Instagram Auto DM pricing: plans that grow with you.
             </h2>
             <p className="mx-auto mt-3 max-w-[60ch] text-[17px] leading-relaxed text-[#4A4350]">
               Each plan runs a single Instagram account. You move up when the work changes - when
@@ -227,7 +227,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
           )}
 
           <Section>
-            <SectionHead eyebrow="Full platform" title="More than DM automation.">
+            <SectionHead eyebrow="Full platform" title="More than Auto DMs.">
               Liffio is a complete Instagram growth toolkit - comment-to-DM engine, chatbots, post
               scheduler, bio links, short links, lead capture, analytics, and team collaboration in
               one workspace.
@@ -255,7 +255,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
 
               <Section>
                 <SectionHead eyebrow="Every capability, every plan" title="What is actually in each plan.">
-                  Limits are per workspace and never pooled. Unlimited automations from Growth up.
+                  Limits are per workspace and never pooled. Unlimited Auto DMs from Growth up.
                   Agency is Business in every workspace, twenty times over, plus agency branding and client workspaces.
                 </SectionHead>
                 <PricingComparisonSection

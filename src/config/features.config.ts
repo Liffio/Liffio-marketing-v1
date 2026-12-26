@@ -29,9 +29,9 @@ const ALL_FEATURES: readonly FeatureDefinition[] = [
     tag: "Auto DM + Auto Comment",
     title: "Auto Comment Reply",
     gridLabel: "Auto Comment",
-    highlight: "The signature auto DM tool feature - comment to DM automation.",
+    highlight: "The signature auto DM tool feature: comment to DM.",
     description:
-      "When a follower comments a keyword on your post or reel, Liffio sends them an auto DM and a public auto comment reply. This comment-to-DM automation is the core feature of any Instagram auto DM tool - with configurable 10 to 60 second reply delays.",
+      "When a follower comments a keyword on your post or reel, Liffio sends them an auto DM and a public auto comment reply. Comment-to-DM is the core feature of any Instagram auto DM tool, with configurable 10 to 60 second reply delays.",
     bullets: [
       "Auto DM + auto comment reply in one workflow",
       "Unlimited keyword triggers per campaign",
@@ -72,11 +72,11 @@ const ALL_FEATURES: readonly FeatureDefinition[] = [
     highlight: "Auto DM flows for inbound messages.",
     description:
       FEATURE_BRANCHING_LOGIC
-        ? "Build automated DM flows triggered by incoming messages - from simple keyword auto replies to multi-step sequences with branching logic. This DM automation tool feature qualifies leads inside the thread."
-        : "Build automated DM flows triggered by incoming messages - from simple keyword auto replies to multi-step follow-up sequences. This DM automation tool feature qualifies leads inside the thread.",
+        ? "Build automated DM flows triggered by incoming messages - from simple keyword auto replies to multi-step sequences with branching logic. This auto DM tool feature qualifies leads inside the thread."
+        : "Build automated DM flows triggered by incoming messages - from simple keyword auto replies to multi-step follow-up sequences. This auto DM tool feature qualifies leads inside the thread.",
     bullets: [
       "Keyword-triggered auto DM flows",
-      FEATURE_BRANCHING_LOGIC ? "Multi-step DM automation with branching" : "Multi-step DM automation",
+      FEATURE_BRANCHING_LOGIC ? "Multi-step Auto DMs with branching" : "Multi-step Auto DMs",
       "Qualify leads without lifting a finger",
     ],
   },

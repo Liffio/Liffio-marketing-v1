@@ -322,8 +322,8 @@ const MATRIX_EXPECTATIONS: Array<{
   cells: Record<"free" | "starter" | "growth" | "business" | "agency", boolean | string>;
 }> = [
   { row: "Automated DMs", cells: { free: "Unlimited", starter: "Unlimited", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
-  { row: "Automation workflows", cells: { free: "3", starter: "50", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
-  { row: "DM follow-ups per automation", cells: { free: "0", starter: "2", growth: "5", business: "10", agency: "10" } },
+  { row: "Auto DMs", cells: { free: "3", starter: "50", growth: "Unlimited", business: "Unlimited", agency: "Unlimited" } },
+  { row: "DM follow-ups per Auto DM", cells: { free: "0", starter: "2", growth: "5", business: "10", agency: "10" } },
   { row: "Team members", cells: { free: "1", starter: "3", growth: "5", business: "15", agency: "15" } },
   { row: "Workspaces", cells: { free: "1", starter: "1", growth: "1", business: "1", agency: "20" } },
   { row: "AI tokens per month", cells: { free: "1,000", starter: "10,000", growth: "30,000", business: "75,000", agency: "75,000" } },
@@ -368,7 +368,7 @@ test("matrix cells match the live plan table", () => {
 test("chatbots are a group of their own, not mixed into automations", () => {
   const chatbots = featureCategories.find((c) => c.name === "Chatbots");
   assert.ok(chatbots, "expected a Chatbots group in the matrix");
-  const automation = featureCategories.find((c) => c.name === "Comment to DM automation");
+  const automation = featureCategories.find((c) => c.name === "Comment to DM Auto DMs");
   assert.ok(automation, "expected the automation group");
   for (const row of automation.features) {
     assert.equal(/chatbot|\bbot\b/i.test(row.name), false, `"${row.name}" is a chatbot row inside automations`);
@@ -397,7 +397,7 @@ test("API limits sit in their own group, labelled as API", () => {
  */
 const UNLIMITED_ROWS = new Set([
   "Automated DMs",
-  "Automation workflows",
+  "Auto DMs",
   "Live chatbots",
   "Steps per bot",
   "Keywords per bot",
@@ -472,8 +472,8 @@ test("every card's limits panel carries the four chatbot limits", () => {
 
 test("the cards and the matrix agree on every shared limit", () => {
   const shared: Array<[string, string]> = [
-    ["Automations", "Automation workflows"],
-    ["DM follow-ups", "DM follow-ups per automation"],
+    ["Auto DMs", "Auto DMs"],
+    ["DM follow-ups", "DM follow-ups per Auto DM"],
     ["Team members", "Team members"],
     ["AI tokens / month", "AI tokens per month"],
     ["Live chatbots", "Live chatbots"],

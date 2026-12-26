@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 export const authPageMetadata: Metadata = {
   title: 'Account | Liffio',
   description:
-    'Sign in to Liffio or create an account to set up Instagram DM automations.',
+    'Sign in to Liffio or create an account to set up Instagram Auto DMs.',
   robots: 'noindex',
   /*
     `canonical: null` removes the homepage canonical these pages inherit from
