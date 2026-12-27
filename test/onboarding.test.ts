@@ -51,15 +51,15 @@ const landsOn = (step: ReturnType<typeof nextSignupStep>) =>
 
 /* ---- the order of steps ---- */
 
-test("an email signup: confirm the email, then onboarding, then the app", () => {
+test("an email signup: confirm the email, then the app's onboarding (PF.12: the app owns onboarding)", () => {
   assert.equal(landsOn(nextSignupStep(state({ emailVerified: false }), "t")), "/confirm-email");
-  assert.equal(landsOn(nextSignupStep(state(), "t")), "/onboarding");
+  assert.equal(landsOn(nextSignupStep(state(), "t")), "app:/onboarding");
   assert.equal(landsOn(nextSignupStep(state({ isOnboarded: true }), "t")), "app:/dashboard");
 });
 
 test("Google: set up your workspace first, straight to onboarding once the Terms are accepted", () => {
   assert.equal(landsOn(nextSignupStep(state({ termsAccepted: false }), "t")), "/complete-signup");
-  assert.equal(landsOn(stepAfterSignup(state(), "t")), "/onboarding");
+  assert.equal(landsOn(stepAfterSignup(state(), "t")), "app:/onboarding");
 });
 
 test("an onboarded account that never agreed to the Terms is asked for them, then goes on to its page", () => {
@@ -71,7 +71,7 @@ test("an onboarded account that never agreed to the Terms is asked for them, the
 });
 
 test("the page they were on their way to survives onboarding", () => {
-  assert.equal(landsOn(nextSignupStep(state(), "t", "/templates/use/x1")), "/onboarding?redirect=%2Ftemplates%2Fuse%2Fx1");
+  assert.equal(landsOn(nextSignupStep(state(), "t", "/templates/use/x1")), "app:/onboarding?redirect=%2Ftemplates%2Fuse%2Fx1");
   rememberRedirect("/templates/use/x1");
   // Instagram's way back carries nothing.
   rememberRedirect(null);
@@ -103,7 +103,7 @@ test("a paid plan goes to checkout, for email and Google alike; the free card's 
     assert.equal(landsOn(stepAfterSignup(state(), "t")), `app:/checkout?plan=${plan}`);
   }
   rememberPendingPlan("STARTER");
-  assert.equal(landsOn(stepAfterSignup(state(), "t")), "/onboarding");
+  assert.equal(landsOn(stepAfterSignup(state(), "t")), "app:/onboarding");
   rememberPendingPlan("GROWTH&x=1");
   assert.equal(pendingPaidPlan(), null);
 });
@@ -114,14 +114,15 @@ test("the plan waits for a confirmed email, and goes when it is removed", () => 
   assert.equal(landsOn(stepAfterSignup(state({ termsAccepted: false }), "t")), "/complete-signup");
   assert.equal(pendingPaidPlan(), "GROWTH");
   forgetPendingPlan();
-  assert.equal(landsOn(stepAfterSignup(state(), "t")), "/onboarding");
+  assert.equal(landsOn(stepAfterSignup(state(), "t")), "app:/onboarding");
 });
 
 test("a partner's perk and an invite come before the plan", () => {
   rememberPendingPlan("GROWTH");
   assert.equal(landsOn(stepAfterSignup(state(), "t", "/accept-invite?token=a")), "app:/accept-invite?token=a");
   rememberPendingHold(new URLSearchParams({ hold: "3f2b8c1e-9a4d-4b7e-8c21-0d5e6f7a8b9c" }));
-  assert.equal(landsOn(stepAfterSignup(state(), "t")), "/onboarding");
+  // The perk's attach page rides along and opens when the app's onboarding ends (PF.12).
+  assert.equal(landsOn(stepAfterSignup(state(), "t")), `app:/onboarding?redirect=${encodeURIComponent("/partner-claim?hold=3f2b8c1e-9a4d-4b7e-8c21-0d5e6f7a8b9c")}`);
 });
 
 /* ---- half way ---- */

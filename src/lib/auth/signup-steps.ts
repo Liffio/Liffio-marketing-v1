@@ -27,14 +27,19 @@ export function opensBeforeOnboarding(redirectPath: string): boolean {
  * the order. Returns a site path for a pending step, or the app handoff URL when nothing is pending.
  * The caller decides how to navigate: a site path via the router, the handoff via a full load.
  */
+/** The app's onboarding, with where to go after it when that isn't the dashboard. */
+export const onboardingPath = (after: string): string =>
+  after === '/dashboard' || after === '' || after === '/' ? '/onboarding' : `/onboarding?redirect=${encodeURIComponent(after)}`;
+
 export function nextSignupStep(state: SignupState, token: string, redirectPath = '/dashboard'): NextStep {
   const redirectQs = redirectPath !== '/dashboard' ? `?redirect=${encodeURIComponent(redirectPath)}` : '';
   if (!state.termsAccepted) return { kind: 'site', path: `/complete-signup${redirectQs}` };
   if (!state.emailVerified) return { kind: 'site', path: `/confirm-email${redirectQs}` };
   if (!state.isOnboarded && !opensBeforeOnboarding(redirectPath)) {
-    // A perk this tab already holds finds its own way (`handoffRedirect`).
-    const hold = pendingHold();
-    return { kind: 'site', path: `/onboarding${hold && redirectPath.includes(hold) ? '' : redirectQs}` };
+    // The app owns onboarding (Shivam, 27 Dec, PF.12): a verified account goes to the app's own
+    // /onboarding, which this site never calls the Backend for. The page they were on their way to
+    // (or a partner perk's attach page) rides along and opens when onboarding ends.
+    return { kind: 'app', url: appHandoffUrl(token, onboardingPath(handoffRedirect(redirectPath))) };
   }
   // A pending partner perk hold lands on the app's attach route instead of the dashboard.
   return { kind: 'app', url: appHandoffUrl(token, handoffRedirect(redirectPath)) };
