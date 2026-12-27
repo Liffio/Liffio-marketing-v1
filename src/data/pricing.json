@@ -691,36 +691,6 @@
           }
         },
         {
-          "name": "Bulk upload",
-          "values": {
-            "free": false,
-            "starter": false,
-            "growth": true,
-            "business": true,
-            "agency": true
-          }
-        },
-        {
-          "name": "Caption templates",
-          "values": {
-            "free": false,
-            "starter": false,
-            "growth": true,
-            "business": true,
-            "agency": true
-          }
-        },
-        {
-          "name": "Schedule templates",
-          "values": {
-            "free": false,
-            "starter": false,
-            "growth": true,
-            "business": true,
-            "agency": true
-          }
-        },
-        {
           "name": "Hashtag groups",
           "values": {
             "free": false,
@@ -732,16 +702,6 @@
         },
         {
           "name": "Approval workflow and approve posts",
-          "values": {
-            "free": false,
-            "starter": false,
-            "growth": false,
-            "business": true,
-            "agency": true
-          }
-        },
-        {
-          "name": "Activity log",
           "values": {
             "free": false,
             "starter": false,
@@ -1287,7 +1247,7 @@
         "**15 live chatbots** with chain bots, templates and tags",
         "**Start a chatbot from a comment**",
         "**Post, video and profile metrics** with 90 day history",
-        "**Caption and schedule templates**, hashtag groups, bulk upload",
+        "**Hashtag groups**",
         "**5 follow-ups per Auto DM**, 2 per chatbot step, and 30,000 AI tokens"
       ],
       "limitsLabel": "Limits",
@@ -1355,7 +1315,7 @@
         "**A/B testing on chatbot steps**",
         "**Handover routing and business hours**",
         "**Unlimited live chatbots**",
-        "**Post approvals and activity log**",
+        "**Post approvals**",
         "**Per person permissions** for up to 15 team members",
         "**Analytics export** and per Auto DM attribution"
       ],

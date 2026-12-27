@@ -368,14 +368,14 @@ const pricingDetailCategory: FaqCategory = {
       id: "growth-features",
       question: "What features require Growth?",
       answer:
-        "Growth adds ice breakers (tappable questions above every empty DM thread), story reply and story mention triggers, a default reply for any DM that matches nothing, and starting a chatbot from a comment. It runs more live chatbots with chain bots, templates and tags, more Auto DMs with more follow-ups each, and more follow-ups per chatbot step. It also adds post, video and profile metrics with longer history, caption and schedule templates, hashtag groups, bulk upload, monthly AI tokens and a larger team. The pricing page shows the current limits.",
+        "Growth adds ice breakers (tappable questions above every empty DM thread), story reply and story mention triggers, a default reply for any DM that matches nothing, and starting a chatbot from a comment. It runs more live chatbots with chain bots, templates and tags, more Auto DMs with more follow-ups each, and more follow-ups per chatbot step. It also adds post, video and profile metrics with longer history, hashtag groups, monthly AI tokens and a larger team. The pricing page shows the current limits.",
     },
     {
       // Every line here is something Growth does NOT already grant.
       id: "business-features",
       question: "What features require Business?",
       answer:
-        "Business adds chatbot lead capture, so answers land straight in your leads list, a webhook step that sends answers to your own system mid chat, A/B testing on chatbot steps, handover routing, business hours and a notify step. Live chatbots, steps and keywords per bot get the highest limits, with more follow-ups per chatbot step. It also adds post approvals and an activity log, per person permissions for a larger team, analytics export and per Auto DM attribution, and more follow-ups per Auto DM. The pricing page shows the current limits.",
+        "Business adds chatbot lead capture, so answers land straight in your leads list, a webhook step that sends answers to your own system mid chat, A/B testing on chatbot steps, handover routing, business hours and a notify step. Live chatbots, steps and keywords per bot get the highest limits, with more follow-ups per chatbot step. It also adds post approvals, per person permissions for a larger team, analytics export and per Auto DM attribution, and more follow-ups per Auto DM. The pricing page shows the current limits.",
     },
     {
       id: "agency-features",

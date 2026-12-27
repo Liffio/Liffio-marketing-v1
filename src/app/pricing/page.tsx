@@ -79,7 +79,7 @@ const PLATFORM_PILLARS = [
   },
   {
     title: "Post scheduler",
-    desc: "Schedule Instagram feed posts from a calendar UI with caption templates and publish tracking.",
+    desc: "Schedule Instagram feed posts from a calendar UI with hashtag groups and publish tracking.",
   },
   {
     title: "Bio link & short links",
