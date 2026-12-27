@@ -59,11 +59,13 @@ test("step 1b, /login?redirect=/partner-claim?hold=: first sight stores it", () 
   assert.equal(pendingHold(), HOLD);
 });
 
-test("step 2, a new account after verification goes to onboarding, with the hold still stored", () => {
+test("step 2, a new account after verification goes to the app's onboarding, then the attach page, with the hold still stored", () => {
   reset();
   rememberPendingHold(new URLSearchParams(`hold=${HOLD}`));
   const next = nextSignupStep({ termsAccepted: true, emailVerified: true, isOnboarded: false }, "tok", claimPath);
-  assert.deepEqual(next, { kind: "site", path: "/onboarding" });
+  // PF.12: onboarding is the app's; the attach page rides along and opens when it ends.
+  assert.equal(next.kind, "app");
+  assert.equal(handoffTarget((next as { url: string }).url), `/onboarding?redirect=${encodeURIComponent(claimPath)}`);
   assert.equal(pendingHold(), HOLD, "inspecting the next step must not spend the hold");
 });
 
