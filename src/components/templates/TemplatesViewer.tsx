@@ -106,7 +106,7 @@ export function ViewerProvider({ ids, profile = null, children }: { ids: string[
   return (
     <ViewerContext.Provider value={value}>
       {children}
-      {gate && <GateModal why={gate.why} template={gate.template} onClose={() => setGate(null)} />}
+      {gate && <GateModal why={gate.why} template={gate.template} onProfile={!!profile} onClose={() => setGate(null)} />}
       {report && <ReportModal target={report} onClose={() => setReport(null)} onSent={toast} />}
       <div className={`toast${toastOn ? " on" : ""}`} role="status" aria-live="polite">
         {toastText}
@@ -231,7 +231,7 @@ function Modal({ title, labelId, width, onClose, children }: { title: ReactNode;
   );
 }
 
-function GateModal({ why, template, onClose }: { why: "heart" | "use"; template: GateTemplate; onClose: () => void }) {
+function GateModal({ why, template, onProfile = false, onClose }: { why: "heart" | "use"; template: GateTemplate; onProfile?: boolean; onClose: () => void }) {
   if (why === "heart") {
     return (
       <Modal title={<h2 id="lt-gate">Log in to heart templates</h2>} labelId="lt-gate" width={420} onClose={onClose}>
@@ -243,6 +243,25 @@ function GateModal({ why, template, onClose }: { why: "heart" | "use"; template:
             Log in
           </a>
           <a className="btn p" href={authUrl("register", template.id, true)}>
+            Start free
+          </a>
+        </div>
+      </Modal>
+    );
+  }
+  if (onProfile) {
+    // PF.12 profile-page D2: on liffio.com/@username the sign-up popup is the profile preview's own (the gallery and
+    // template pages keep the Templates preview's popup below): one line, then Log in and Start free.
+    return (
+      <Modal title={<h2 id="lt-gate">Use this template</h2>} labelId="lt-gate" width={420} onClose={onClose}>
+        <p style={{ color: "var(--mut)", fontSize: 14, margin: "12px 0 0" }}>
+          Sign up free to copy it into your Liffio account. We bring you right back here and import it as a draft.
+        </p>
+        <div className="mf">
+          <a className="btn" href={authUrl("login", template.id, false)}>
+            Log in
+          </a>
+          <a className="btn p" href={authUrl("register", template.id, false)}>
             Start free
           </a>
         </div>
