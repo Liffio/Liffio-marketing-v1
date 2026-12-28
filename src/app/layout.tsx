@@ -144,6 +144,7 @@ export default function RootLayout({
               src="https://umami-analytics-rkhr.srv1772252.hstgr.cloud/script.js"
               data-website-id={UMAMI_WEBSITE_ID}
               data-before-send={UMAMI_BEFORE_SEND}
+              data-performance="true"
             />
           </>
         )}
