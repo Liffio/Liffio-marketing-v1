@@ -187,6 +187,7 @@ If you are an audience member, you can use these rights with the business you in
 
 - **Delete your Liffio account:** email support@liffio.com from your account email with the subject "Data Deletion Request" and your registered name. We delete your data within 30 days, except what we must keep by law (see Section 8).
 - **Disconnect Instagram:** disconnect your Instagram account inside Liffio, or remove Liffio's access from your Instagram settings under apps and websites. Either way we stop accessing your account immediately, delete your automations, leads, messages and link data straight away, and remove your access token and account identifiers within 30 days.
+- **Delete a file from File Vault:** after you delete a file you have 6 seconds to undo it. After that it can't be brought back, and it is kept for up to 7 days only if the law requires it (see Section 8).
 - **Audience members:** see Section 5.
 
 ## 11. Security
