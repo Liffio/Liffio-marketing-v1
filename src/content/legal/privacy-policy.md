@@ -161,6 +161,7 @@ We do not sell personal data, and we do not share it with advertisers.
 | Security, fraud, and access logs, including IP addresses | 1 year |
 | Chargeback and fraud block list (account email and payment method identifiers only) | Up to 3 years |
 | Affiliate payout and tax records, including PAN | As long as Indian tax law requires |
+| Files you delete from File Vault | Deleted files are kept for up to 7 days only if the law requires it, then permanently removed. |
 | Data involved in a legal dispute | Until the dispute is resolved |
 
 We may keep anonymised data that can no longer identify anyone, but never anonymised or aggregated Instagram data for our own purposes.
