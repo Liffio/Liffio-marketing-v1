@@ -161,6 +161,7 @@ We do not sell personal data, and we do not share it with advertisers.
 | Security, fraud, and access logs, including IP addresses | 1 year |
 | Chargeback and fraud block list (account email and payment method identifiers only) | Up to 3 years |
 | Affiliate payout and tax records, including PAN | As long as Indian tax law requires |
+| Files you delete from File Vault | Deleted files are kept for up to 7 days only if the law requires it, then permanently removed. |
 | Data involved in a legal dispute | Until the dispute is resolved |
 
 We may keep anonymised data that can no longer identify anyone, but never anonymised or aggregated Instagram data for our own purposes.
@@ -186,6 +187,7 @@ If you are an audience member, you can use these rights with the business you in
 
 - **Delete your Liffio account:** email support@liffio.com from your account email with the subject "Data Deletion Request" and your registered name. We delete your data within 30 days, except what we must keep by law (see Section 8).
 - **Disconnect Instagram:** disconnect your Instagram account inside Liffio, or remove Liffio's access from your Instagram settings under apps and websites. Either way we stop accessing your account immediately, delete your automations, leads, messages and link data straight away, and remove your access token and account identifiers within 30 days.
+- **Delete a file from File Vault:** after you delete a file you have 6 seconds to undo it. After that it can't be brought back, and it is kept for up to 7 days only if the law requires it (see Section 8).
 - **Audience members:** see Section 5.
 
 ## 11. Security
