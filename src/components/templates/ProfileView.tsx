@@ -305,7 +305,7 @@ function ProfileBody({ profile: p, templates, hearted, now }: Props) {
               <div className="hdl">@{p.username}</div>
               {p.instagram && (
                 <a className="igp" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="nofollow noopener noreferrer">
-                  <BrandLogo brand="instagram" />@{p.instagram}
+                  <span className="disc"><BrandLogo brand="instagram" /></span>@{p.instagram}
                 </a>
               )}
               {p.bio && <p className="bio2">{p.bio}</p>}

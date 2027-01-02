@@ -31,9 +31,11 @@ export function NamedIcon({ name }: { name: string }) {
  * only for the networks whose rules allow it here (a SOURCES file beside each in public/logo/brands). Every other
  * network shows a neutral icon with its name written beside it; no logo is drawn by hand. Same list as the app.
  */
+// The YouTube file keeps its own clear space round the icon, so 24 px of file is a 16 px icon (the brand minimum).
 const BRAND_FILES = { instagram: "instagram-glyph-gradient-128.png", youtube: "youtube.png" } as const;
+const BRAND_PX = { instagram: 18, youtube: 24 } as const;
 
 export function BrandLogo({ brand }: { brand: keyof typeof BRAND_FILES }) {
   // eslint-disable-next-line @next/next/no-img-element -- the official file is served as it is, never re-encoded
-  return <img className="blogo" src={`/logo/brands/${BRAND_FILES[brand]}`} alt="" width={18} height={18} draggable={false} />;
+  return <img className="blogo" src={`/logo/brands/${BRAND_FILES[brand]}`} alt="" width={BRAND_PX[brand]} height={BRAND_PX[brand]} draggable={false} />;
 }
