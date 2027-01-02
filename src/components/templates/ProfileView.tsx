@@ -4,6 +4,7 @@ import { useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactEl
 import {
   ArrowUpRight,
   BadgeCheck,
+  Blocks,
   Bot,
   Calendar,
   Download,
@@ -14,7 +15,6 @@ import {
   LayoutGrid,
   Link as LinkIcon,
   ListOrdered,
-  MessageCircle,
   Pencil,
   Pin,
   Search,
@@ -42,7 +42,7 @@ import {
   type TemplateSort,
 } from "@/lib/templates-store";
 import { HeartButton } from "./HeartButton";
-import { InstagramIcon, LinkedinIcon, TemplateIcon, XIcon, YoutubeIcon } from "./TemplateIcon";
+import { BrandLogo, TemplateIcon } from "./TemplateIcon";
 import { CopyLinkButton, ReportButton, ShareButton, UseLink, useViewer, ViewerProvider } from "./TemplatesViewer";
 
 /**
@@ -79,13 +79,16 @@ export function ProfileView(props: Props) {
 const SETTINGS_URL = `${APP_ORIGIN}/settings/public-profile`;
 const SHARE_URL = `${APP_ORIGIN}/templates/shared`;
 
-const LINK_META: Record<ProfileLink["type"], { label: string; Icon: () => ReactElement }> = {
-  ig: { label: "Instagram", Icon: InstagramIcon },
+const NeutralNetworkIcon = () => <Blocks className="lucide" aria-hidden="true" />;
+
+/** `mark`: "logo" = the official file on a plain white disc; "named" = a neutral icon with the network's name. */
+const LINK_META: Record<ProfileLink["type"], { label: string; Icon: () => ReactElement; mark?: "logo" | "named" }> = {
+  ig: { label: "Instagram", Icon: () => <BrandLogo brand="instagram" />, mark: "logo" },
   web: { label: "Website", Icon: () => <Globe className="lucide" aria-hidden="true" /> },
-  yt: { label: "YouTube", Icon: YoutubeIcon },
-  wa: { label: "WhatsApp", Icon: () => <MessageCircle className="lucide" aria-hidden="true" /> },
-  x: { label: "X", Icon: XIcon },
-  li: { label: "LinkedIn", Icon: LinkedinIcon },
+  yt: { label: "YouTube", Icon: () => <BrandLogo brand="youtube" />, mark: "logo" },
+  wa: { label: "WhatsApp", Icon: NeutralNetworkIcon, mark: "named" },
+  x: { label: "X", Icon: NeutralNetworkIcon, mark: "named" },
+  li: { label: "LinkedIn", Icon: NeutralNetworkIcon, mark: "named" },
   other: { label: "Link", Icon: () => <LinkIcon className="lucide" aria-hidden="true" /> },
 };
 
@@ -302,7 +305,7 @@ function ProfileBody({ profile: p, templates, hearted, now }: Props) {
               <div className="hdl">@{p.username}</div>
               {p.instagram && (
                 <a className="igp" href={`https://instagram.com/${p.instagram}`} target="_blank" rel="nofollow noopener noreferrer">
-                  <InstagramIcon />@{p.instagram}
+                  <BrandLogo brand="instagram" />@{p.instagram}
                 </a>
               )}
               {p.bio && <p className="bio2">{p.bio}</p>}
@@ -362,10 +365,11 @@ function ProfileBody({ profile: p, templates, hearted, now }: Props) {
               {p.links.length > 0 && (
                 <div className="lnks">
                   {p.links.map((l, i) => {
-                    const { label, Icon } = LINK_META[l.type];
+                    const { label, Icon, mark } = LINK_META[l.type];
                     return (
-                      <a key={i} href={l.url} aria-label={label} title={label} target="_blank" rel="nofollow noopener noreferrer ugc">
+                      <a key={i} className={mark} href={l.url} aria-label={label} title={label} target="_blank" rel="nofollow noopener noreferrer ugc">
                         <Icon />
+                        {mark === "named" && <span>{label}</span>}
                       </a>
                     );
                   })}
